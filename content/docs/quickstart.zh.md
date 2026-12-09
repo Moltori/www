@@ -19,16 +19,16 @@ export PATH="$PWD/backend/.venv/bin:$PATH"
 molt up
 ```
 
-## 通过 Compute Daemon 链接 GPU 算力底座（以 `b-a800-06` 为例）
+## 接入 GPU 算力守护进程（以 `b-a800-06` 为例）
 
-Moltori 将控制面与 GPU 算力执行面彻底解耦。不论你在哪台电脑上调试，只需把目标 GPU 机器上的算力守护进程挂载过来即可：
+Moltori 将控制面、GPU 算力执行与网络穿透彻底解耦。用你现有的网络工具（Phaevo、Tailscale、Nebula、局域网或 `ssh -N -L`）打通远端 `:28804` 后，只需在本地登记可达地址：
 
 ```bash
 # 1. 在 GPU 算力机（如 b-a800-06）启动算力守护进程
 molt daemon --host 127.0.0.1 --port 28804 --token "$MOLTORI_DAEMON_TOKEN"
 
-# 2. 在本机建立 SSH 隧道并自动登记到 ~/.moltori/config.yaml
-molt link b-a800-06 --port 28804 --token "$MOLTORI_DAEMON_TOKEN" --register
+# 2. 在本机登记经 Phaevo / VPN / SSH 打通后的可达地址到 ~/.moltori/config.yaml
+molt remote add b-a800-06 http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN" --default
 
 # 3. 启动本地工作台并指向该算力节点
 molt up --daemon b-a800-06
