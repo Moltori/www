@@ -1,31 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
     <linearGradient id="moltori-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#141824"/>
-      <stop offset="100%" stop-color="#0B0E17"/>
+      <stop offset="0%" stop-color="#141926"/>
+      <stop offset="100%" stop-color="#090C14"/>
     </linearGradient>
-    <linearGradient id="moltori-shell" x1="12" y1="14" x2="52" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3B4561"/>
-      <stop offset="100%" stop-color="#22283A"/>
+    <radialGradient id="moltori-furnace" cx="32" cy="34" r="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#EA580C" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moltori-dawn" cx="32" cy="15.2" r="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moltori-mold-l" x1="10" y1="22" x2="30" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B6B91"/>
+      <stop offset="48%" stop-color="#323C56"/>
+      <stop offset="100%" stop-color="#1D2436"/>
     </linearGradient>
-    <linearGradient id="moltori-ember" x1="16" y1="48" x2="48" y2="14" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#EA580C"/>
-      <stop offset="52%" stop-color="#F97316"/>
-      <stop offset="100%" stop-color="#FBBF24"/>
+    <linearGradient id="moltori-mold-r" x1="54" y1="22" x2="34" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B6B91"/>
+      <stop offset="48%" stop-color="#323C56"/>
+      <stop offset="100%" stop-color="#1D2436"/>
     </linearGradient>
-    <linearGradient id="moltori-core" x1="26" y1="22" x2="38" y2="42" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FEF08A"/>
+    <linearGradient id="moltori-weave-under" x1="46" y1="19" x2="26" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="48%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#B43B08"/>
+    </linearGradient>
+    <linearGradient id="moltori-weave-over" x1="18" y1="43" x2="38" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="45%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FDE047"/>
+    </linearGradient>
+    <linearGradient id="moltori-sprue" x1="32" y1="44" x2="32" y2="53" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <radialGradient id="moltori-oriri" cx="30.8" cy="14.0" r="7.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="42%" stop-color="#FDE047"/>
       <stop offset="100%" stop-color="#F97316"/>
-    </linearGradient>
+    </radialGradient>
+    <mask id="moltori-weave-cut">
+      <rect width="64" height="64" fill="#FFFFFF"/>
+      <path d="M18.2 41.2 V22.4 L22.8 19.2 L38.0 36.2 L34.2 39.6 L23.8 27.9 V43.0 Z" fill="#000000" stroke="#000000" stroke-width="3.0" stroke-linejoin="round"/>
+    </mask>
   </defs>
-  <!-- Rounded obsidian crucible tile -->
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#moltori-bg)" stroke="#2A3248" stroke-width="1.5"/>
-  <!-- Outer molting shell (faceted crucible opening outward) -->
-  <path d="M13 46V21.5L23.5 14L27.5 19.5L19.5 25V46H13Z" fill="url(#moltori-shell)"/>
-  <path d="M51 46V21.5L40.5 14L36.5 19.5L44.5 25V46H51Z" fill="url(#moltori-shell)"/>
-  <!-- Emerging molten origami M-fold (molten + molt + ori) -->
-  <path d="M18.5 47V22.5L32 34.5L45.5 22.5V47H39.5V35.5L32 42.2L24.5 35.5V47H18.5Z" fill="url(#moltori-ember)"/>
-  <!-- Kinetic origin / robotic joint pivot rising from the forge -->
-  <circle cx="32" cy="21" r="4.4" fill="url(#moltori-core)"/>
-  <circle cx="32" cy="21" r="1.7" fill="#141824"/>
+  <!-- Obsidian forge tile -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#moltori-bg)" stroke="#2A334B" stroke-width="1.5"/>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#moltori-furnace)"/>
+  <circle cx="32" cy="15.2" r="14" fill="url(#moltori-dawn)"/>
+  <!-- Split cast-steel mold halves (mold: 成型模具) opening upward -->
+  <path d="M10 25.5 L15.2 22.8 V42.8 L29.4 47.4 V52.8 L12.2 47.2 C10.9 46.8 10 45.5 10 44.1 Z" fill="url(#moltori-mold-l)"/>
+  <path d="M54 25.5 L48.8 22.8 V42.8 L34.6 47.4 V52.8 L51.8 47.2 C53.1 46.8 54 45.5 54 44.1 Z" fill="url(#moltori-mold-r)"/>
+  <path d="M10.4 25.3 L15.1 22.9 M53.6 25.3 L48.9 22.9" stroke="#7E90BA" stroke-width="1.1" stroke-linecap="round"/>
+  <!-- Molten casting gate (molten: 熔融铸造) rising through mold seam -->
+  <path d="M30.8 52.6 V46.4 L32 44.8 L33.2 46.4 V52.6 Z" fill="url(#moltori-sprue)"/>
+  <!-- Interwoven molten M ribbons (molten 熔铸 + ori 织/折工艺) -->
+  <path d="M45.8 41.2 V22.4 L41.2 19.2 L26.0 36.2 L29.8 39.6 L40.2 27.9 V43.0 Z" fill="url(#moltori-weave-under)" mask="url(#moltori-weave-cut)"/>
+  <path d="M18.2 41.2 V22.4 L22.8 19.2 L38.0 36.2 L34.2 39.6 L23.8 27.9 V43.0 Z" fill="url(#moltori-weave-over)"/>
+  <!-- Rising dawn orb (oriri: 升起、诞生、origin) ascending from the forge -->
+  <circle cx="32" cy="14.8" r="4.6" fill="url(#moltori-oriri)"/>
 </svg>
