@@ -93,5 +93,5 @@ jobs:
 
       - name: Smoke-test live https://moltori.com
         run: |
-          curl -fsSL https://moltori.com/healthz | grep -qx ok
-          curl -fsSL https://moltori.com/rungent/v0/info | grep -q "Moltori Assistant"
+          curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors https://moltori.com/healthz | grep -qx ok
+          curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors https://moltori.com/rungent/v0/info | grep -q "Moltori Assistant"
