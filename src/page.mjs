@@ -32,6 +32,7 @@ const ui = {
     forAgents: "For Agents",
     project: "Project",
     source: "GitHub",
+    search: "Search or ask",
     menu: "Menu",
     skip: "Skip to content",
     onThisPage: "On this page",
@@ -111,6 +112,7 @@ const ui = {
     forAgents: "供 Agent 读取",
     project: "项目",
     source: "GitHub",
+    search: "搜索或提问",
     menu: "菜单",
     skip: "跳到正文",
     onThisPage: "本页目录",
@@ -210,7 +212,7 @@ function footerHtml(lang, base) {
   return `<footer class="bottom"><div class="footer-grid">
 <div><a href="${l("/")}" class="brand">${mark}<span>Moltori</span></a><p style="margin:0.6rem 0 0;font-size:13.5px;color:var(--muted-foreground)">${esc(t.tagline)}</p></div>
 <nav aria-label="${esc(t.docs)}"><h2>${esc(t.docs)}</h2><ul><li><a href="${l("/")}">${esc(t.overview)}</a></li><li><a href="${l("/docs/quickstart/")}">${esc(t.quickstart)}</a></li><li><a href="${l("/docs/compute/")}">${esc(t.compute)}</a></li><li><a href="${l("/research/")}">${esc(t.research)}</a></li></ul></nav>
-<nav aria-label="${esc(t.forAgents)}"><h2>${esc(t.forAgents)}</h2><ul><li><a href="${base}/skill.md">skill.md</a></li><li><a href="${base}/llms.txt">llms.txt</a></li><li><a href="${l("/docs/agents/")}">MCP &amp; CLI</a></li></ul></nav>
+<nav aria-label="${esc(t.forAgents)}"><h2>${esc(t.forAgents)}</h2><ul><li><a href="${base}/skill.md">skill.md</a></li><li><a href="${base}/llms.txt">llms.txt</a></li><li><a href="${base}/mcp">/mcp</a></li><li><a href="${l("/docs/agents/")}">MCP &amp; CLI</a></li></ul></nav>
 <nav aria-label="${esc(t.project)}"><h2>${esc(t.project)}</h2><ul><li><a href="${repoUrl}">Moltori/moltori</a></li><li><a href="${wwwRepoUrl}">Moltori/www</a></li><li><a href="${repoUrl}/tree/main/docs">Engineering Docs</a></li></ul></nav>
 </div><div class="colophon"><p>© ${new Date().getFullYear()} Moltori${esc(t.rights)}</p></div></footer>`;
 }
@@ -246,19 +248,23 @@ export function shell({ at, origin, base, lang, path, title, description, body, 
 <link rel="icon" href="${base}/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${base}/moltori.png">
 <link rel="alternate" type="text/plain" title="llms.txt" href="${base}/llms.txt">
 <link rel="stylesheet" href="${at("styles.css")}">
+<link rel="stylesheet" href="${at("rungent.css")}">
 <script src="${at("site.js")}" defer></script>
+<script type="module" src="${at("rungent.js")}"></script>
 </head><body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
 <header class="top">
 <a class="brand" href="${localize("/", lang, base)}" aria-label="Moltori">${mark}<span>Moltori</span></a>
 <span class="version">v${version}</span>
 <div class="actions-top">
+<button type="button" class="ask" data-rungent-search><span>${esc(t.search)}</span><kbd>⌘K</kbd></button>
 <a class="btn" href="${repoUrl}">${esc(t.source)}</a>
 <span class="lang" role="group" aria-label="Language / 语言">${switcher}</span>
 ${menu ? `<details class="menu"><summary>${esc(t.menu)}</summary><nav aria-label="${esc(t.menu)}"><ul>${menu}</ul></nav></details>` : ""}
 </div>
 </header>
 ${body}
+<div id="rungent-root"></div>
 </body></html>
 `;
 }

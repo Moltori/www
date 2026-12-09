@@ -7,10 +7,24 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "dev": "node build.mjs && node serve.mjs"
+    "dev": "node build.mjs && wrangler dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rungent/react": "^0.13.1",
+    "hono": "^4.13.19",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "rungent": "^0.13.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260401.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.28.2",
     "marked": "^16.0.0",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.165.0",
     "yaml": "^2.8.0"
   }
 }

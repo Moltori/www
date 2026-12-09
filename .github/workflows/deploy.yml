@@ -1,0 +1,80 @@
+name: Build & Deploy Moltori www (moltori.com)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: "moltori-www-deploy"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build pages, Rungent island & Worker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static pages, Rungent island & knowledge bundle
+        run: npm run build
+
+      - name: Typecheck Worker & island
+        run: npm run typecheck
+
+  deploy:
+    name: Deploy to https://moltori.com
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://moltori.com
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static pages, Rungent island & knowledge bundle
+        run: npm run build
+
+      - name: Check required GitHub secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in Moltori/www repository secrets to deploy to moltori.com."
+            exit 1
+          fi
+
+      - name: Verify Cloudflare Worker secrets are set
+        run: |
+          names=$(npx wrangler secret list --format json | jq -r '.[].name' || true)
+          missing=0
+          for s in RUNGENT_SIGNING_KEY RUNGENT_SECRET VISITOR_SECRET DASHSCOPE_API_KEY; do
+            grep -qx "$s" <<<"$names" || { echo "::error::Worker secret $s is not set (npx wrangler secret put $s)."; missing=1; }
+          done
+          exit $missing
+
+      - name: Deploy Worker to https://moltori.com
+        run: npx wrangler deploy

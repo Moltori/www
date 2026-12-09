@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "moltori-www",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // workers.dev and www.moltori.com stay enabled to 301 visitors to https://moltori.com.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "moltori.com", "custom_domain": true },
+    { "pattern": "www.moltori.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "moltori-site",
+      "database_id": "569d51e4-4cdd-4f9f-97fe-701568c1f35a"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "RUNGENT", "class_name": "RungentHost" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["RungentHost"] }
+  ],
+  "vars": {
+    "SITE_URL": "https://moltori.com"
+  }
+  // Worker secrets (`wrangler secret put`):
+  //   RUNGENT_SIGNING_KEY, RUNGENT_SECRET, VISITOR_SECRET, DASHSCOPE_API_KEY
+}

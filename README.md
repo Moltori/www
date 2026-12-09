@@ -1,16 +1,18 @@
-# Moltori Website (`Moltori/www`)
+# Moltori Website (`https://moltori.com`)
 
-The public homepage, bilingual documentation (`EN` at `/`, `中文` at `/zh/`), empirical `b-a800-06` grounding showcase, and research notes for **Moltori** — modeled after `acahti.dev`'s static generator architecture and hosted on **GitHub Pages**.
+Bilingual (English `/` & Simplified Chinese `/zh/`) product homepage, documentation, and empirical research portal for **Moltori**, deployed on **Cloudflare Workers + D1** with an embedded **Rungent** assistant (bottom-right floating launcher button + `⌘K` search + `/mcp`).
 
 ## Local Development
 
 ```bash
 npm install
-npm run dev       # builds dist/ and serves http://127.0.0.1:4321/
+npm run build        # Generates dist/ (48 pages + Rungent island) and src/server/docs.generated.ts
+npm run typecheck    # Typechecks the Worker and React island
+npm run dev          # Builds and runs local Cloudflare Worker via wrangler dev
 ```
 
-## GitHub Pages Deployment
+Create `.dev.vars` (gitignored) with `RUNGENT_SIGNING_KEY`, `RUNGENT_SECRET`, `VISITOR_SECRET`, and `DASHSCOPE_API_KEY` to test live assistant conversations locally.
 
-Pushes to `main` automatically run `.github/workflows/pages.yml`, build `dist/` with link & localization parity checks, and publish to GitHub Pages (`https://moltori.github.io/www/`).
+## Deployment
 
-To switch to a custom domain later (e.g. `moltori.com` or `moltori.ai`), add `public/CNAME` containing the domain name — the workflow automatically sets `SITE_BASE=""` and updates canonical URLs.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds, typechecks, verifies Worker secrets, and deploys `moltori-www` to `https://moltori.com` (`www.moltori.com` 301-redirects to `https://moltori.com`).

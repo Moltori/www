@@ -82,6 +82,33 @@ pre code { font-size: inherit; }
 .btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
 .btn-primary:hover { filter: brightness(1.08); }
 .btn-lg { height: 2.5rem; padding: 0 1.15rem; font-size: 14.5px; }
+.ask { display: inline-flex; align-items: center; gap: 0.55rem; height: 2rem; padding: 0 0.65rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--background); color: var(--muted-foreground); font: 400 13px var(--sans); cursor: pointer; white-space: nowrap; }
+.ask:hover { color: var(--foreground); background: var(--accent); }
+.ask kbd { padding: 0.05rem 0.35rem; border: 1px solid var(--border); border-radius: 0.3rem; background: var(--muted); color: var(--muted-foreground); font: 500 11px var(--mono); }
+
+/* Moltori molten-amber theme tokens for @rungent/react floating launcher & dock */
+html .rungent-root,
+html .rungent-root[data-rungent-theme="light"] {
+  --rungent-accent: #ea580c;
+  --rungent-accent-fg: #ffffff;
+  --rungent-accent-soft: #fff7ed;
+  --rungent-font: var(--sans);
+  --rungent-mono: var(--mono);
+}
+@media (prefers-color-scheme: dark) {
+  html .rungent-root,
+  html .rungent-root[data-rungent-theme="dark"],
+  html .rungent-root[data-rungent-theme="system"] {
+    --rungent-bg: #111626;
+    --rungent-fg: #f8fafc;
+    --rungent-muted: #94a3b8;
+    --rungent-surface: #181f33;
+    --rungent-border: #2a334b;
+    --rungent-accent: #fb923c;
+    --rungent-accent-fg: #0b0e17;
+    --rungent-accent-soft: #2a1810;
+  }
+}
 
 .menu { display: none; }
 .menu summary { cursor: pointer; list-style: none; padding: 0.375rem 0.625rem; border-radius: 0.5rem; font-weight: 500; font-size: 14px; white-space: nowrap; }
@@ -209,6 +236,7 @@ dialog.lightbox .lb-bar { display: flex; justify-content: space-between; align-i
   .doc-nav { display: none; }
   .menu { display: block; }
   .version { display: none; }
+  .ask span { display: none; }
   .inset { margin: 0.5rem; }
   .page, .page-wide { padding: 1.5rem 1.15rem 3rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
