@@ -1,0 +1,68 @@
+{
+  "headers": [
+    {
+      "en": "Property",
+      "zh": "属性"
+    },
+    {
+      "en": "Random-target set",
+      "zh": "随机目标数据集"
+    },
+    {
+      "en": "Goal-directed set",
+      "zh": "目标导向数据集"
+    }
+  ],
+  "rows": [
+    [
+      "Dataset id",
+      "demo-0c3777a7…",
+      "demo-7012ce69…"
+    ],
+    [
+      "Generator",
+      "pendulum_demos.py",
+      "pendulum_demos.py --reach"
+    ],
+    [
+      "Teacher",
+      "servo → smooth random targets",
+      "servo → 0.6 ± 0.03 rad"
+    ],
+    [
+      "Start angle",
+      "U(−0.4, 0.4) rad",
+      "U(−0.5, 0.5) rad"
+    ],
+    [
+      "Episodes (train / val)",
+      "12 (10 / 2)",
+      "12 (10 / 2)"
+    ],
+    [
+      "Frames, rate",
+      "1 200 at 25 Hz",
+      "1 200 at 25 Hz"
+    ],
+    [
+      "Command variance",
+      "0.174 rad²",
+      "0.0003 rad²"
+    ],
+    [
+      "corr(qpos, ctrl)",
+      "0.97 (0.27 before the fix)",
+      "−0.02 (0.05 before)"
+    ],
+    [
+      "Episodes ending in band 0.5–0.7 rad",
+      "—",
+      "12 / 12 (5 / 12 before)"
+    ],
+    [
+      "Bob–post contact frames",
+      "0 % (85 % before)",
+      "0 % (67 % before)"
+    ]
+  ]
+}

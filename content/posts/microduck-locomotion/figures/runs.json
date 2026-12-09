@@ -1,0 +1,33 @@
+{
+ "project": "microduck",
+ "items": [
+  {
+   "id": "551994deaadd407b81c2ed3cec3c9174",
+   "label": {
+    "en": "Child-32 vs published · walk 0.12 m/s",
+    "zh": "子策略-32 vs 已发布 · 前进 0.12 m/s"
+   }
+  },
+  {
+   "id": "889c9dc3dba34d1c8bd4747495e3c336",
+   "label": {
+    "en": "Child-32 vs published · walk 0.30 m/s",
+    "zh": "子策略-32 vs 已发布 · 前进 0.30 m/s"
+   }
+  },
+  {
+   "id": "4287063113a6485ebfb18641bee47bb4",
+   "label": {
+    "en": "Child-600 vs published",
+    "zh": "子策略-600 vs 已发布"
+   }
+  },
+  {
+   "id": "85ba52f4bae24e34b28457a0ea68bc22",
+   "label": {
+    "en": "Child-1600 vs published",
+    "zh": "子策略-1600 vs 已发布"
+   }
+  }
+ ]
+}

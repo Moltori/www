@@ -1,0 +1,48 @@
+{
+ "headers": [
+  {
+   "en": "Aspect",
+   "zh": "维度"
+  },
+  {
+   "en": "Native training and evaluation",
+   "zh": "原生训练与评估"
+  },
+  {
+   "en": "CPU playback (Sim and Lab)",
+   "zh": "CPU 回放（Sim 与 Lab）"
+  }
+ ],
+ "rows": [
+  [
+   "Physics / 物理",
+   "MuJoCo Warp 3.11.0 on one A800 (mjlab 1.6.1)",
+   "MuJoCo 3.11.0 CPU, one world"
+  ],
+  [
+   "Actuators / 执行器",
+   "mjlab task actuator model (upstream config)",
+   "BAM XL330 servo model (rev 62bd8ce1), Pollen's infer_policy.py"
+  ],
+  [
+   "Policy runtime / 推理",
+   "ONNX Runtime CPU on the exported actor",
+   "ONNX Runtime CPU, single thread"
+  ],
+  [
+   "Reset / 复位",
+   "Upstream play config; curriculum and pushes off; one world per command",
+   "Standing pose, z = 0.125 m, yaw ~ U(±0.04 rad) from the seed"
+  ],
+  [
+   "Protocol / 协议",
+   "Four independent cases: stand 50, forward 120, reverse 120, turn 100 ticks",
+   "One continuous schedule: Stand 50 → Walk 0.30 m/s 120 → Turn 0.6 rad/s 100 → Stop 80"
+  ],
+  [
+   "Scoring / 评分",
+   "Mean and RMSE of body velocity per case, upright flag",
+   "Phase means, fall (z < 0.065 m or trunk up-z < 0.5), thresholds 0.075 m/s · 0.42 rad/s · 0.09 m/s"
+  ]
+ ]
+}

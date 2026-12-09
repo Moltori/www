@@ -1,0 +1,92 @@
+{
+  "headers": [
+    {
+      "en": "Policy",
+      "zh": "策略"
+    },
+    {
+      "en": "Seed 111",
+      "zh": "种子 111"
+    },
+    {
+      "en": "Seed 112",
+      "zh": "种子 112"
+    },
+    {
+      "en": "Seed 113",
+      "zh": "种子 113"
+    },
+    {
+      "en": "Seed 114",
+      "zh": "种子 114"
+    },
+    {
+      "en": "Pass",
+      "zh": "通过"
+    },
+    {
+      "en": "Run",
+      "zh": "运行"
+    }
+  ],
+  "rows": [
+    [
+      "PD parent",
+      "Pass · 25",
+      "Pass · 26",
+      "Pass · 27",
+      "Pass · 24",
+      "4/4",
+      "e492f0e0"
+    ],
+    [
+      "Ridge imitation child",
+      "Pass · 39",
+      "Pass · 40",
+      "Pass · 41",
+      "Pass · 24",
+      "4/4",
+      "e492f0e0"
+    ],
+    [
+      "Search gen 1 child",
+      "Miss · 3.81 rad",
+      "Miss · 3.97 rad",
+      "Miss · 4.08 rad",
+      "Miss · 1.50 rad",
+      "0/4",
+      "78a93245"
+    ],
+    [
+      "Search gen 2 child",
+      "Miss · 3.91 rad",
+      "Miss · 4.01 rad",
+      "Miss · 4.02 rad",
+      "Miss · 2.85 rad",
+      "0/4",
+      "cad1cf75"
+    ]
+  ],
+  "highlight": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ]
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "xLabel": {
+    "en": "Seed",
+    "zh": "种子"
+  },
+  "yLabel": {
+    "en": "Success tick (miss = 120)",
+    "zh": "达标 tick（未达标记 120）"
+  },
+  "categories": [
+    {
+      "en": "101",
+      "zh": "101"
+    },
+    {
+      "en": "102",
+      "zh": "102"
+    },
+    {
+      "en": "103",
+      "zh": "103"
+    },
+    {
+      "en": "104",
+      "zh": "104"
+    }
+  ],
+  "series": [
+    {
+      "name": {
+        "en": "PD · local-sim tune [0.2, 25, 0.8, 5]",
+        "zh": "PD · local-sim tune [0.2, 25, 0.8, 5]"
+      },
+      "values": [
+        28,
+        25,
+        20,
+        26
+      ]
+    },
+    {
+      "name": {
+        "en": "PD · hand gains [-1, 25, -1.5, 4]",
+        "zh": "PD · hand gains [-1, 25, -1.5, 4]"
+      },
+      "values": [
+        120,
+        120,
+        20,
+        120
+      ]
+    },
+    {
+      "name": {
+        "en": "PD · LQR gains [1, 20, 1.6, 3]",
+        "zh": "PD · LQR gains [1, 20, 1.6, 3]"
+      },
+      "values": [
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "name": {
+        "en": "Zero force (audit-hold-cartpole)",
+        "zh": "Zero force (audit-hold-cartpole)"
+      },
+      "values": [
+        120,
+        120,
+        120,
+        120
+      ]
+    }
+  ]
+}

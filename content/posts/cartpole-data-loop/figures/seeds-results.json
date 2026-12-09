@@ -1,0 +1,92 @@
+{
+  "headers": [
+    {
+      "en": "Policy",
+      "zh": "策略"
+    },
+    {
+      "en": "Seed 101",
+      "zh": "种子 101"
+    },
+    {
+      "en": "Seed 102",
+      "zh": "种子 102"
+    },
+    {
+      "en": "Seed 103",
+      "zh": "种子 103"
+    },
+    {
+      "en": "Seed 104",
+      "zh": "种子 104"
+    },
+    {
+      "en": "Pass",
+      "zh": "通过"
+    },
+    {
+      "en": "Run",
+      "zh": "运行"
+    }
+  ],
+  "rows": [
+    [
+      "PD · local-sim tune [0.2, 25, 0.8, 5]",
+      "Pass · 28",
+      "Pass · 25",
+      "Pass · 20",
+      "Pass · 26",
+      "4/4",
+      "6529f3a9"
+    ],
+    [
+      "PD · hand gains [-1, 25, -1.5, 4]",
+      "Miss · 19.43 rad",
+      "Miss · 17.74 rad",
+      "Pass · 20",
+      "Miss · 18.43 rad",
+      "1/4",
+      "e2511b99"
+    ],
+    [
+      "PD · LQR gains [1, 20, 1.6, 3]",
+      "Miss · 24.32 rad",
+      "Miss · 13.38 rad",
+      "Miss · 0.15 rad",
+      "Miss · 19.68 rad",
+      "0/4",
+      "9cc68977"
+    ],
+    [
+      "Zero force (audit-hold-cartpole)",
+      "Miss · 1.40 rad",
+      "Miss · 0.57 rad",
+      "Miss · 5.75 rad",
+      "Miss · 0.44 rad",
+      "0/4",
+      "6529f3a9"
+    ]
+  ],
+  "highlight": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ]
+  ]
+}

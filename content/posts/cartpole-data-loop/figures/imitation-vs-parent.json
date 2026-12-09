@@ -1,0 +1,54 @@
+{
+  "xLabel": {
+    "en": "Seed",
+    "zh": "种子"
+  },
+  "yLabel": {
+    "en": "Success tick",
+    "zh": "达标 tick"
+  },
+  "categories": [
+    {
+      "en": "111",
+      "zh": "111"
+    },
+    {
+      "en": "112",
+      "zh": "112"
+    },
+    {
+      "en": "113",
+      "zh": "113"
+    },
+    {
+      "en": "114",
+      "zh": "114"
+    }
+  ],
+  "series": [
+    {
+      "name": {
+        "en": "PD parent",
+        "zh": "PD 父策略"
+      },
+      "values": [
+        25,
+        26,
+        27,
+        24
+      ]
+    },
+    {
+      "name": {
+        "en": "Ridge imitation child",
+        "zh": "岭回归模仿子策略"
+      },
+      "values": [
+        39,
+        40,
+        41,
+        24
+      ]
+    }
+  ]
+}

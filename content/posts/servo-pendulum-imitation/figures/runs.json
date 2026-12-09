@@ -1,0 +1,33 @@
+{
+  "project": "p-e7512447c70f429c",
+  "items": [
+    {
+      "id": "8fb23920ff8942929abc781c5a036a55",
+      "label": {
+        "en": "Fixed model · goal-directed child vs hold · seeds 101–104",
+        "zh": "修正模型 · 目标导向子策略 vs 保持 · 种子 101–104"
+      }
+    },
+    {
+      "id": "09e555c0a85c41b88052efecfebe9cec",
+      "label": {
+        "en": "Fixed model · random-target child vs hold · seeds 101–104",
+        "zh": "修正模型 · 随机目标子策略 vs 保持 · 种子 101–104"
+      }
+    },
+    {
+      "id": "b2ec1cc5fc8f488595093718fc7eec4c",
+      "label": {
+        "en": "Before the fix · goal-directed child vs hold",
+        "zh": "修正前 · 目标导向子策略 vs 保持"
+      }
+    },
+    {
+      "id": "78aae0ff81b6438ebd05135900dca971",
+      "label": {
+        "en": "Before the fix · random-target child vs hold",
+        "zh": "修正前 · 随机目标子策略 vs 保持"
+      }
+    }
+  ]
+}

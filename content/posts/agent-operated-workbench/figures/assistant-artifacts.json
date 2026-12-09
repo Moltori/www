@@ -1,0 +1,50 @@
+{
+  "headers": [
+    {
+      "en": "Sentence to the assistant (abridged)",
+      "zh": "对助手说的话（节选）"
+    },
+    {
+      "en": "Path",
+      "zh": "路径"
+    },
+    {
+      "en": "Artifact",
+      "zh": "产物"
+    },
+    {
+      "en": "Outcome",
+      "zh": "结果"
+    }
+  ],
+  "rows": [
+    [
+      "Compare tuned PD with zero force, seeds 105-108",
+      "lab_form → compare_policies → approval",
+      "run 510e87ee…",
+      "PD 4/4 (success tick 20, 43, 20, 26); comparator 0/4"
+    ],
+    [
+      "Collect tuned-PD trajectories as 助手收集 · PD 轨迹",
+      "choice card → collect_dataset → approval",
+      "dataset demo-d729de2d…",
+      "99 frames; 3 train / 1 val episodes"
+    ],
+    [
+      "Train state-feedback imitation, job 助手发起 · 模仿训练",
+      "training_form → start_training → approval",
+      "job 71ea8559…",
+      "Complete; val MSE 0.163; checkpoint c49f39cb…"
+    ]
+  ],
+  "highlight": [
+    [
+      0,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ]
+}

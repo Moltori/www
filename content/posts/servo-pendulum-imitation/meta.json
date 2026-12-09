@@ -1,0 +1,187 @@
+{
+  "slug": "servo-pendulum-imitation",
+  "title": {
+    "en": "Imitation on a One-Joint Servo Pendulum: The Smallest Complete Data Loop",
+    "zh": "单关节伺服摆的模仿学习：最小的完整数据闭环"
+  },
+  "date": "2026-11-28",
+  "authors": [
+    "Moltori team"
+  ],
+  "tags": [
+    "pendulum",
+    "imitation",
+    "ridge-regression",
+    "evaluation",
+    "negative-result"
+  ],
+  "abstract": {
+    "en": "We run the smallest complete Moltori loop: a one-joint servo pendulum, two demonstration datasets, ridge-regression imitation and a matched-start evaluation against a hold baseline. Imitating random-target demonstrations learns to hold the current angle and fails (final error 0.603 rad vs 0.600 for hold). Imitating goal-directed demonstrations reproduces the teacher's 0.6 rad command and passes on every seed at tick 31. An earlier run of the same loop nearly passed (0.130 rad against a 0.1 rad band); the matched-start trace exposed a 5 mm overlap between the bob and its support post, which we fixed. Gravity sag of 0.060 rad remains, inside the band.",
+    "zh": "我们在 Moltori 上跑通最小的完整闭环：单关节伺服摆、两个示教数据集、岭回归模仿，以及与保持基线的匹配起点评测。模仿随机目标示教只学会了保持当前角度，评测失败（最终误差 0.603 rad，保持基线 0.600）。模仿目标导向示教则复现了示教者 0.6 rad 的指令，在所有种子上于第 31 步通过。同一闭环的早先一次运行险些通过（误差 0.130 rad，误差带 0.1 rad）；匹配起点的轨迹暴露出摆球与支柱之间 5 mm 的重叠，我们已将其修正。剩余 0.060 rad 的重力下垂落在误差带之内。"
+  },
+  "project": "p-e7512447c70f429c",
+  "runs": [
+    "8fb23920ff8942929abc781c5a036a55",
+    "09e555c0a85c41b88052efecfebe9cec",
+    "b2ec1cc5fc8f488595093718fc7eec4c",
+    "78aae0ff81b6438ebd05135900dca971"
+  ],
+  "draft": false,
+  "loop": "loop-f0fbb44e6c88",
+  "reproduce": {
+    "prompt": {
+      "en": "In a new project \"Reproduce · servo pendulum · 2026-11-29\", repeat the fixed-model loops from the note: Servo pendulum template, revision for the post (fixed support post), task reach 0.6 rad on pivot (band 0.1, dwell 10, horizon 100, no reset jitter), import random-target and goal-directed demonstration datasets (studio/pendulum_demos.py sources), train state-ridge on each, and matched-start Lab against a hold baseline on seeds 101–104 for both children.",
+      "zh": "请在新项目「复现 · 伺服摆模仿 · 2026-11-29」按笔记重做修正模型闭环：伺服摆模板场景；任务 pivot 到达 0.6 rad（误差带 0.1，驻留 10，上限 100，无重置抖动）；导入随机目标与目标导向两套示教（与 studio/pendulum_demos.py 同源）；分别 state-ridge 训练；在种子 101–104 上与保持基线做匹配起点 Lab 对比两次。"
+    },
+    "estimate": {
+      "en": "~20 min · CPU",
+      "zh": "约 20 分钟 · CPU"
+    },
+    "steps": [
+      {
+        "op": "create_project",
+        "args": {
+          "name": "复现 · 伺服摆模仿 · 2026-11-29"
+        }
+      },
+      {
+        "op": "import_scene",
+        "args": {
+          "project": "{project}",
+          "name": "伺服摆杆 · 修正支柱 · 初始状态",
+          "template": "pendulum.xml"
+        },
+        "note": {
+          "en": "Original revision scene-20261128T173430047842Z.",
+          "zh": "原始 scene-20261128T173430047842Z。"
+        }
+      },
+      {
+        "op": "create_task",
+        "args": {
+          "project": "{project}",
+          "name": "摆到 0.6 rad 并保持（修正模型）",
+          "revision": "{revision}",
+          "coordinate": 0,
+          "target": 0.6,
+          "band": 0.1,
+          "ticks": 100,
+          "dwell": 10,
+          "jitter": 0
+        },
+        "note": {
+          "en": "Original task-7fabbdb5b07de9dae3fc3f0fc311726bb1f30cc75a6fae8c45d7152bd5b82c23.",
+          "zh": "原始 task-7fabbdb5…。"
+        }
+      },
+      {
+        "op": "add_sample_dataset",
+        "args": {
+          "project": "{project}",
+          "sample": "b96c8e7f66fbdf1a6456acc28d23fde55a95b910b88e8f96f8cbd0f578c7afde"
+        },
+        "note": {
+          "en": "Original demo-0c3777a79479f5d26a974f39ae6ac0ebc08c67ab37e9684c4e735321357f0e77.",
+          "zh": "原始随机目标 demo-0c3777a7…。"
+        }
+      },
+      {
+        "op": "add_sample_dataset",
+        "args": {
+          "project": "{project}",
+          "sample": "3ce4149d149817c108f6135224647cc247d75a2fe0b7d58fa496a87219b25dfb"
+        },
+        "note": {
+          "en": "The goal-directed reach sample (pendulum-reach-demonstrations.json); original demo-7012ce69….",
+          "zh": "目标导向到达示教样例（pendulum-reach-demonstrations.json）；原始 demo-7012ce69…。"
+        }
+      },
+      {
+        "op": "deploy_policy",
+        "args": {
+          "project": "{project}",
+          "name": "保持初始姿态 · 基线（修正模型）",
+          "kind": "linear",
+          "task": "{task}",
+          "content": {
+            "schema": "mujoco.linear.v1",
+            "actuators": [
+              "pivot"
+            ],
+            "weights": [
+              [
+                1,
+                0
+              ]
+            ],
+            "bias": [
+              0
+            ]
+          }
+        },
+        "note": {
+          "en": "Comparator in runs 8fb23920 and 09e555c0.",
+          "zh": "运行 8fb23920、09e555c0 的对照策略。"
+        }
+      },
+      {
+        "op": "start_training",
+        "args": {
+          "project": "{project}",
+          "name": "pendulum-demonstrations · state-ridge（修正模型）",
+          "trainer": "state-ridge",
+          "dataset": "{dataset_random}"
+        },
+        "note": {
+          "en": "Original job a82608fd → 09e555c0 eval.",
+          "zh": "原始 a82608fd → 评测 09e555c0。"
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "{project}",
+          "name": "随机目标模仿 vs 保持姿态 · 修正模型 · seeds 101-104",
+          "revision": "{revision}",
+          "task": "{task}",
+          "policy": "{policy_random_child}",
+          "compare": "{policy_hold}",
+          "seeds": "101-104"
+        },
+        "note": {
+          "en": "Ledger 09e555c0a85c41b88052efecfebe9cec.",
+          "zh": "账本 09e555c0…。"
+        }
+      },
+      {
+        "op": "start_training",
+        "args": {
+          "project": "{project}",
+          "name": "pendulum-reach-demonstrations · state-ridge（修正模型）",
+          "trainer": "state-ridge",
+          "dataset": "{dataset_reach}"
+        },
+        "note": {
+          "en": "Original job 2cbdada0 → 8fb23920 eval.",
+          "zh": "原始 2cbdada0 → 评测 8fb23920。"
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "{project}",
+          "name": "目标导向模仿 vs 保持姿态 · 修正模型 · seeds 101-104",
+          "revision": "{revision}",
+          "task": "{task}",
+          "policy": "{policy_reach_child}",
+          "compare": "{policy_hold}",
+          "seeds": "101-104"
+        },
+        "note": {
+          "en": "Ledger 8fb23920ff8942929abc781c5a036a55.",
+          "zh": "账本 8fb23920…。"
+        }
+      }
+    ]
+  }
+}

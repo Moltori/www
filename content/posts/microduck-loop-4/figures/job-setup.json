@@ -1,0 +1,50 @@
+{
+ "headers": [
+  {
+   "en": "Field",
+   "zh": "\u5b57\u6bb5"
+  },
+  {
+   "en": "Value",
+   "zh": "\u6570\u503c"
+  }
+ ],
+ "rows": [
+  [
+   "Job",
+   "4d7c9c61279d4d7a822ab4a9b91e6e36"
+  ],
+  [
+   "Parent",
+   "c1c3e8e696ec44f89232406fd1c900a2 (1600 updates)"
+  ],
+  [
+   "Recipe",
+   "\u7814\u7a76\u7b14\u8bb0 \u00b7 512 envs \u00d7 600 updates (b945d6aa\u2026)"
+  ],
+  [
+   "Seed",
+   "31"
+  ],
+  [
+   "Envs \u00d7 updates",
+   "512 \u00d7 600"
+  ],
+  [
+   "Total updates",
+   "2200"
+  ],
+  [
+   "Transitions",
+   "7,372,800"
+  ],
+  [
+   "Wall time",
+   "~15 min (11:28:56\u201311:44:15 UTC)"
+  ],
+  [
+   "Actor SHA-256",
+   "bf7a4843692612e8\u2026"
+  ]
+ ]
+}

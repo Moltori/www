@@ -1,0 +1,137 @@
+{
+  "slug": "agent-operated-workbench",
+  "title": {
+    "en": "An Agent-Operated Workbench: One Catalog for UI, MCP and CLI",
+    "zh": "由智能体操作的工作台：UI、MCP 与 CLI 共用一套目录"
+  },
+  "date": "2026-11-28",
+  "authors": [
+    "Moltori team"
+  ],
+  "tags": [
+    "assistant",
+    "rungent",
+    "mcp",
+    "benchmark",
+    "approvals"
+  ],
+  "abstract": {
+    "en": "Moltori exposes 112 operations through one catalog that the workbench UI, the rungent assistant, MCP and the CLI all call. Writes carry approval cards, forms and name resolution. We drove a CartPole compare → collect → train loop from three sentences, ran a contract suite (9/11) and a 23-scenario benchmark (18/21 on qwen3.7-plus → flash, form rate 1.0, zero safety violations), and report where six live audits found the assistant path broken.",
+    "zh": "Moltori 把 112 个操作放进一套目录，工作台 UI、rungent 助手、MCP 与 CLI 调用的都是它。写操作带审批卡、表单和名字解析。我们用三句话驱动了 CartPole 的对比 → 收集 → 训练闭环，跑了契约套件（9/11）和 23 个场景的基准（qwen3.7-plus → flash 18/21，表单率 1.0，0 次安全违规），并如实报告六份线上审计中助手路径失败的地方。"
+  },
+  "project": "p-0f5660658ed44926",
+  "runs": [
+    "510e87eec5be4a368041e80d9042c3c9",
+    "6529f3a96d3a4ec8a71f172c99c24703"
+  ],
+  "draft": false,
+  "loop": "loop-dc4d3f29f05c",
+  "reproduce": {
+    "prompt": {
+      "en": "Redo this note in a new project named \"Reproduce · agent-operated workbench · 2026-11-29\": start the scene from the CartPole template (name it CartPole); create the task \"保持直立 · 带初始扰动\" (pole_angle 0 ± 0.2 rad, dwell 20, horizon 120, reset jitter ±0.6 rad); deploy two linear policies on it, \"PD 平衡 · 手工增益\" with cart_force gains [-1, 25, -1.5, 4] and \"零力对照\" with all-zero weights; then compare \"PD 平衡 · 手工增益\" against \"零力对照\" from matched starts on seeds 101–104 (four trials per policy) as the run \"手工 PD vs 零力 · seeds 101-104\". Ask me before every write and leave other projects alone.",
+      "zh": "请在新项目「复现 · agent 操作工作台 · 2026-11-29」里重做这篇笔记：从 CartPole 模板建场景（名称 CartPole）；创建任务「保持直立 · 带初始扰动」（pole_angle 0 ± 0.2 rad，驻留 20，上限 120，重置扰动 ±0.6 rad）；在该任务上部署两条线性策略：「PD 平衡 · 手工增益」，cart_force 增益 [-1, 25, -1.5, 4]，以及权重全零的「零力对照」；然后在种子 101–104 上从匹配起点对比「PD 平衡 · 手工增益」与「零力对照」（每条策略 4 次试验），运行名「手工 PD vs 零力 · seeds 101-104」。每次写入前请我确认，不要动其他项目。"
+    },
+    "estimate": {
+      "en": "~10 min · A800 Lab only",
+      "zh": "约 10 分钟 · 仅 A800 Lab"
+    },
+    "steps": [
+      {
+        "op": "create_project",
+        "args": {
+          "name": "复现 · agent 操作工作台 · 2026-11-29"
+        }
+      },
+      {
+        "op": "import_scene",
+        "args": {
+          "project": "{project}",
+          "name": "CartPole",
+          "template": "cartpole.xml"
+        }
+      },
+      {
+        "op": "create_task",
+        "args": {
+          "project": "{project}",
+          "name": "保持直立 · 带初始扰动",
+          "revision": "{revision}",
+          "coordinate": 1,
+          "target": 0,
+          "band": 0.2,
+          "ticks": 120,
+          "dwell": 20,
+          "jitter": 0.6
+        }
+      },
+      {
+        "op": "deploy_policy",
+        "args": {
+          "project": "{project}",
+          "name": "PD 平衡 · 手工增益",
+          "kind": "linear",
+          "task": "{task}",
+          "content": {
+            "schema": "mujoco.linear.v1",
+            "actuators": [
+              "cart_force"
+            ],
+            "weights": [
+              [
+                -1,
+                25,
+                -1.5,
+                4
+              ]
+            ],
+            "bias": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "op": "deploy_policy",
+        "args": {
+          "project": "{project}",
+          "name": "零力对照",
+          "kind": "linear",
+          "task": "{task}",
+          "content": {
+            "schema": "mujoco.linear.v1",
+            "actuators": [
+              "cart_force"
+            ],
+            "weights": [
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bias": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "{project}",
+          "name": "手工 PD vs 零力 · seeds 101-104",
+          "revision": "{revision}",
+          "task": "{task}",
+          "policy": "{policy_hand}",
+          "compare": "{policy_zero}",
+          "seeds": "101-104"
+        },
+        "note": {
+          "en": "Blog demo used the same pattern (no training).",
+          "zh": "博客演示同属此模式（不含训练）。"
+        }
+      }
+    ]
+  }
+}

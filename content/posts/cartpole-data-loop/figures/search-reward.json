@@ -1,0 +1,28 @@
+{
+  "xLabel": {
+    "en": "Search generation (job)",
+    "zh": "搜索代次（训练任务）"
+  },
+  "yLabel": {
+    "en": "Best training reward",
+    "zh": "最佳训练奖励"
+  },
+  "series": [
+    {
+      "name": {
+        "en": "mujoco-coordinate-search",
+        "zh": "mujoco-coordinate-search"
+      },
+      "points": [
+        {
+          "x": 1,
+          "y": -2.231
+        },
+        {
+          "x": 2,
+          "y": -2.191
+        }
+      ]
+    }
+  ]
+}

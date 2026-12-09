@@ -1,0 +1,19 @@
+{
+  "headers": [
+    { "en": "Class", "zh": "类别" },
+    { "en": "Operations", "zh": "操作数" },
+    { "en": "Approval", "zh": "审批" },
+    { "en": "Opens a host form", "zh": "关联宿主表单" },
+    { "en": "Declares resolve", "zh": "声明 resolve" },
+    { "en": "Risk high / medium", "zh": "风险 高 / 中" }
+  ],
+  "rows": [
+    ["read (incl. whoami, search)", "47", "never", "0", "41", "—"],
+    ["form (role)", "20", "never", "—", "4", "—"],
+    ["create", "16", "card", "13", "15", "0 / 9"],
+    ["update", "28", "card", "7", "28", "6 / 16"],
+    ["delete", "1", "card", "0", "1", "0 / 1"],
+    ["total", "112", "45 cards", "20", "89", "6 / 26"]
+  ],
+  "highlight": [[5, 1], [5, 2], [5, 4]]
+}

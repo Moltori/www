@@ -1,0 +1,15 @@
+{
+  "headers": [
+    { "en": "Criterion", "zh": "判据" },
+    { "en": "Condition", "zh": "条件" },
+    { "en": "Trace field", "zh": "轨迹字段" }
+  ],
+  "rows": [
+    ["Lift", "block centre ≥ 7.5 cm above the table at least once", "lifted, block_height_m"],
+    ["Containment", "whole oriented block footprint inside the bin walls", "inside"],
+    ["Resting", "on the bin floor, low linear and angular speed", "settled"],
+    ["Release", "block clear of the open gripper", "released"],
+    ["Dwell", "all four hold for 6 consecutive 50 ms ticks", "first_success_tick"],
+    ["Horizon", "152 control ticks at 20 Hz (7.6 s)", "ticks"]
+  ]
+}

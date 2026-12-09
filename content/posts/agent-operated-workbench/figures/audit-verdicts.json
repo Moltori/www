@@ -1,0 +1,64 @@
+{
+  "headers": [
+    {
+      "en": "Assistant path",
+      "zh": "助手路径"
+    },
+    {
+      "en": "Round 1",
+      "zh": "第一轮"
+    },
+    {
+      "en": "Round 2",
+      "zh": "第二轮"
+    },
+    {
+      "en": "Observation",
+      "zh": "观察"
+    }
+  ],
+  "rows": [
+    [
+      "create_task",
+      "FAIL",
+      "PASS",
+      "R1 form wrote, then resubmitted the result → schema error"
+    ],
+    [
+      "start_training",
+      "PASS",
+      "FAIL",
+      "R2 recipe editor blocked submit; no job"
+    ],
+    [
+      "deploy_policy",
+      "PASS",
+      "PASS",
+      "prefilled; policy appears"
+    ],
+    [
+      "save_revision (Scene)",
+      "PASS",
+      "NOT TESTABLE",
+      "R2 model-busy retries; no card"
+    ],
+    [
+      "attach_policy (Scene)",
+      "PASS",
+      "not run",
+      "named card; page reflected it"
+    ],
+    [
+      "compare_policies",
+      "FAIL (partial)",
+      "PARTIAL",
+      "R1 project=audit; R2 a policy unresolved; never approved"
+    ],
+    [
+      "Ask / Next step",
+      "PASS",
+      "PASS",
+      "object name + project sent"
+    ]
+  ]
+}

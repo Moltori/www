@@ -1,0 +1,62 @@
+{
+  "headers": [
+    {
+      "en": "Fit",
+      "zh": "拟合"
+    },
+    {
+      "en": "w_θ",
+      "zh": "w_θ"
+    },
+    {
+      "en": "w_θ̇ (s)",
+      "zh": "w_θ̇（s）"
+    },
+    {
+      "en": "bias (rad)",
+      "zh": "偏置（rad）"
+    },
+    {
+      "en": "Val. MSE",
+      "zh": "验证 MSE"
+    },
+    {
+      "en": "Command at θ = 0",
+      "zh": "θ = 0 时指令"
+    }
+  ],
+  "rows": [
+    [
+      "Random-target, fixed (job a82608fd)",
+      "1.039",
+      "0.014",
+      "−0.000",
+      "0.0075",
+      "−0.000 rad"
+    ],
+    [
+      "Goal-directed, fixed (job 2cbdada0)",
+      "−0.004",
+      "−0.000",
+      "0.602",
+      "0.0003",
+      "0.602 rad"
+    ],
+    [
+      "Random-target, before the fix (job b9ac47ff)",
+      "0.442",
+      "0.097",
+      "0.006",
+      "0.154",
+      "0.006 rad"
+    ],
+    [
+      "Goal-directed, before the fix (job 14363286)",
+      "0.003",
+      "0.0005",
+      "0.600",
+      "0.0003",
+      "0.600 rad"
+    ]
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "microduck-locomotion",
+  "title": {
+    "en": "Microduck Locomotion: A Public Walking Robot, PPO on One A800, and Two Simulators That Disagree",
+    "zh": "Microduck 行走：公开的双足机器人、单卡 A800 上的 PPO，以及两套互相矛盾的仿真"
+  },
+  "date": "2026-11-28",
+  "authors": ["Moltori team"],
+  "tags": ["microduck", "locomotion", "ppo", "sim-to-sim", "evaluation"],
+  "abstract": {
+    "en": "We rebuilt Pollen Robotics' Microduck velocity-tracking task from public sources inside the Moltori workbench, evaluated Pollen's published walking actor, and trained PPO children from scratch on one A800 (up to 1 600 updates, 12.3 M transitions per job). Three results stand out. The published actor has a command dead zone: it is inert at 0.12 m/s and walks at 0.30 m/s. Native mjlab evaluation and CPU playback with a BAM servo model disagree: the 600-update child walks at 0.139 m/s natively but cannot start walking after a standing phase in playback; the 1 600-update child walks at 0.09 m/s in playback without falls but never stands still. No actor, including the published one, meets the descriptor's 0.075 m/s forward tolerance.",
+    "zh": "我们在 Moltori 工作台中依据公开资料重建了 Pollen Robotics Microduck 的速度跟踪任务，评估了 Pollen 发布的行走策略，并在单卡 A800 上从零训练 PPO 子策略（最多 1 600 次更新，单个作业 1 230 万次转移）。主要结论有三：已发布策略存在指令死区，0.12 m/s 时几乎不动，0.30 m/s 时可以行走；原生 mjlab 评估与带 BAM 舵机模型的 CPU 回放结论不一致，600 次更新的子策略原生前进 0.139 m/s，但在回放中站立之后无法起步，1 600 次更新的子策略在回放中以 0.09 m/s 行走且不摔倒，却始终无法静止站立；包括已发布策略在内，没有任何策略满足任务描述中 0.075 m/s 的前进误差容限。"
+  },
+  "project": "microduck",
+  "reproduce": {
+    "prompt": {
+      "en": "Reproduce the Microduck locomotion study on localhost:8770 in project microduck (name a new loop if needed). Train with recipe microduck-velocity-ppo: smoke 3 updates, then seed 11 with 128 envs × 32 updates, seed 21 with 512 envs × 600 from scratch, then resume the 600-update job with +1000 updates (1600 total, seed 21). After each trained actor, run cluster playback evaluation against Pollen's published walking policy e36332d3… on seeds 1–4 with the 0.30 m/s walk schedule. Report native and playback numbers from the stored runs.",
+      "zh": "在 localhost:8770 的 microduck 项目中复现 Microduck 行走研究（必要时新建循环）。用 microduck-velocity-ppo 配方：3 次更新冒烟；种子 11、128 环境 × 32 次更新；种子 21、512 环境 × 600 次从零训练；再从 600 次作业续训 +1000 次（累计 1600、种子 21）。每次训练产出策略后，在 cluster 回放后端对 Pollen 已发布行走策略 e36332d3… 运行种子 1–4 的匹配评估（前进日程 0.30 m/s）。汇报各运行记录中的原生与回放数字。"
+    },
+    "estimate": {
+      "en": "~90 min on one A800 · CPU playback between jobs",
+      "zh": "单卡 A800 约 90 分钟 · 作业间 CPU 回放"
+    },
+    "steps": [
+      {
+        "op": "interaction_train",
+        "args": {
+          "project": "microduck",
+          "recipe_id": "16569ad0e8edc422c5807507fbc8c1eaf17d40c71552adbb45ea23357facc94e",
+          "seed": 11,
+          "max_seconds": 2700
+        },
+        "note": { "en": "Velocity-tracking PPO defaults · 32 updates → job c455b5ca…", "zh": "Velocity-tracking PPO defaults · 32 次 → 作业 c455b5ca…" }
+      },
+      {
+        "op": "interaction_evaluate",
+        "args": {
+          "project": "microduck",
+          "backend": "cluster",
+          "actor": "7f609dc57f6130c20a56d623d39ce13f9e1b5518978a8b8717748ac39a8b99b2",
+          "compare": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+          "seeds": [1, 2, 3, 4]
+        },
+        "note": { "en": "Run 889c9dc3… (0.30 m/s walk)", "zh": "运行 889c9dc3…（0.30 m/s 前进）" }
+      },
+      {
+        "op": "interaction_train",
+        "args": {
+          "project": "microduck",
+          "recipe_id": "b945d6aa8c517f4e34d092853e7cd7767d3d3b9f3f7911d5ac120cc3489eb694",
+          "seed": 21,
+          "max_seconds": 2700
+        },
+        "note": { "en": "512 × 600 from scratch → job ed6332de…", "zh": "512 × 600 从零 → 作业 ed6332de…" }
+      },
+      {
+        "op": "interaction_evaluate",
+        "args": {
+          "project": "microduck",
+          "backend": "cluster",
+          "actor": "619dba9b3deb71bc5d40b3bb000ce34c3646b19c1bbaf3072ebbea51e8daae33",
+          "compare": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+          "seeds": [1, 2, 3, 4]
+        },
+        "note": { "en": "Run 42870631…", "zh": "运行 42870631…" }
+      },
+      {
+        "op": "interaction_train",
+        "args": {
+          "project": "microduck",
+          "recipe_id": "1f5ff6b05efe670fec942fb60aaba52deb2310c05c7377eecb6c373623568354",
+          "parent": "ed6332de6e444a32beb7d3ef5914941d",
+          "seed": 21,
+          "max_seconds": 2700
+        },
+        "note": { "en": "+1000 resume → job c1c3e8e6…, actor 5b70b1ff…", "zh": "续训 +1000 → 作业 c1c3e8e6…、策略 5b70b1ff…" }
+      },
+      {
+        "op": "interaction_evaluate",
+        "args": {
+          "project": "microduck",
+          "backend": "cluster",
+          "actor": "5b70b1ff0b331d9898e53fae0517c097a3ac63e7c85b7d53561c99c4b542e606",
+          "compare": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+          "seeds": [1, 2, 3, 4]
+        },
+        "note": { "en": "Run 85ba52f4…", "zh": "运行 85ba52f4…" }
+      }
+    ]
+  },
+  "runs": [
+    "551994deaadd407b81c2ed3cec3c9174",
+    "889c9dc3dba34d1c8bd4747495e3c336",
+    "4287063113a6485ebfb18641bee47bb4",
+    "85ba52f4bae24e34b28457a0ea68bc22"
+  ],
+  "draft": false
+}

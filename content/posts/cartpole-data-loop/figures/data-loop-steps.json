@@ -1,0 +1,64 @@
+{
+  "headers": [
+    {
+      "en": "Step",
+      "zh": "步骤"
+    },
+    {
+      "en": "Operation",
+      "zh": "操作"
+    },
+    {
+      "en": "Ledger object",
+      "zh": "账本对象"
+    },
+    {
+      "en": "Result",
+      "zh": "结果"
+    }
+  ],
+  "rows": [
+    [
+      "1 Collect",
+      "collect_dataset (run 6529f3a9, tuned PD)",
+      "dataset demo-8e96c37e",
+      "4 episodes, 99 frames (3 train / 1 validation)"
+    ],
+    [
+      "2 Imitate",
+      "start_training · state-ridge",
+      "job 886c270d → policy c49f39cb",
+      "train MSE 0.229, validation MSE 0.163 (73 / 26 frames)"
+    ],
+    [
+      "3 Search",
+      "start_training · mujoco-coordinate-search",
+      "job 4f2a2c09 → policy cb9aab4d",
+      "378 rollouts, reward -2.231, validation 0/2"
+    ],
+    [
+      "4 Compare",
+      "compare_policies · seeds 111–114",
+      "runs e492f0e0, 78a93245",
+      "imitation 4/4 vs parent 4/4; search gen 1 0/4 vs parent 4/4"
+    ],
+    [
+      "4b Search again",
+      "start_training · parent = cb9aab4d",
+      "job 7b05dbba → policy e1fe2eac",
+      "378 rollouts, reward -2.191, validation 0/2; vs gen 1 both 0/4 (run cad1cf75)"
+    ],
+    [
+      "5 Drive",
+      "attach_policy · run_policy 60 · pause_policy",
+      "live session (case record)",
+      "1225 physics steps (2.45 s), then paused"
+    ],
+    [
+      "6 Assistant",
+      "collect_dataset, start_training (approved)",
+      "dataset demo-d729de2d, job 71ea8559",
+      "same 99 frames; same checkpoint c49f39cb"
+    ]
+  ]
+}

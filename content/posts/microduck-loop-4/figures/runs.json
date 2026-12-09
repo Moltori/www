@@ -1,0 +1,19 @@
+{
+ "project": "microduck",
+ "items": [
+  {
+   "id": "92aaab128f7c439a9807e48937f442c4",
+   "label": {
+    "en": "2200 vs 1600 playback",
+    "zh": "2200 \u5bf9 1600 \u56de\u653e"
+   }
+  },
+  {
+   "id": "85ba52f4bae24e34b28457a0ea68bc22",
+   "label": {
+    "en": "1600 vs Pollen playback",
+    "zh": "1600 \u5bf9 Pollen \u56de\u653e"
+   }
+  }
+ ]
+}

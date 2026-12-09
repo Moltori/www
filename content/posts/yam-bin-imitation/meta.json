@@ -1,0 +1,106 @@
+{
+  "slug": "yam-bin-imitation",
+  "title": {
+    "en": "YAM Block into Bin: A Full Imitation Loop from IK Teacher to Live Student",
+    "zh": "YAM 方块入盒：从 IK 教师到在线学生的完整模仿闭环"
+  },
+  "date": "2026-11-29",
+  "authors": ["Moltori team"],
+  "tags": ["yam", "manipulation", "imitation", "data-loop", "reproducibility", "evaluation"],
+  "abstract": {
+    "en": "On the yam project we close a loop: an IK teacher on the bin scene, the bin-imitation trainer rolling 176 randomized placements on the gateway (176/176 successes, ridge fit over 26 752 ticks, 20/20 held-out CPU checks), an A800 matched-start evaluation of the student against the teacher on seeds 201–208 at 152 ticks (8/8 vs 8/8; student mean 0.63 cm to bin centre, teacher 0.77 cm; first success at tick 138 on every student seed), and a live drive of the student in the shared world. Every number is read from loop, job and run records on http://127.0.0.1:8770.",
+    "zh": "在 yam 项目上我们跑通完整闭环：方块入盒场景上的 IK 教师、网关在 176 个随机布置上执行的 bin-imitation 训练（教师 176/176 成功，26 752 个控制步岭回归拟合，CPU 留出检验 20/20）、A800 上学生与教师在种子 201–208、152 步时的匹配起点评测（均为 8/8；学生到盒中心均值 0.63 cm，教师 0.77 cm；学生各种子首次成功均为第 138 步），以及学生在共享世界中的在线驱动。每个数字均读自 http://127.0.0.1:8770 上的循环、训练任务与评估记录。"
+  },
+  "project": "yam",
+  "loop": "loop-f9207a815c8b",
+  "runs": ["4c30562f90ab4db6a95f55de501159d8"],
+  "reproduce": {
+    "prompt": {
+      "en": "Create a new project named like \"Repro · YAM bin imitation · 2026-11-29\". Copy YAM's scene revision \"蓝色方块入红盒 · 研究笔记起点\" (scene-20261128T164237019984Z) into it as its starting scene; the IK teacher is worker:bin-cuda. Start a loop asking whether a student that sees only one overhead frame at reset can match the teacher on unseen placements. Train a bin-imitation student from that teacher on the same revision, then compare student vs teacher on seeds 201–208 for 152 ticks at tolerance 4. When evaluation passes, attach the student on the Scene policy tab, preview inputs, drive until the block is placed, pause and detach. Ask me before each write.",
+      "zh": "新建一个项目，名称类似「复现 · YAM 方块入盒模仿 · 2026-11-29」。把 YAM 项目的场景修订「蓝色方块入红盒 · 研究笔记起点」（scene-20261128T164237019984Z）复制进来作为起始场景，IK 教师为 worker:bin-cuda。开一个循环，问题：只看复位时一帧顶视相机构图的学生，能否在未见过摆放上达到教师成功率。用 bin-imitation 在该修订上从教师训练学生，再在种子 201–208、152 步、容差 4 下做学生与教师的匹配起点评测。评估通过后，在场景页策略面板挂载学生，预览输入，驱动至方块入盒后暂停并卸载。每次写入前问我确认。"
+    },
+    "estimate": {
+      "en": "~25 min · CPU gateway training + ~5 min on the A800 evaluation",
+      "zh": "约 25 分钟 · 网关 CPU 训练 + 约 5 分钟 A800 评估"
+    },
+    "steps": [
+      {
+        "op": "create_project",
+        "args": {
+          "name": "复现 · YAM 方块入盒模仿 · 2026-11-29"
+        }
+      },
+      {
+        "op": "import_scene",
+        "args": {
+          "project": "<new project id>",
+          "name": "蓝色方块入红盒 · 研究笔记起点",
+          "revision": "scene-20261128T164237019984Z"
+        },
+        "note": {
+          "en": "Copies yam's revision into the new project; the later steps use the copy.",
+          "zh": "把 yam 的修订复制进新项目；后续步骤使用这份副本。"
+        }
+      },
+      {
+        "op": "start_loop",
+        "args": {
+          "project": "<new project id>",
+          "title": "方块入盒 · 相机条件学生",
+          "question": "只看开局一帧顶视相机的学生，能否在未参与训练的摆放上达到 IK 教师？",
+          "revision": "<copied revision id>",
+          "parent_policy": "worker:bin-cuda"
+        },
+        "note": {
+          "en": "Creates loop-f9207a815c8b on yam; your rerun gets a new loop id.",
+          "zh": "yam 上对应 loop-f9207a815c8b；复现会得到新 loop id。"
+        }
+      },
+      {
+        "op": "start_training",
+        "args": {
+          "project": "<new project id>",
+          "name": "方块入盒学生 · 176 次示教",
+          "trainer": "bin-imitation",
+          "revision": "<copied revision id>",
+          "teacher": "worker:bin-cuda",
+          "loop": "<loop id>"
+        },
+        "note": {
+          "en": "Reference job 2179b929aad14357a3442ff732af5130: 176/176 teacher demos, student project:91c8b5d5ac12a21322186aec78b312e8.",
+          "zh": "参考任务 2179b929aad14357a3442ff732af5130：教师 176/176，学生 project:91c8b5d5ac12a21322186aec78b312e8。"
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "<new project id>",
+          "name": "学生 vs IK 教师 · 方块入盒 · 152 tick · seeds 201-208",
+          "revision": "<copied revision id>",
+          "policy": "<student policy id from job>",
+          "compare": "worker:bin-cuda",
+          "seeds": "201-208",
+          "horizon": 152,
+          "loop": "<loop id>"
+        },
+        "note": {
+          "en": "Reference run 4c30562f90ab4db6a95f55de501159d8.",
+          "zh": "参考评估 4c30562f90ab4db6a95f55de501159d8。"
+        }
+      },
+      {
+        "op": "attach_binding",
+        "args": {
+          "project": "<new project id>",
+          "binding": "<student binding id>",
+          "world": "sim"
+        },
+        "note": {
+          "en": "Then open_binding, preview_policy_inputs, run_binding until ~152 ticks, pause_binding, detach_binding under the shared world lock.",
+          "zh": "随后 open_binding、preview、驱动约 152 步、pause、detach；共享世界须持 flock。"
+        }
+      }
+    ]
+  },
+  "draft": false
+}

@@ -1,0 +1,74 @@
+{
+  "slug": "microduck-loop-4",
+  "title": {
+    "en": "Microduck Loop #4: +600 Updates from the 1600-Update Parent Regresses Playback",
+    "zh": "Microduck 循环 #4：自 1600 次父策略续训 600 次后回放退步"
+  },
+  "date": "2026-11-29",
+  "authors": ["Moltori team"],
+  "tags": ["microduck", "locomotion", "ppo", "loop", "evaluation"],
+  "abstract": {
+    "en": "Loop #4 resumed PPO from the 1600-update parent (job c1c3e8e6) with recipe 研究笔记 · 512 envs × 600 updates, seed 31, for 600 more updates (2 200 total, 7.37 M transitions in ~15 min on one A800). Playback against the parent on seeds 1–4 shows slower forward tracking (mean walk vx 0.076 vs 0.091 m/s) and strong positive yaw drift during walk (+0.20 rad/s) and stop (+0.29 rad/s), with no falls. Native forward speed rose to 0.103 m/s while playback regressed. The loop concluded as regressed; the next step is turn/yaw recipe changes or a fresh seed, not more updates alone. An assistant rerun with the same inputs (loop #5) trained a different child that walks faster than the parent but barely turns, so the regression does not reproduce: one GPU PPO run cannot decide the question.",
+    "zh": "循环 #4 自 1600 次更新的父作业（c1c3e8e6）续训，配方为「研究笔记 · 512 envs × 600 updates」，种子 31，再训练 600 次（累计 2200 次、约 737 万次转移，单卡 A800 约 15 分钟）。与父策略在种子 1–4 上的回放对比显示：前进变慢（行走阶段平均 vx 0.076 对 0.091 m/s）、行走与停止阶段出现明显正向偏航漂移（约 +0.20 / +0.29 rad/s），无摔倒。原生前进速度升到 0.103 m/s，但回放退步。循环结论为退步；下一步应调 turn/yaw 配方或换种子重训，而非单纯加长训练。助手用同样输入复现（循环 #5）得到另一个子策略：行走快于父策略但几乎不转向，因此「退步」未能复现——单次 GPU PPO 训练不足以回答这个问题。"
+  },
+  "project": "microduck",
+  "loop": "loop-1495f64d959b",
+  "runs": ["92aaab128f7c439a9807e48937f442c4", "85ba52f4bae24e34b28457a0ea68bc22"],
+  "reproduce": {
+    "prompt": {
+      "en": "In project microduck, start a new research loop. Resume PPO from the packaged actor produced by training job c1c3e8e696ec44f89232406fd1c900a2 (1600 cumulative updates, seed 21) using the saved recipe「研究笔记 · 512 envs × 600 updates」(512 envs, 600 new updates, seed 31, max_seconds 2700). When training completes, evaluate the new actor against the parent actor 5b70b1ff0b331d9898e53fae0517c097a3ac63e7c85b7d53561c99c4b542e606 on the cluster playback backend with seeds 1–4. Then open the Scene walking view, select the new actor (name ends with seed 31), preset forward 0.30 m/s, open, play ~20 s and pause; repeat with the parent for contrast. Conclude the loop from playback metrics.",
+      "zh": "在 microduck 项目中新建一条研究循环。从训练作业 c1c3e8e696ec44f89232406fd1c900a2 产出的封装策略（累计 1600 次更新、种子 21）续训：使用已存配方「研究笔记 · 512 envs × 600 updates」，512 并行环境、再训 600 次更新、种子 31、时限 2700 秒。训练完成后，在 cluster 回放后端用种子 1–4 评估新策略，对照父策略 5b70b1ff0b331d9898e53fae0517c097a3ac63e7c85b7d53561c99c4b542e606。随后在场景行走视图中分别选用新策略（名称以 seed 31 结尾）与父策略，预设前进 0.30 m/s，打开、播放约 20 秒后暂停，对比观感。根据回放指标为循环写下结论。"
+    },
+    "estimate": {
+      "en": "~20 min on one A800 · CPU playback",
+      "zh": "单卡 A800 约 20 分钟 · CPU 回放"
+    },
+    "steps": [
+      {
+        "op": "interaction_train",
+        "args": {
+          "project": "microduck",
+          "recipe_id": "b945d6aa8c517f4e34d092853e7cd7767d3d3b9f3f7911d5ac120cc3489eb694",
+          "parent": "c1c3e8e696ec44f89232406fd1c900a2",
+          "seed": 31,
+          "max_seconds": 2700,
+          "loop": "loop-1495f64d959b"
+        },
+        "note": {
+          "en": "Creates job 4d7c9c61279d4d7a822ab4a9b91e6e36 and actor bf7a4843…",
+          "zh": "生成作业 4d7c9c61279d4d7a822ab4a9b91e6e36 与策略 bf7a4843…"
+        }
+      },
+      {
+        "op": "interaction_evaluate",
+        "args": {
+          "project": "microduck",
+          "backend": "cluster",
+          "actor": "bf7a4843692612e8b2308120991f2d8e6d09414dbb84e0b3ce41f1af71a3adb3",
+          "compare": "5b70b1ff0b331d9898e53fae0517c097a3ac63e7c85b7d53561c99c4b542e606",
+          "seeds": [1, 2, 3, 4],
+          "loop": "loop-1495f64d959b"
+        },
+        "note": {
+          "en": "Run 92aaab128f7c439a9807e48937f442c4",
+          "zh": "运行 92aaab128f7c439a9807e48937f442c4"
+        }
+      },
+      {
+        "op": "interaction_sim",
+        "args": {
+          "project": "microduck",
+          "backend": "cluster",
+          "op": "open",
+          "actor": "bf7a4843692612e8b2308120991f2d8e6d09414dbb84e0b3ce41f1af71a3adb3",
+          "command": [0.3, 0, 0]
+        },
+        "note": {
+          "en": "Scene walking view; repeat for parent actor 5b70b1ff…",
+          "zh": "场景行走视图；父策略 5b70b1ff… 重复同样操作"
+        }
+      }
+    ]
+  },
+  "draft": false
+}

@@ -1,0 +1,48 @@
+{
+ "xLabel": {
+  "en": "Policy",
+  "zh": "策略"
+ },
+ "yLabel": {
+  "en": "Phase-mean measured velocity",
+  "zh": "阶段平均测得速度"
+ },
+ "categories": [
+  {
+   "en": "Published (e36332d3)",
+   "zh": "已发布（e36332d3）"
+  },
+  {
+   "en": "Parent-1600 (5b70b1ff)",
+   "zh": "父策略 1600（5b70b1ff）"
+  },
+  {
+   "en": "Child-2200 (bf7a4843)",
+   "zh": "子策略 2200（bf7a4843）"
+  }
+ ],
+ "series": [
+  {
+   "name": {
+    "en": "Walk forward vx (m/s)",
+    "zh": "前进 vx（m/s）"
+   },
+   "values": [
+    0.11164224993259364,
+    0.09117694159061103,
+    0.07636260188360101
+   ]
+  },
+  {
+   "name": {
+    "en": "Walk forward wz (rad/s)",
+    "zh": "前进 wz（rad/s）"
+   },
+   "values": [
+    -0.0455232082822173,
+    -0.09809553368482923,
+    0.19958436478641411
+   ]
+  }
+ ]
+}

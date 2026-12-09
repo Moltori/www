@@ -1,0 +1,38 @@
+{
+  "headers": [
+    {
+      "en": "Metric",
+      "zh": "\u6307\u6807"
+    },
+    {
+      "en": "Value",
+      "zh": "\u6570\u503c"
+    }
+  ],
+  "rows": [
+    [
+      "Teacher rollouts passing",
+      "176/176"
+    ],
+    [
+      "Fitted control ticks",
+      "26,752"
+    ],
+    [
+      "Held-out CPU checks",
+      "20/20"
+    ],
+    [
+      "Student checkpoint",
+      "91c8b5d5ac12a213\u2026"
+    ],
+    [
+      "Ridge \u03bb",
+      "0.03"
+    ],
+    [
+      "Random features",
+      "40"
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "project": "yam",
+  "items": [
+    {
+      "id": "317a5b731cc04dc98d11db4e552712b3",
+      "label": {
+        "en": "IK teacher vs learned clone · 152 ticks · seeds 101–104",
+        "zh": "IK 教师 vs 学习克隆 · 152 步 · 种子 101–104"
+      }
+    },
+    {
+      "id": "a537edf2ab324f3ab0809998aa017407",
+      "label": {
+        "en": "Same pair · default 20-tick horizon (protocol error)",
+        "zh": "同一对策略 · 默认 20 步时长（协议错误）"
+      }
+    }
+  ]
+}

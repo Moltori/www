@@ -1,0 +1,16 @@
+{
+  "headers": [
+    { "en": "Controller", "zh": "控制器" },
+    { "en": "Seed 101", "zh": "种子 101" },
+    { "en": "Seed 102", "zh": "种子 102" },
+    { "en": "Seed 103", "zh": "种子 103" },
+    { "en": "Seed 104", "zh": "种子 104" }
+  ],
+  "rows": [
+    ["IK teacher · 152 ticks", "pass · 0.84 cm · t=138", "pass · 0.77 cm · t=145", "pass · 0.71 cm · t=138", "pass · 0.78 cm · t=143"],
+    ["Learned clone · 152 ticks", "pass · 0.77 cm · t=138", "pass · 0.58 cm · t=138", "pass · 0.57 cm · t=138", "pass · 0.60 cm · t=138"],
+    ["IK teacher · 20 ticks", "miss · 21.86 cm", "miss · 19.44 cm", "miss · 22.83 cm", "miss · 18.39 cm"],
+    ["Learned clone · 20 ticks", "miss · 21.86 cm", "miss · 19.44 cm", "miss · 22.83 cm", "miss · 18.39 cm"]
+  ],
+  "highlight": [[0, 1], [0, 2], [0, 3], [0, 4], [1, 1], [1, 2], [1, 3], [1, 4]]
+}

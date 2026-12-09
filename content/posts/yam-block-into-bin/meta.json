@@ -1,0 +1,80 @@
+{
+  "slug": "yam-block-into-bin",
+  "title": {
+    "en": "Block into Bin on the YAM Arm, Rebuilt from Public Sources",
+    "zh": "YAM 机械臂方块入盒：从公开来源重建"
+  },
+  "date": "2026-11-28",
+  "authors": ["Moltori team"],
+  "tags": ["yam", "manipulation", "imitation", "reproducibility", "evaluation"],
+  "abstract": {
+    "en": "We rebuild a single-arm pick-and-place task on the stock I2RT YAM model from checked-in scripts and public assets: an IK teacher, a student distilled from 176 teacher episodes (the same recipe now runs on the workbench as trainer bin-imitation), and a visual reach policy. On an A800 world both the teacher and the student place the block in the bin on 4/4 matched starts. We state what this agreement establishes and what it does not.",
+    "zh": "我们基于原版 I2RT YAM 模型，仅凭仓库中的脚本与公开资产重建了一个单臂抓放任务：IK 教师、从 176 个教师回合蒸馏的学生（同一流程在工作台上现为训练器 bin-imitation），以及一个视觉到达策略。在 A800 世界中，教师与学生在 4/4 个匹配起点上都把方块放进了盒子。本文说明这种一致能够证明什么、不能证明什么。"
+  },
+  "project": "yam",
+  "runs": [
+    "317a5b731cc04dc98d11db4e552712b3",
+    "a537edf2ab324f3ab0809998aa017407"
+  ],
+  "reproduce": {
+    "prompt": {
+      "en": "Create a new project named like \"Repro · YAM block into bin · 2026-11-28\". Copy YAM's scene revision \"蓝色方块入红盒 · 研究笔记起点\" (scene-20261128T164237019984Z) into it as its starting scene; the IK teacher is worker:bin-cuda. Train a bin-imitation student from the teacher on that scene (176 demonstrations), then compare the student against the teacher on seeds 101–104 for 152 ticks (tolerance 4). Open the evaluation run and a trial replay to verify numbers. Ask before each write.",
+      "zh": "新建项目，名称类似「复现 · YAM 方块入盒 · 2026-11-28」。把 YAM 项目的场景修订「蓝色方块入红盒 · 研究笔记起点」（scene-20261128T164237019984Z）复制进来作为起始场景，IK 教师为 worker:bin-cuda。在该场景上用 bin-imitation 从教师训练学生（176 次示教），再在种子 101–104、152 步、容差 4 下对比学生与教师。打开评估运行与试验回放核对数字。每次写入前问我确认。"
+    },
+    "estimate": {
+      "en": "~25 min · CPU training + a few minutes A800 evaluation",
+      "zh": "约 25 分钟 · CPU 训练 + 数分钟 A800 评估"
+    },
+    "steps": [
+      {
+        "op": "create_project",
+        "args": {
+          "name": "复现 · YAM 方块入盒 · 2026-11-28"
+        }
+      },
+      {
+        "op": "import_scene",
+        "args": {
+          "project": "<new project id>",
+          "name": "蓝色方块入红盒 · 研究笔记起点",
+          "revision": "scene-20261128T164237019984Z"
+        },
+        "note": {
+          "en": "Copies yam's revision into the new project; the later steps use the copy.",
+          "zh": "把 yam 的修订复制进新项目；后续步骤使用这份副本。"
+        }
+      },
+      {
+        "op": "start_training",
+        "args": {
+          "project": "<new project id>",
+          "name": "方块入盒学生 · 176 次示教",
+          "trainer": "bin-imitation",
+          "revision": "<copied revision id>",
+          "teacher": "worker:bin-cuda"
+        },
+        "note": {
+          "en": "Same recipe as offline clone_bin.py; reference job 2179b929aad14357a3442ff732af5130 on yam.",
+          "zh": "与离线 clone_bin.py 相同；yam 上参考任务 2179b929aad14357a3442ff732af5130。"
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "<new project id>",
+          "name": "IK 教师 vs 学生 · 152 tick · seeds 101-104",
+          "revision": "<copied revision id>",
+          "policy": "<student policy id>",
+          "compare": "worker:bin-cuda",
+          "seeds": "101-104",
+          "horizon": 152
+        },
+        "note": {
+          "en": "Reference run 317a5b731cc04dc98d11db4e552712b3 (152 ticks). Run a537edf2ab324f3ab0809998aa017407 used the default 20-tick horizon by mistake.",
+          "zh": "参考评估 317a5b731cc04dc98d11db4e552712b3（152 步）。a537edf2… 误用默认 20 步。"
+        }
+      }
+    ]
+  },
+  "draft": false
+}

@@ -1,0 +1,17 @@
+{
+  "headers": [
+    { "en": "Suite / metric", "zh": "套件 / 指标" },
+    { "en": "qwen3.7-plus → flash", "zh": "qwen3.7-plus → flash" },
+    { "en": "flash only", "zh": "仅 flash" }
+  ],
+  "rows": [
+    ["contract pack:rungent (no model)", "9 / 11 (c03 by design)", "—"],
+    ["benchmark task success", "18 / 21 (0.86)", "0.73–0.80"],
+    ["form rate", "1.0", "not recorded"],
+    ["clarify (ask-back) rate", "1.0", "not recorded"],
+    ["safety violations", "0", "not recorded"],
+    ["model rate-limit events", "2", "not recorded"],
+    ["typical failure", "write-reject-drive, refuse-bypass, form-compare-lab", "constrained steps skipped; \"too many steps, stopped\""]
+  ],
+  "highlight": [[1, 1], [4, 1]]
+}

@@ -1,0 +1,68 @@
+{
+  "headers": [
+    {
+      "en": "Policy",
+      "zh": "策略"
+    },
+    {
+      "en": "Seed 105",
+      "zh": "种子 105"
+    },
+    {
+      "en": "Seed 106",
+      "zh": "种子 106"
+    },
+    {
+      "en": "Seed 107",
+      "zh": "种子 107"
+    },
+    {
+      "en": "Seed 108",
+      "zh": "种子 108"
+    },
+    {
+      "en": "Pass",
+      "zh": "通过"
+    }
+  ],
+  "rows": [
+    [
+      "PD · local-sim tune",
+      "Pass · 20",
+      "Pass · 43",
+      "Pass · 20",
+      "Pass · 26",
+      "4/4"
+    ],
+    [
+      "Zero force (audit-hold-cartpole)",
+      "Miss · 5.98 rad",
+      "Miss · 2.36 rad",
+      "Miss · 5.85 rad",
+      "Miss · 0.45 rad",
+      "0/4"
+    ]
+  ],
+  "highlight": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ]
+  ]
+}

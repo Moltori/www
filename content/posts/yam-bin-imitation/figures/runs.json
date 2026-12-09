@@ -1,0 +1,19 @@
+{
+  "project": "yam",
+  "items": [
+    {
+      "id": "2179b929aad14357a3442ff732af5130",
+      "label": {
+        "en": "bin-imitation training \u00b7 176 teacher demos",
+        "zh": "bin-imitation \u8bad\u7ec3 \u00b7 176 \u6b21\u6559\u5e08\u793a\u6559"
+      }
+    },
+    {
+      "id": "4c30562f90ab4db6a95f55de501159d8",
+      "label": {
+        "en": "Student vs IK teacher \u00b7 seeds 201\u2013208 \u00b7 152 ticks",
+        "zh": "\u5b66\u751f vs IK \u6559\u5e08 \u00b7 \u79cd\u5b50 201\u2013208 \u00b7 152 \u6b65"
+      }
+    }
+  ]
+}

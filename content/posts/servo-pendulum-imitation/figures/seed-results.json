@@ -1,0 +1,116 @@
+{
+  "headers": [
+    {
+      "en": "Run · policy",
+      "zh": "运行 · 策略"
+    },
+    {
+      "en": "Seed 101",
+      "zh": "种子 101"
+    },
+    {
+      "en": "Seed 102",
+      "zh": "种子 102"
+    },
+    {
+      "en": "Seed 103",
+      "zh": "种子 103"
+    },
+    {
+      "en": "Seed 104",
+      "zh": "种子 104"
+    },
+    {
+      "en": "Passed",
+      "zh": "通过"
+    }
+  ],
+  "rows": [
+    [
+      "09e555c0 · random-target child",
+      "Miss, 0.603",
+      "Miss, 0.603",
+      "Miss, 0.603",
+      "Miss, 0.603",
+      "0/4"
+    ],
+    [
+      "09e555c0 · hold baseline",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "0/4"
+    ],
+    [
+      "8fb23920 · goal-directed child",
+      "Pass at tick 31, 0.041",
+      "Pass at tick 31, 0.041",
+      "Pass at tick 31, 0.041",
+      "Pass at tick 31, 0.041",
+      "4/4"
+    ],
+    [
+      "8fb23920 · hold baseline",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "0/4"
+    ],
+    [
+      "Before the fix: 78aae0ff · random-target child",
+      "Miss, 0.598",
+      "Miss, 0.598",
+      "Miss, 0.598",
+      "Miss, 0.598",
+      "0/4"
+    ],
+    [
+      "Before the fix: 78aae0ff · hold baseline",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "0/4"
+    ],
+    [
+      "Before the fix: b2ec1cc5 · goal-directed child",
+      "Miss, 0.130",
+      "Miss, 0.130",
+      "Miss, 0.130",
+      "Miss, 0.130",
+      "0/4"
+    ],
+    [
+      "Before the fix: b2ec1cc5 · hold baseline",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "Miss, 0.600",
+      "0/4"
+    ]
+  ],
+  "highlight": [
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ]
+  ]
+}

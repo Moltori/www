@@ -1,0 +1,339 @@
+{
+  "slug": "cartpole-data-loop",
+  "title": {
+    "en": "Carrying CartPole from Scene to Evaluated Policy on a Live Workbench",
+    "zh": "在线上工作台把 CartPole 从场景带到经过评估的策略"
+  },
+  "date": "2026-11-28",
+  "authors": [
+    "Moltori team"
+  ],
+  "tags": [
+    "cartpole",
+    "matched-start evaluation",
+    "imitation learning",
+    "cross-entropy search",
+    "data loop",
+    "assistant"
+  ],
+  "abstract": {
+    "en": "We test whether an agent-operated workbench can carry a control problem from an imported scene to an evaluated policy with evidence on its ledger. On a MuJoCo Warp CartPole world on an A800 VM, matched-start Lab runs separate a locally tuned linear controller (4/4 seeds, replicated 4/4 by an assistant-initiated run) from hand, LQR and zero-force baselines (1/4, 0/4, 0/4). The data loop then collects the tuned controller's trajectories, trains a ridge imitation child that matches its parent's pass rate on fresh seeds but recovers 14 ticks later on three of four, and runs two generations of a cross-entropy search that fail every evaluation seed. Every number is read from run, job and dataset records that the reader can open.",
+    "zh": "我们检验一个由 agent 操作的工作台，能否把控制问题从导入的场景带到经过评估的策略，并在账本上留下证据。在 A800 虚拟机上的 MuJoCo Warp CartPole 世界里，匹配起点的 Lab 运行把本地调参的线性控制器（4/4 种子，助手发起的运行复现 4/4）与手工增益、LQR 增益和零力基线（1/4、0/4、0/4）区分开。随后的数据闭环收集调参控制器的轨迹，训练出的岭回归模仿子策略在新种子上与父策略通过率相同，但四个种子中有三个晚 14 tick 恢复；两代交叉熵搜索在所有评估种子上都失败。每个数字都读自读者可以打开的运行、训练任务与数据集记录。"
+  },
+  "project": "p-0f5660658ed44926",
+  "runs": [
+    "6529f3a96d3a4ec8a71f172c99c24703",
+    "e2511b99e2f74ccbada5b0be8e9ca362",
+    "9cc6897703bb463395538a0c5d545d6a",
+    "510e87eec5be4a368041e80d9042c3c9",
+    "e492f0e0afdd42629cf250ce32357a48",
+    "78a932452b3a48f482efc0b60b83f710",
+    "cad1cf75c3994af08113b23bf2092a7d"
+  ],
+  "draft": false,
+  "loop": "loop-b734377d38c0",
+  "reproduce": {
+    "prompt": {
+      "en": "In a new project named \"Reproduce · CartPole data loop · 2026-11-29\", repeat the CartPole note end to end: CartPole balance template scene, task “Hold upright · with initial perturbation”（保持直立 · 带初始扰动） (pole_angle 0±0.2 rad, dwell 20, horizon 120, reset jitter ±0.6 rad), deploy hand PD gains [-1,25,-1.5,4], LQR [1,20,1.6,3], locally tuned PD [0.2,25,0.8,5], and a zero-force baseline; Lab compare each against zero on seeds 101–104; collect the tuned PD run, train state-ridge imitation, compare child vs tuned parent on 111–114, then run two generations of mujoco-coordinate-search on the task (second generation parented on the first child) and compare each search child to its parent on 111–114. Use the same trainer defaults as the original jobs; wait for every Lab and training job to finish.",
+      "zh": "请在新项目「复现 · CartPole 数据闭环 · 2026-11-29」里按研究笔记重做全过程：用 CartPole balance 模板导入场景；创建任务「保持直立 · 带初始扰动」（pole_angle 0±0.2 rad，驻留 20，上限 120，重置扰动 ±0.6 rad）；部署手工 PD [-1,25,-1.5,4]、LQR [1,20,1.6,3]、本地调参 PD [0.2,25,0.8,5] 与零力基线；分别在种子 101–104 上与零力做匹配起点 Lab 对比；从调参 PD 的运行收集轨迹，用 state-ridge 训练模仿子策略，在 111–114 上与调参 PD 父策略对比；再用 mujoco-coordinate-search 在任务上训练两代（第二代以第一代子策略为 parent），并在 111–114 上分别与父策略对比。训练器参数与线上一致，每次写入先征求审批，等 Lab 与训练任务完成。"
+    },
+    "estimate": {
+      "en": "~50 min · A800 (two search jobs dominate)",
+      "zh": "约 50 分钟 · A800（两代搜索占主要时间）"
+    },
+    "steps": [
+      {
+        "op": "create_project",
+        "args": {
+          "name": "复现 · CartPole 数据闭环 · 2026-11-29"
+        },
+        "note": {
+          "en": "Original project p-0f5660658ed44926.",
+          "zh": "原始项目 p-0f5660658ed44926。"
+        }
+      },
+      {
+        "op": "import_scene",
+        "args": {
+          "project": "{project}",
+          "name": "CartPole",
+          "template": "cartpole.xml"
+        },
+        "note": {
+          "en": "Original revision scene-20261128T015120345238Z.",
+          "zh": "原始修订 scene-20261128T015120345238Z。"
+        }
+      },
+      {
+        "op": "create_task",
+        "args": {
+          "project": "{project}",
+          "name": "保持直立 · 带初始扰动",
+          "revision": "{revision}",
+          "coordinate": 1,
+          "target": 0,
+          "band": 0.2,
+          "ticks": 120,
+          "dwell": 20,
+          "jitter": 0.6
+        },
+        "note": {
+          "en": "Original task-1cba9676a75e87d22d6b2b02e5a011e3dd09b143e9ac5191246311219a59b96f.",
+          "zh": "原始 task-1cba9676…。"
+        }
+      },
+      {
+        "op": "deploy_policy",
+        "args": {
+          "project": "{project}",
+          "name": "audit-hold-cartpole",
+          "kind": "linear",
+          "task": "{task}",
+          "content": {
+            "schema": "mujoco.linear.v1",
+            "actuators": [
+              "cart_force"
+            ],
+            "weights": [
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "bias": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "op": "deploy_policy",
+        "args": {
+          "project": "{project}",
+          "name": "PD 平衡 · 手工增益",
+          "kind": "linear",
+          "task": "{task}",
+          "content": {
+            "schema": "mujoco.linear.v1",
+            "actuators": [
+              "cart_force"
+            ],
+            "weights": [
+              [
+                -1,
+                25,
+                -1.5,
+                4
+              ]
+            ],
+            "bias": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "op": "deploy_policy",
+        "args": {
+          "project": "{project}",
+          "name": "PD 平衡 · LQR 增益",
+          "kind": "linear",
+          "task": "{task}",
+          "content": {
+            "schema": "mujoco.linear.v1",
+            "actuators": [
+              "cart_force"
+            ],
+            "weights": [
+              [
+                1,
+                20,
+                1.6,
+                3
+              ]
+            ],
+            "bias": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "op": "deploy_policy",
+        "args": {
+          "project": "{project}",
+          "name": "PD 平衡 · 本地仿真调参",
+          "kind": "linear",
+          "task": "{task}",
+          "content": {
+            "schema": "mujoco.linear.v1",
+            "actuators": [
+              "cart_force"
+            ],
+            "weights": [
+              [
+                0.2,
+                25,
+                0.8,
+                5
+              ]
+            ],
+            "bias": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "{project}",
+          "name": "PD 平衡 vs 零力 · 带扰动 · seeds 101-104",
+          "revision": "{revision}",
+          "task": "{task}",
+          "policy": "{policy_hand}",
+          "compare": "{policy_zero}",
+          "seeds": "101-104"
+        },
+        "note": {
+          "en": "Ledger run e2511b99e2f74ccbada5b0be8e9ca362.",
+          "zh": "账本运行 e2511b99…。"
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "{project}",
+          "name": "LQR 增益 vs 零力 · 带扰动 · seeds 101-104",
+          "revision": "{revision}",
+          "task": "{task}",
+          "policy": "{policy_lqr}",
+          "compare": "{policy_zero}",
+          "seeds": "101-104"
+        },
+        "note": {
+          "en": "Ledger run 9cc6897703bb463395538a0c5d545d6a.",
+          "zh": "账本运行 9cc68977…。"
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "{project}",
+          "name": "调参 PD vs 零力 · 扰动 ±0.6 rad · seeds 101-104",
+          "revision": "{revision}",
+          "task": "{task}",
+          "policy": "{policy_tuned}",
+          "compare": "{policy_zero}",
+          "seeds": "101-104"
+        },
+        "note": {
+          "en": "Ledger run 6529f3a96d3a4ec8a71f172c99c24703.",
+          "zh": "账本运行 6529f3a9…。"
+        }
+      },
+      {
+        "op": "collect_dataset",
+        "args": {
+          "project": "{project}",
+          "run": "{run_tuned_lab}",
+          "name": "调参 PD 的 Lab 轨迹 · seeds 101-104"
+        },
+        "note": {
+          "en": "Original demo-8e96c37e…; 99 frames.",
+          "zh": "原始 demo-8e96c37e…；99 帧。"
+        }
+      },
+      {
+        "op": "start_training",
+        "args": {
+          "project": "{project}",
+          "name": "调参 PD 的 Lab 轨迹 · state-ridge",
+          "trainer": "state-ridge",
+          "dataset": "{dataset}"
+        },
+        "note": {
+          "en": "Original job 886c270d → policy c49f39cb.",
+          "zh": "原始训练 886c270d → 策略 c49f39cb。"
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "{project}",
+          "name": "模仿子策略 vs PD 父策略 · seeds 111-114",
+          "revision": "{revision}",
+          "task": "{task}",
+          "policy": "{policy_child}",
+          "compare": "{policy_tuned}",
+          "seeds": "111-114"
+        },
+        "note": {
+          "en": "Ledger run e492f0e0afdd42629cf250ce32357a48.",
+          "zh": "账本运行 e492f0e0…。"
+        }
+      },
+      {
+        "op": "start_training",
+        "args": {
+          "project": "{project}",
+          "name": "保持直立 · 带初始扰动 · search gen 1",
+          "trainer": "mujoco-coordinate-search",
+          "task": "{task}"
+        },
+        "note": {
+          "en": "Original job 4f2a2c09 → cb9aab4d; 378 rollouts, search seeds 101–103.",
+          "zh": "原始 4f2a2c09 → cb9aab4d。"
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "{project}",
+          "name": "搜索子策略 vs PD 父策略 · seeds 111-114",
+          "revision": "{revision}",
+          "task": "{task}",
+          "policy": "{policy_search1}",
+          "compare": "{policy_tuned}",
+          "seeds": "111-114"
+        },
+        "note": {
+          "en": "Ledger run 78a932452b3a48f482efc0b60b83f710.",
+          "zh": "账本运行 78a93245…。"
+        }
+      },
+      {
+        "op": "start_training",
+        "args": {
+          "project": "{project}",
+          "name": "保持直立 · 带初始扰动 · search gen 2",
+          "trainer": "mujoco-coordinate-search",
+          "task": "{task}",
+          "parent": "{policy_search1}"
+        },
+        "note": {
+          "en": "Original job 7b05dbba → e1fe2eac.",
+          "zh": "原始 7b05dbba → e1fe2eac。"
+        }
+      },
+      {
+        "op": "compare_policies",
+        "args": {
+          "project": "{project}",
+          "name": "搜索第二代 vs 第一代 · seeds 111-114",
+          "revision": "{revision}",
+          "task": "{task}",
+          "policy": "{policy_search2}",
+          "compare": "{policy_search1}",
+          "seeds": "111-114"
+        },
+        "note": {
+          "en": "Ledger run cad1cf75c3994af08113b23bf2092a7d.",
+          "zh": "账本运行 cad1cf75…。"
+        }
+      }
+    ]
+  }
+}

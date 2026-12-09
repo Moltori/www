@@ -1,0 +1,32 @@
+{
+  "headers": [
+    { "en": "Controller", "zh": "控制器" },
+    { "en": "Input", "zh": "输入" },
+    { "en": "Output", "zh": "输出" },
+    { "en": "Training data", "zh": "训练数据" },
+    { "en": "Fit check", "zh": "拟合检验" }
+  ],
+  "rows": [
+    [
+      "IK teacher · bin-policy.json (worker:bin-cuda)",
+      "block and bin XY from the overhead image + phase clock",
+      "6 joint targets per phase goal; scripted gripper",
+      "2 502 damped-least-squares IK solutions (2 144 fit / 358 held out)",
+      "held-out joint RMSE 5.2 × 10⁻⁴ rad"
+    ],
+    [
+      "Learned student · bin-student (bin-imitation / clone_bin.py)",
+      "block and bin XY at reset + episode tick",
+      "all 7 drive targets (incl. gripper), 2 per call",
+      "176 teacher episodes, 26 752 control ticks",
+      "20/20 fresh CPU MuJoCo episodes"
+    ],
+    [
+      "Visual reach · yam-reach.json",
+      "blue-cube image centroid (cubic features)",
+      "7 gravity-compensated targets above the cube",
+      "460 rendered IK demonstrations",
+      "per-joint RMSE ≈ 5 × 10⁻³ … 1.6 × 10⁻² rad"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="moltori-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141824"/>
+      <stop offset="100%" stop-color="#0B0E17"/>
+    </linearGradient>
+    <linearGradient id="moltori-shell" x1="12" y1="14" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B4561"/>
+      <stop offset="100%" stop-color="#22283A"/>
+    </linearGradient>
+    <linearGradient id="moltori-ember" x1="16" y1="48" x2="48" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="52%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="moltori-core" x1="26" y1="22" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded obsidian crucible tile -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#moltori-bg)" stroke="#2A3248" stroke-width="1.5"/>
+  <!-- Outer molting shell (faceted crucible opening outward) -->
+  <path d="M13 46V21.5L23.5 14L27.5 19.5L19.5 25V46H13Z" fill="url(#moltori-shell)"/>
+  <path d="M51 46V21.5L40.5 14L36.5 19.5L44.5 25V46H51Z" fill="url(#moltori-shell)"/>
+  <!-- Emerging molten origami M-fold (molten + molt + ori) -->
+  <path d="M18.5 47V22.5L32 34.5L45.5 22.5V47H39.5V35.5L32 42.2L24.5 35.5V47H18.5Z" fill="url(#moltori-ember)"/>
+  <!-- Kinetic origin / robotic joint pivot rising from the forge -->
+  <circle cx="32" cy="21" r="4.4" fill="url(#moltori-core)"/>
+  <circle cx="32" cy="21" r="1.7" fill="#141824"/>
+</svg>

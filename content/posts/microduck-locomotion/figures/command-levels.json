@@ -1,0 +1,52 @@
+{
+ "headers": [
+  {
+   "en": "Condition",
+   "zh": "条件"
+  },
+  {
+   "en": "Run",
+   "zh": "运行"
+  },
+  {
+   "en": "Published actor",
+   "zh": "已发布策略"
+  },
+  {
+   "en": "Child",
+   "zh": "子策略"
+  }
+ ],
+ "rows": [
+  [
+   "Walk 0.12 m/s, seeds 1–4",
+   "551994de",
+   "vx +0.000 · inert",
+   "Child-32: vx −0.000 · inert"
+  ],
+  [
+   "Walk 0.30 m/s, seeds 1–4",
+   "889c9dc3",
+   "vx +0.110 to +0.114",
+   "Child-32: vx +0.182, wz +1.48, falls at tick 105"
+  ],
+  [
+   "Free run 300 decisions, 0.12 m/s, seed 1",
+   "README",
+   "6.6 mm total",
+   "—"
+  ],
+  [
+   "Free run 300 decisions, 0.30 m/s, seed 1",
+   "README",
+   "0.585 m total, no fall",
+   "—"
+  ],
+  [
+   "Free run 300 decisions, 0.6 rad/s, seed 1",
+   "README",
+   "≈ 0.092 rad, then settles",
+   "—"
+  ]
+ ]
+}

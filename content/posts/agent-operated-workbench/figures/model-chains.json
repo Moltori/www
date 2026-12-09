@@ -1,0 +1,11 @@
+{
+  "yLabel": { "en": "Benchmark task success", "zh": "基准任务成功率" },
+  "categories": [
+    { "en": "plus → flash", "zh": "plus → flash" },
+    { "en": "flash only (low)", "zh": "仅 flash（低）" },
+    { "en": "flash only (high)", "zh": "仅 flash（高）" }
+  ],
+  "series": [
+    { "name": { "en": "task success", "zh": "任务成功率" }, "values": [0.86, 0.73, 0.8] }
+  ]
+}

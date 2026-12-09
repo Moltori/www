@@ -1,0 +1,54 @@
+{
+  "project": "p-0f5660658ed44926",
+  "items": [
+    {
+      "id": "6529f3a96d3a4ec8a71f172c99c24703",
+      "label": {
+        "en": "Lab: tuned PD vs zero force · seeds 101–104",
+        "zh": "Lab：调参 PD vs 零力 · 种子 101–104"
+      }
+    },
+    {
+      "id": "e2511b99e2f74ccbada5b0be8e9ca362",
+      "label": {
+        "en": "Lab: hand gains vs zero force · seeds 101–104",
+        "zh": "Lab：手工增益 vs 零力 · 种子 101–104"
+      }
+    },
+    {
+      "id": "9cc6897703bb463395538a0c5d545d6a",
+      "label": {
+        "en": "Lab: LQR gains vs zero force · seeds 101–104",
+        "zh": "Lab：LQR 增益 vs 零力 · 种子 101–104"
+      }
+    },
+    {
+      "id": "510e87eec5be4a368041e80d9042c3c9",
+      "label": {
+        "en": "Assistant-initiated Lab · seeds 105–108",
+        "zh": "助手发起 Lab · 种子 105–108"
+      }
+    },
+    {
+      "id": "e492f0e0afdd42629cf250ce32357a48",
+      "label": {
+        "en": "Imitation child vs PD parent · seeds 111–114",
+        "zh": "模仿子策略 vs PD 父策略 · 种子 111–114"
+      }
+    },
+    {
+      "id": "78a932452b3a48f482efc0b60b83f710",
+      "label": {
+        "en": "Search gen 1 vs PD parent · seeds 111–114",
+        "zh": "搜索第一代 vs PD 父策略 · 种子 111–114"
+      }
+    },
+    {
+      "id": "cad1cf75c3994af08113b23bf2092a7d",
+      "label": {
+        "en": "Search gen 2 vs gen 1 · seeds 111–114",
+        "zh": "搜索第二代 vs 第一代 · 种子 111–114"
+      }
+    }
+  ]
+}
