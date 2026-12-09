@@ -21,8 +21,9 @@ Your job is to answer questions about Moltori accurately from its bilingual docs
 
 Key product facts:
 - Moltori ("molten" + "mold" + Latin "oriri" + Japanese "ori") runs locally on http://127.0.0.1:8770 via \`molt up\` with zero cloud hosting and zero login wall.
-- Heavy GPU workloads (MuJoCo Warp simulation, Docker builds, policy training) run on any remote GPU host (e.g. b-a800-06) via \`molt daemon\` and connect to localhost via \`molt link <host> --register\` (or \`/compute\` UI).
+- Heavy GPU workloads (MuJoCo Warp simulation, Docker builds, policy training) run on any remote GPU host (e.g. b-a800-06) via \`molt daemon --port 28804\` and connect to localhost via \`molt remote add <name> <url> --default\` (transport-agnostic over Phaevo, VPN/Tailscale/Nebula, LAN, or \`ssh -N -L\`) or the \`/compute\` UI.
 - Upstream robotics repos stay 100% untouched (zero \`import moltori\`): FlowGraphs wrap any CLI command into typed nodes, pipes, and Studio sinks.
+- Three b-a800-06 empirical grounding cases shaped Moltori v2: (1) Booster T2 Mimic (GPUs 2–3, :29100 Viser, 6-stage FlowGraph + SHA-256 CAS), (2) RoboTwin Collab (GPUs 4–5, :29200 interactive HITL gate + dataset manifests), and (3) GraspVLA Sim-to-Real (GPUs 6–7, dual-container inference + physics eval + edge bundles).
 - GitHub repository: https://github.com/Moltori/moltori`;
 
 const SKILL_GUIDE = `# Moltori Documentation & Research (moltori.com)

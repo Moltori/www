@@ -60,21 +60,38 @@ jobs:
       - name: Build static pages, Rungent island & knowledge bundle
         run: npm run build
 
-      - name: Check required GitHub secrets
+      - name: Check required Cloudflare credentials
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in Moltori/www repository secrets to deploy to moltori.com."
             exit 1
           fi
 
-      - name: Verify Cloudflare Worker secrets are set
-        run: |
-          names=$(npx wrangler secret list --format json | jq -r '.[].name' || true)
-          missing=0
-          for s in RUNGENT_SIGNING_KEY RUNGENT_SECRET VISITOR_SECRET DASHSCOPE_API_KEY; do
-            grep -qx "$s" <<<"$names" || { echo "::error::Worker secret $s is not set (npx wrangler secret put $s)."; missing=1; }
-          done
-          exit $missing
-
-      - name: Deploy Worker to https://moltori.com
+      - name: Deploy Worker & assets to https://moltori.com
         run: npx wrangler deploy
+
+      - name: Ensure Worker secrets are provisioned
+        env:
+          GH_DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+        run: |
+          existing=$(npx wrangler secret list --format json | jq -r '.[].name' || true)
+          if ! grep -qx "RUNGENT_SIGNING_KEY" <<<"$existing"; then
+            node -e 'import("node:crypto").then(({generateKeyPairSync})=>{const {privateKey}=generateKeyPairSync("ed25519");const j=privateKey.export({format:"jwk"});j.kid="moltori-site-1";process.stdout.write(JSON.stringify(j));})' | npx wrangler secret put RUNGENT_SIGNING_KEY
+          fi
+          if ! grep -qx "RUNGENT_SECRET" <<<"$existing"; then
+            openssl rand -hex 32 | tr -d '\n' | npx wrangler secret put RUNGENT_SECRET
+          fi
+          if ! grep -qx "VISITOR_SECRET" <<<"$existing"; then
+            openssl rand -hex 32 | tr -d '\n' | npx wrangler secret put VISITOR_SECRET
+          fi
+          if [ -n "$GH_DASHSCOPE_API_KEY" ]; then
+            printf '%s' "$GH_DASHSCOPE_API_KEY" | npx wrangler secret put DASHSCOPE_API_KEY
+          elif ! grep -qx "DASHSCOPE_API_KEY" <<<"$existing"; then
+            echo "::error::Set DASHSCOPE_API_KEY in Moltori/www repository secrets or via wrangler secret put."
+            exit 1
+          fi
+
+      - name: Smoke-test live https://moltori.com
+        run: |
+          curl -fsSL https://moltori.com/healthz | grep -qx ok
+          curl -fsSL https://moltori.com/rungent/v0/info | grep -q "Moltori Assistant"
