@@ -7,37 +7,48 @@ order: 2
 
 ## One catalog, several ways in
 
-Every Moltori feature is an operation: list projects, acquire a world lease, import a scene, save an attachment revision, start training, run an evaluation… The web app, the assistant, MCP, the CLI and the Python SDK call one 130+ operation catalog, with the same names, arguments and results; writes ask for confirmation everywhere.
+Every Moltori feature is an operation: list projects, probe compute daemons, acquire a world lease, import a scene, wrap a repository node, start training, run an evaluation… The web app, the auto-booted local Rungent 0.13 assistant (`⌘J`), MCP (`/mcp`), the unified `molt` CLI (`@rungent/cli`), and the Python SDK call one **188-operation OpenAPI / `x-rungent` catalog**, with identical names, arguments, and results; writes ask for confirmation everywhere.
 
 | Way in | For |
 |---|---|
-| The assistant in the web app | Mode 2 collaboration while you watch |
-| MCP | Claude Code, Cursor and other MCP clients: every read and search |
-| CLI | Agents in a terminal or script: reads and writes, writes confirmed in the terminal |
+| Local assistant (`⌘J`) | Auto-booted by `molt up` (DashScope / Gemini / OpenAI); Mode 2 collaboration with approval cards |
+| Unified `molt` CLI (`@rungent/cli`) | Local lifecycle (`up`, `daemon`, `remote`, FlowGraphs) plus every live MCP tool (`molt tools`, `molt search`, `molt list-daemons`) with zero login on localhost |
+| MCP (`/mcp`) | Claude Code, Cursor, Codex and other Streamable HTTP MCP clients on `http://127.0.0.1:8770/mcp` |
 | Python client / SDK (`moltori.py`) | Standalone scriptable access to any catalog operation, trial ZIP downloads and reproduction |
-| skill.md | Teaching an agent how Moltori is used |
+| `skill.md` & `llms.txt` | Teaching any coding agent how Moltori works without manual prompt wiring |
 
-## Identity
+## Zero-login local identity
 
-Agents authenticate with a **Moltori API token** (`# local-first: no login token needed on localhost`) and act as your standalone Moltori operator identity: they see the same workspaces, projects, and compute you see in the web app.
+When running locally via `molt up`, Moltori authenticates loopback requests automatically as `local-operator` (protected by loopback `Host`/`Origin` guards). Local agents, `molt` CLI commands, and the built-in Rungent assistant work immediately without cloud accounts or browser sign-in.
 
 ## MCP
 
-The MCP endpoint is `/mcp` on the workbench's host (Streamable HTTP). It offers every read operation and search: an agent can look up projects, loops, jobs and evaluations and read the records a conclusion rests on. For writes, use the CLI or the assistant in the web app. In Claude Code:
+The MCP endpoint is `http://127.0.0.1:8770/mcp` (Streamable HTTP). In Claude Code:
 
 ```sh
-claude mcp add --transport http moltori http://127.0.0.1:8770/mcp \
-  --header "# local-first: no login token needed on localhost"
+claude mcp add --transport http moltori http://127.0.0.1:8770/mcp
 ```
 
-## CLI
+## Unified CLI (`molt` + `@rungent/cli`)
+
+`molt` runs both local lifecycle commands (`molt up`, `molt daemon`, `molt remote`) and every gateway MCP tool dynamically through `@rungent/cli` with zero login on localhost:
 
 ```sh
-npx @rungent/cli login http://127.0.0.1:8770
-rungent-cli tools
+# 1. Start the local workbench + auto-booted Rungent 0.13 sidecar
+molt up
+
+# 2. Discover and call any of the 188 live gateway operations via Rungent
+molt status
+molt tools
+molt search "daemon"
+molt list-daemons
+molt list-projects
+
+# Mutating commands prompt for confirmation (or pass --yes in scripts)
+molt --yes save-daemon --name b-a800-06 --url http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN"
 ```
 
-Write operations ask for confirmation in the terminal.
+Every Rungent command emits structured JSON on stdout (`0` ok, `1` tool error, `2` usage, `3` auth, `4` network) and supports `--host <url>` for targeting another instance.
 
 ## Download and reproduce a trial
 

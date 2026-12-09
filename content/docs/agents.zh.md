@@ -5,39 +5,50 @@ group: use
 order: 2
 ---
 
-## 一套操作，几种入口
+## 一套目录，多种入口
 
-Moltori 的每个功能都是一项操作：列出项目、租用仿真世界、导入场景、保存挂接配置版本、开始训练、发起评估……网页、助手、MCP、CLI 和 Python SDK 调用的是同一份 130+ 操作目录，名字、参数和结果都一样；写入同样要确认。
+Moltori 的每个功能都是一项标准操作：列出项目、探测 GPU 算力守护进程、租用仿真世界、封装仓库节点、开始训练、发起评估……网页端、`molt up` 自动引导的本地 Rungent 0.13 助手（`⌘J`）、MCP（`/mcp`）、统一 `molt` CLI（底层由 `@rungent/cli` 驱动）与 Python SDK 共享同一份 **188 项 OpenAPI / `x-rungent` 操作目录**，名字、参数和结果完全一致；所有写操作都会先确认。
 
 | 入口 | 适合 |
 |---|---|
-| 网页里的助手 | 模式 2 · 助手协作，每次写入前确认 |
-| MCP | Claude Code、Cursor 等支持 MCP 的 agent：读取全部记录和搜索 |
-| CLI | 终端和脚本里的 agent：读和写，写入在终端确认 |
+| 本地内置助手（`⌘J`） | 随 `molt up` 自动拉起（支持 DashScope / Gemini / OpenAI），写操作前弹出确认卡片 |
+| 统一 `molt` CLI（`@rungent/cli`） | 集成本地生命周期（`up`、`daemon`、`remote`、FlowGraph）与全部动态 MCP 工具（`molt tools`、`molt search`、`molt list-daemons`），本机免登录 |
+| MCP（`/mcp`） | Claude Code、Cursor、Codex 等 Streamable HTTP MCP 客户端直连 `http://127.0.0.1:8770/mcp` |
 | Python 客户端 / SDK（`moltori.py`） | 独立脚本调用任意目录操作、下载试验 ZIP 并复现 |
-| skill.md | 让 agent 先读懂 Moltori 的用法 |
+| `skill.md` 与 `llms.txt` | 让任意编程 agent 一键掌握 Moltori 用法 |
 
-## 身份
+## 本机免登录身份
 
-agent 使用 **Moltori 个人 API Token** 认证（`# local-first: no login token needed on localhost`），以你的独立 Moltori 操作员身份行事：看到的算力、工作区与项目权限和你在网页上看到的一样。
+通过 `molt up` 在本地运行时，所有回环请求自动以 `local-operator` 身份执行（受回环 `Host`/`Origin` 保护）。本地 agent、`molt` CLI 与内置 Rungent 助手开箱即用，无需云端账号或登录跳转。
 
 ## MCP
 
-MCP 地址是工作台域名下的 `/mcp`（Streamable HTTP），提供全部读取操作和搜索：agent 可以查项目、循环、训练和评估，读结论依据的记录。需要写入时用 CLI 或网页里的助手。在 Claude Code 里：
+本地 MCP 地址为 `http://127.0.0.1:8770/mcp`（Streamable HTTP）。在 Claude Code 中一键接入：
 
 ```sh
-claude mcp add --transport http moltori http://127.0.0.1:8770/mcp \
-  --header "# local-first: no login token needed on localhost"
+claude mcp add --transport http moltori http://127.0.0.1:8770/mcp
 ```
 
-## CLI
+## 统一 CLI（`molt` + `@rungent/cli`）
+
+`molt` 同时承载本地生命周期命令（`molt up`、`molt daemon`、`molt remote`）与由 `@rungent/cli` 动态驱动的全部网关 MCP 工具，连接 localhost 自动免登录：
 
 ```sh
-npx @rungent/cli login http://127.0.0.1:8770
-rungent-cli tools
+# 1. 启动本地工作台并自动拉起 Rungent 0.13 助手
+molt up
+
+# 2. 通过 Rungent 动态发现并调用全部 188 项网关操作
+molt status
+molt tools
+molt search "daemon"
+molt list-daemons
+molt list-projects
+
+# 写操作默认在终端请求确认（脚本中可传 --yes 自动确认）
+molt --yes save-daemon --name b-a800-06 --url http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN"
 ```
 
-写入操作会在终端里请你确认。
+所有 Rungent 命令均在 stdout 输出结构化 JSON（退出码：`0` 成功、`1` 工具错误、`2` 用法错误、`3` 鉴权、`4` 网络），并支持 `--host <url>` 指定目标网关。
 
 ## 下载并复现一次试验
 
