@@ -54,7 +54,7 @@ const ui = {
     pillars: [
       ["Zero-invasion FlowGraphs", "Upstream repos stay 100% untouched — zero import moltori, zero proprietary wrappers. Wrap any CLI command into typed nodes, pipes, and Studio sinks."],
       ["Anywhere GPU Compute Daemon", "Run molt daemon on b-a800-06 or any workstation, expose it via Phaevo, Tailscale, or SSH, and register its URL with molt remote or /compute."],
-      ["Agent-native via Rungent 0.13", "One OpenAPI catalog powers the in-app assistant (⌘J), local MCP (/mcp), CLI (molt), and skill.md with explicit approval cards before every write."],
+      ["Agent-native via Rungent 0.13", "One 188-operation OpenAPI catalog powers the auto-booted local assistant (⌘J), zero-login /mcp, unified molt CLI (@rungent/cli), and skill.md with explicit approval before every write."],
     ],
     b06Title: "Empirical Grounding on b-a800-06",
     b06Lead: "Before finalizing Moltori v2, we built and ran three non-toy, zero-Moltori robotics workflows on b-a800-06 A800 GPUs and designed the workbench around their real friction.",
@@ -134,7 +134,7 @@ const ui = {
     pillars: [
       ["零侵入 FlowGraph", "上游机器人仓库保持 100% 原样——零 import moltori、零专有包装；将原生 CLI 直接封装为带类型端口的节点、管道与 Studio 面板。"],
       ["任意 GPU 算力 Daemon", "在 b-a800-06 或任意工作站运行 molt daemon，网络可达交由 Phaevo、VPN 或 SSH 处理，通过 molt remote 或 /compute 登记 URL 即可使用。"],
-      ["Rungent 0.13 原生 Agent", "同一份 OpenAPI 目录同时驱动应用内助手（⌘J）、本地 MCP（/mcp）、CLI（molt）与 skill.md，所有写操作先经确认卡片。"],
+      ["Rungent 0.13 原生 Agent 与统一 CLI", "同一份 188 项 OpenAPI 目录同时驱动随 molt up 自动拉起的本地助手（⌘J）、免登录 /mcp、由 @rungent/cli 赋能的统一 molt CLI 与 skill.md，所有写操作先经确认。"],
     ],
     b06Title: "b-a800-06 真实机器人研发实证",
     b06Lead: "在定型 Moltori v2 之前，我们在 b-a800-06 的 A800 GPU 上跑通了三套零平台侵入的真实机器人研发工作流，并围绕真实工程摩擦反推架构设计。",
