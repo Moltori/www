@@ -19,16 +19,16 @@ export PATH="$PWD/backend/.venv/bin:$PATH"
 molt up
 ```
 
-## Link a GPU compute daemon (e.g. `b-a800-06`)
+## Connect a GPU compute daemon (e.g. `b-a800-06`)
 
-Because the control plane is decoupled from GPU execution, Moltori behaves identically wherever you run it. To run MuJoCo Warp simulations, Docker builds, and policy training on a remote GPU host:
+Because the control plane is decoupled from GPU execution and network transport, Moltori behaves identically wherever you run it. Expose `:28804` with your own network layer (Phaevo, Tailscale, Nebula, LAN, or `ssh -N -L`), then register the reachable URL:
 
 ```bash
 # 1. On the GPU compute node (e.g. b-a800-06)
 molt daemon --host 127.0.0.1 --port 28804 --token "$MOLTORI_DAEMON_TOKEN"
 
-# 2. On your local workstation (SSH port-forward + register in ~/.moltori/config.yaml)
-molt link b-a800-06 --port 28804 --token "$MOLTORI_DAEMON_TOKEN" --register
+# 2. Register the reachable URL in ~/.moltori/config.yaml (after exposing via Phaevo / VPN / SSH)
+molt remote add b-a800-06 http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN" --default
 
 # 3. Launch localhost workbench pointing to that daemon
 molt up --daemon b-a800-06

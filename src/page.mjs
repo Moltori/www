@@ -46,13 +46,13 @@ const ui = {
     ctaGithub: "View on GitHub",
     cmd1: "1. Run local workbench (no login)",
     cmd2: "2. Start daemon on GPU host (e.g. b-a800-06)",
-    cmd3: "3. Link GPU daemon to localhost",
+    cmd3: "3. Register reachable daemon URL",
     archTitle: "Local-first architecture",
     archLead: "The control plane runs on localhost:8770. Heavy Docker builds, MuJoCo Warp simulations, and policy training run wherever your GPUs live.",
     pillarsTitle: "Built around real robotics R&D",
     pillars: [
       ["Zero-invasion FlowGraphs", "Upstream repos stay 100% untouched — zero import moltori, zero proprietary wrappers. Wrap any CLI command into typed nodes, pipes, and Studio sinks."],
-      ["Anywhere GPU Compute Daemon", "Run molt daemon on b-a800-06 or any workstation and tunnel it to localhost with molt link. Manage multiple nodes live on /compute."],
+      ["Anywhere GPU Compute Daemon", "Run molt daemon on b-a800-06 or any workstation, expose it via Phaevo, Tailscale, or SSH, and register its URL with molt remote or /compute."],
       ["Agent-native via Rungent 0.13", "One OpenAPI catalog powers the in-app assistant (⌘J), local MCP (/mcp), CLI (molt), and skill.md with explicit approval cards before every write."],
     ],
     b06Title: "Empirical Grounding on b-a800-06",
@@ -125,13 +125,13 @@ const ui = {
     ctaGithub: "访问 GitHub",
     cmd1: "1. 本地启动工作台（免登录）",
     cmd2: "2. 在 GPU 算力机（如 b-a800-06）启动守护进程",
-    cmd3: "3. 将算力节点链接到 localhost",
+    cmd3: "3. 在本地登记可达算力端点",
     archTitle: "本地优先解耦架构",
     archLead: "控制面直接运行在 localhost:8770；容器构建、MuJoCo Warp 仿真与策略训练下沉到任意可访问的 GPU 算力守护进程。",
     pillarsTitle: "源于真实机器人研发闭环",
     pillars: [
       ["零侵入 FlowGraph", "上游机器人仓库保持 100% 原样——零 import moltori、零专有包装；将原生 CLI 直接封装为带类型端口的节点、管道与 Studio 面板。"],
-      ["任意 GPU 算力 Daemon", "在 b-a800-06 或任意工作站运行 molt daemon，用 molt link 经 SSH 隧道接入 localhost，在 /compute 页面动态切换多个节点。"],
+      ["任意 GPU 算力 Daemon", "在 b-a800-06 或任意工作站运行 molt daemon，网络可达交由 Phaevo、VPN 或 SSH 处理，通过 molt remote 或 /compute 登记 URL 即可使用。"],
       ["Rungent 0.13 原生 Agent", "同一份 OpenAPI 目录同时驱动应用内助手（⌘J）、本地 MCP（/mcp）、CLI（molt）与 skill.md，所有写操作先经确认卡片。"],
     ],
     b06Title: "b-a800-06 真实机器人研发实证",
@@ -321,7 +321,7 @@ export function homePage({ at, origin, base, lang, docs, posts }) {
     <div class="hero-cmd">
       <div class="cmd-card"><div class="cmd-title">${esc(t.cmd1)}</div><pre><code>molt up</code></pre></div>
       <div class="cmd-card"><div class="cmd-title">${esc(t.cmd2)}</div><pre><code>molt daemon --port 28804</code></pre></div>
-      <div class="cmd-card"><div class="cmd-title">${esc(t.cmd3)}</div><pre><code>molt link b-a800-06 --register</code></pre></div>
+      <div class="cmd-card"><div class="cmd-title">${esc(t.cmd3)}</div><pre><code>molt remote add b-a800-06 http://127.0.0.1:28804 --default</code></pre></div>
     </div>
   </section>
 
