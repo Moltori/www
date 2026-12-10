@@ -7,7 +7,7 @@ order: 2
 
 ## 一套目录，多种入口
 
-Moltori 的每个功能都是一项标准操作：列出项目、探测 GPU 算力守护进程、租用仿真世界、封装仓库节点、开始训练、发起评估……网页端、`molt up` 自动引导的本地 Rungent 0.13 助手（`⌘J`）、MCP（`/mcp`）、统一 `molt` CLI（底层由 `@rungent/cli` 驱动）与 Python SDK 共享同一份 **188 项 OpenAPI / `x-rungent` 操作目录**，名字、参数和结果完全一致；所有写操作都会先确认。
+Moltori 的每个功能都是一项标准操作：列出项目、探测 GPU 算力守护进程、租用仿真世界、封装仓库节点、开始训练、发起评估……网页端、`molt up` 自动引导的本地 Rungent 0.15 助手（`⌘J`）、MCP（`/mcp`）、统一 `molt` CLI（底层由 `@rungent/cli` 驱动）与 Python SDK 共享同一份 **188 项 OpenAPI / `x-rungent` 操作目录**，名字、参数和结果完全一致；所有写操作都会先确认。
 
 | 入口 | 适合 |
 |---|---|
