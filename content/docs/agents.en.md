@@ -7,7 +7,7 @@ order: 2
 
 ## One catalog, several ways in
 
-Every Moltori feature is an operation: list projects, probe compute daemons, acquire a world lease, import a scene, wrap a repository node, start training, run an evaluation… The web app, the auto-booted local Rungent 0.13 assistant (`⌘J`), MCP (`/mcp`), the unified `molt` CLI (`@rungent/cli`), and the Python SDK call one **188-operation OpenAPI / `x-rungent` catalog**, with identical names, arguments, and results; writes ask for confirmation everywhere.
+Every Moltori feature is an operation: list projects, probe compute daemons, acquire a world lease, import a scene, wrap a repository node, start training, run an evaluation… The web app, the auto-booted local Rungent 0.15 assistant (`⌘J`), MCP (`/mcp`), the unified `molt` CLI (`@rungent/cli`), and the Python SDK call one **188-operation OpenAPI / `x-rungent` catalog**, with identical names, arguments, and results; writes ask for confirmation everywhere.
 
 | Way in | For |
 |---|---|

@@ -11,11 +11,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@rungent/react": "^0.13.1",
+    "@rungent/react": "^0.15.0",
     "hono": "^4.13.19",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "rungent": "^0.13.1"
+    "rungent": "^0.15.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260401.0",
