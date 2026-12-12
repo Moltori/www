@@ -2,7 +2,32 @@
 
 Use this guide to turn an existing research command into a reproducible workflow. Composer and the file editor operate on the same graph. Studio opens a named sink on the selected run.
 
-Start with `list_workspaces` and `get_project_pipeline`. Carry the selected workspace, project, stage and run through later calls. `get_workbench_skill` returns this guide. Check `GET /api/openapi.json` for operations and fields supported by the connected gateway. The Phase 1 v2 contracts are in the [gateway catalog](catalog.md).
+Start with `list_workspaces` and `get_project_pipeline` (or `molt tools` / `GET /api/openapi.json` to inspect every operation supported by the connected gateway). Carry the selected workspace, project, stage and run through later calls. `molt skill` / `get_workbench_skill` returns this guide.
+
+## CLI Authoring Quickstart (`molt`)
+
+Wrap an untouched repository (mounted read-only with `--mode ro`) into a typed container FlowGraph without modifying upstream source files:
+
+```bash
+# Prerequisite for remote execution: register a reachable `molt daemon` endpoint with `molt remote add ... --default`
+molt init ./my-ws --name my-ws --default-profile remote
+molt mount src_repo src_repo ./my-ws --mode ro --local /path/to/repo --remote /remote/path/to/repo
+molt wrap prep ./my-ws --workdir src_repo --runtime-kind container --image my-sim:latest --gpus 1 \
+  --out manifest=manifest.json -- python scripts/prep.py --repo {mount.src_repo} --out {out.manifest}
+molt wrap score ./my-ws --workdir src_repo --runtime-kind container --image my-sim:latest --gpus 1 \
+  --in manifest:metrics:json --out report=metrics.json curve=curve.csv \
+  -- python scripts/score.py --in {in.manifest} --report {out.report} --curve {out.curve}
+molt sink eval_board ./my-ws --kind eval --name "Eval Matrix" --decoder eval_table
+molt sink loss_plot ./my-ws --kind plot --name "Training Curve"
+molt pipe p_manifest ./my-ws --from prep.manifest --to score.manifest --type metrics:json
+molt pipe p_report ./my-ws --from score.report --to eval_board --type metrics:json
+molt pipe p_curve ./my-ws --from score.curve --to loss_plot --type series:csv
+molt validate ./my-ws --remote
+molt run ./my-ws --target remote
+```
+
+- **Port type syntax (`<family>:<fmt>`):** `model` (`model:pt`, `model:onnx`, `model:safetensors`), `dataset` (`dataset:npz`, `dataset:zarr`, `dataset:hdf5`), `trajectory` (`trajectory:qpos`, `trajectory:npz`), `metrics` (`metrics:json`), `series` (`series:csv`, `series:jsonl`), `scene` (`scene:mjcf`, `scene:urdf`), `media` (`media:mp4`, `media:image`), `stream` (`stream:http`, `stream:sim`, `stream:webrtc`), `custom:<fmt>`, `raw`, `auto`.
+- **`molt wrap` input vs output flags:** `--in <port>:<type>` (or `--in <port>[:<type>]=<default_path>`) declares input ports; `--out <port>[:<type>]=<relative_path>` declares output files; pass the command after `--`.
 
 ## Start in a sandbox
 
@@ -60,7 +85,7 @@ Pass these as arguments to the upstream command. The runner owns substitution, s
 | Node kind | When the next stage can proceed |
 |---|---|
 | `task` | The batch job exits 0 and the runner snapshots declared outputs. Declare an absolute `/workspace/...` output if the script updates a file in place. |
-| `service` | Use `scoped_to` to start it before the consuming task and wait for `http_ready: {path: /health}`. Add the expected model identity where available. Use a co-location `group` for shared localhost and IPC. The runner tears the service down in `finally`. |
+| `service` | Use `scoped_to` to start it before the consuming task and wait for `http_ready: {path: /health}`. Add the expected model identity where available. Container services attach to a per-project Docker bridge (`moltori-ws-<workspace>-<hash>`) with managed relays for declared ports across daemons. The runner tears the service down in `finally`. |
 | `interactive_gate` | Declare `ports.ui` and `outputs` together. Call `commit_gate_snapshot` with the live gate run ID. The consumer takes the committed artifact revision while editing continues. |
 | `instrument` | Start an explorer, sandbox or viewer on demand. Batch **Run workflow** skips it. |
 

@@ -1,39 +1,30 @@
 ---
 title: FAQ
-description: Common questions about sign-in, world leases, who sees what, reproducibility, bringing your own policy, and the assistant.
-group: use
-order: 5
+description: Common questions about zero-login local operation, read-only repository mounts, container networking, GPU daemon disconnects, and reproducibility.
+group: reference
+order: 4
 ---
 
-## What account do I need?
+## Do I need an account or cloud login?
 
-A standalone Moltori operator account or personal API token. The docs and research notes need no sign-in; opening the workbench takes you through the built-in `/login` page and back.
+No. `molt up` runs locally on `http://127.0.0.1:8770` and authenticates loopback requests automatically as `local-operator` with `Host`/`Origin` CSRF protection. Your code, datasets, and run records stay on your own machines.
 
-## Can others see my projects?
+## Do I have to modify my robotics repository or add `import moltori`?
 
-For now every signed-in user sees the same projects. Don't put data in a project that shouldn't be shared.
+No. Mount existing repositories read-only (`mode: ro`) via **+ Mount** or `molt mount`. Orchestration metadata lives outside your source code in `.moltori/` and `nodes/<id>/node.yaml`.
 
-## Why does opening a revision ask first?
+## Can multiple containers in my project talk to each other safely?
 
-Opening a revision replaces the live physics state inside your leased world, so the workbench confirms before discarding the current state. While your project holds a world lease, other projects see **World busy** and cannot replace it (see [Lease a world](/docs/compute#lease-a-world)). Evaluations run in isolated matched-seed episodes.
+Yes. Container stages within the same workspace and project attach to a per-project local Docker bridge (`moltori-ws-<workspace>-<hash>`) with `127.0.0.1`-only host port publishing, and use managed relays for declared service ports across multi-daemon clusters while isolating inter-workspace container traffic. `MOLTORI_BRIDGE_HOST_FIREWALL` supports `auto` (best-effort Linux root `iptables` `INPUT` filtering), `strict` (fail-closed), and `off` (disabled); when unmanaged (`auto` without root/`iptables` or `off`), use host `INPUT` firewall rules on managed bridge interfaces if unrelated host services bind `0.0.0.0`.
 
-## How far can I trust a conclusion?
+## What happens if my laptop sleeps or my SSH tunnel drops mid-training?
 
-Look at the evidence: how many seeds, whether they overlap training seeds (overlaps are refused), and the trial replays. CPU imitation training reproduces byte for byte; PPO on a GPU doesn't guarantee it, so repeat a one-run claim. Research notes say which reproductions succeeded and which didn't.
+Training continues uninterrupted inside `molt daemon` on the GPU host. The local gateway displays an amber **reconnecting** badge, retries polling for up to 15 minutes (`MOLTORI_POLL_RECONNECT_S=900`), and reconciles GPU leases automatically when connectivity resumes.
 
-## Will the assistant change things on its own?
+## How are evaluation claims kept honest and reproducible?
 
-In **Mode 1 · Human-first**, you operate the workbench directly. In **Mode 2 · Agent-assisted**, each write requires confirmation, with extra attention drawn to replacing a world, driving a policy or deleting a record. **Mode 3 · Autonomous [A0]** is planned for Phase 2 with explicit goals, scoring rules and GPU budgets.
+Declared inputs, checkpoints, and container recipes are hashed into SHA-256 CAS, and read-only mount digests are recorded (snapshotting local mounts into CAS when available or hashing remote mount locator metadata for daemon-local mounts). When configured, `http_ready` probes verify that running inference services report the expected `model_sha256`, evaluation stages check `dataset:manifest` `source_episode_ids` to flag training/recovery cohort overlaps (`cohort_lineage`), and `molt freeze` locks the execution DAG into a replayable `.blueprint.yaml` artifact.
 
-## Can I bring my own policy?
+## Will the Assistant mutate files or launch GPUs without asking?
 
-Yes—in two ways:
-
-- **Local Policy (Browser Pipe):** run the Python wrapper (`local_policy.py`) on your laptop on `ws://127.0.0.1:<port>` and attach interactively from **Scene → Policy** so your weights never leave your machine.
-- **Hosted inference endpoint:** choose this source in **Scene → Policy** and enter your private inference URL to drive the scene. For matched-seed batch evaluation, register the endpoint and checkpoint digest in the policy library.
-
-Attaching checks that the policy matches the scene's observation interface and actuator order. See [Local policy](/docs/policies#local-policy).
-
-## How do I connect my agent?
-
-Over MCP, the CLI, the Python SDK (`moltori.py`), or `skill.md`, with a Moltori API token. See [Connect an agent](/docs/agents).
+No. Every write operation requires human confirmation through a native form or approval card, with a 5-second approve cooldown on destructive actions.

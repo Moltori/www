@@ -19,14 +19,14 @@ const lang = document.documentElement.dataset.lang === "zh" ? "zh" : "en";
 
 const SUGGESTIONS = {
   en: [
-    "How do I run Moltori locally and link b-a800-06?",
+    "How do I run Moltori locally and link a remote GPU daemon?",
     "How do FlowGraphs wrap an existing robotics repo?",
-    "What did the b-a800-06 empirical grounding show?",
+    "What did the A800 GPU empirical grounding show?",
   ],
   zh: [
-    "如何在本地启动 Moltori 并连接 b-a800-06 算力底座？",
+    "如何在本地启动 Moltori 并连接远程 GPU 算力守护进程？",
     "FlowGraph 如何在不修改原代码的前提下包装机器人仓库？",
-    "b-a800-06 上的三项实证实验总结了哪些核心结论？",
+    "A800 GPU 上的三项实证实验总结了哪些核心结论？",
   ],
 };
 

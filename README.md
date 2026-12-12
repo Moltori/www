@@ -6,7 +6,7 @@ Bilingual (English `/` & Simplified Chinese `/zh/`) product homepage, documentat
 
 ```bash
 npm install
-npm run build        # Generates dist/ (48 pages + Rungent island) and src/server/docs.generated.ts
+npm run build        # Generates dist/ (40 pages + Rungent island) and src/server/docs.generated.ts
 npm run typecheck    # Typechecks the Worker and React island
 npm run dev          # Builds and runs local Cloudflare Worker via wrangler dev
 ```

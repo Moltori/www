@@ -27,7 +27,7 @@ if (links.length) {
   mark();
 }
 
-// Showcase tabs (b-a800-06 empirical grounding)
+// Showcase tabs (A800 GPU empirical grounding)
 for (const group of document.querySelectorAll("[data-tabs]")) {
   const buttons = [...group.querySelectorAll("[role='tab']")];
   const panels = [...group.querySelectorAll("[role='tabpanel']")];

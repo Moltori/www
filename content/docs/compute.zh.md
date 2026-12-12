@@ -1,37 +1,41 @@
 ---
-title: 算力守护进程与 GPU 节点
-description: 通过 molt daemon 与 molt remote 将任意网络可达的远端或本地 GPU 机器（如 b-a800-06）接入本地 localhost Moltori。
+title: 算力守护进程与集群矩阵
+description: 按声明式 GPU 数量跨多机调度任务，实时观测 NVML 显存与外部进程占用，支持在线存储回收并耐受隧道闪断。
 group: use
-order: 3
+order: 4
 ---
 
 {{loop:compute}}
 
-## 控制面与算力守护进程解耦
+## 与物理机器解耦的声明式 GPU 调度
 
-Moltori 把控制面留在本地 `localhost:8770`（仅占 ~150–250 MB 内存、0 GPU），将容器构建、MuJoCo Warp 仿真与策略训练全部下沉到运行在 GPU 机器上的 **Compute Daemon**（`molt daemon`）：
-
-- **零云端耦合**：无需 TurboMesh、无需 k3s Ingress、无需浏览器登录。
-- **与网络传输彻底解耦**：`molt` 仅管理 `{name, url, token}` 端点清单，网络可达性交由 Phaevo、Tailscale、Nebula、局域网或 `ssh -N -L` 等外部网络工具处理。
-- **最小权限边界**：`molt daemon` 默认只监听 `127.0.0.1:28804`，并支持通过 `--token` / `MOLTORI_DAEMON_TOKEN` 对所有执行和产物接口做 Bearer Token 校验。
-
-## 接入 `b-a800-06`
+节点只需声明**所需 GPU 数量**（`gpus: 0 | 1 | 2 | 4 | 8 | "all"`）与可选资源标签（如 `class: a800`），无需在流程图里硬编码机器 IP 或 `CUDA_VISIBLE_DEVICES=2,3`。`DaemonPoolScheduler` 会并发探测所有已注册守护进程，自动避开非平台外部进程（`foreign`）占用的显卡并分配无冲突的空闲卡号。
 
 ```bash
-# 1. 在 b-a800-06 上启动（共享机器可通过 MOLTORI_WORKER_GPUS 限定可用卡号）
-MOLTORI_WORKER_GPUS=2,3,4,5,6,7 molt daemon --host 127.0.0.1 --port 28804 --token "$MOLTORI_DAEMON_TOKEN"
+# 1. 在 GPU 算力机启动或安装守护进程
+molt daemon --host 127.0.0.1 --port 28804 --token "$MOLTORI_DAEMON_TOKEN"
 
-# 2. 通过 Phaevo、Tailscale/Nebula、局域网或 ssh -N -L 打通 :28804 可达性
+# 2. 在本地工作站建立 SSH 端口转发（或使用 Tailscale / Phaevo / 局域网）
+ssh -N -L 127.0.0.1:28814:127.0.0.1:28804 user@gpu-host
 
-# 3. 在本地登记可达 URL 并启动工作台
-molt remote add b-a800-06 http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN" --default
-molt up --daemon b-a800-06
+# 3. 在工作站另一个终端窗口登记带标签的算力节点
+molt remote add gpu-node http://127.0.0.1:28814 \
+  --token "$MOLTORI_DAEMON_TOKEN" \
+  --tags a800,8x40gb,gpu-train \
+  --default
+
+# 4. 实时探测在线状态、延迟以及空闲/已分配 GPU 数量
+molt remote list
 ```
 
-所有已注册节点统一保存在 `~/.moltori/config.yaml`，可在 `/compute` 页面或通过 `/api/daemons` 实时探测健康状态（区分就绪、鉴权失败与网络不可达）并切换默认节点。
+## 非回环地址自动鉴权保护
 
-{{shot:compute|算力页：实时展示已注册的 Compute Daemon、接入步骤、世界租约与仿真服务。}}
+`molt daemon` 默认监听 `127.0.0.1:28804` 供本地或 SSH 隧道访问。若绑定到非回环网卡（如 `0.0.0.0` 或内网 IP）且未显式传入 `--token`，守护进程会在 `~/.moltori-daemon/daemon.token` 原子生成仅属主可读（`0600`）的访问令牌，防止未授权容器执行。
 
-## 节点离线时的行为
+## 笔记本休眠与隧道闪断恢复
 
-当远端算力守护进程或外部网络通道暂时离线时，本地工作台依然完全可用：工作区、FlowGraph、历史运行记录、数据集与评测产物均可照常浏览；幂等 CAS 传输会自动重试瞬时断连，`/compute` 页面清晰区分网络不可达与 Token 不匹配。
+远程任务在 `molt daemon` 宿主机上独立运行：
+
+1. 当本地 SSH 隧道短暂闪断或笔记本合盖恢复时，活动运行会显示琥珀色 **reconnecting** 状态并在 15 分钟窗口内（`MOLTORI_POLL_RECONNECT_S=900`）自动退避重连，不会误判正在训练的远程容器失败。
+2. 在收到远端终态确认前，网关不会提前释放 GPU 租约；若任务在断连期间结束，后台对账器会在恢复连通后自动同步终态并释放显卡。
+3. 随时访问 **Cluster Matrix**（`/compute` 或顶栏 GPU 胶囊），即可查看每张显卡的利用率、显存、外部 PID，一键触发存储清理（**GC**）或停止任意由 Moltori 分配的卡槽运行。

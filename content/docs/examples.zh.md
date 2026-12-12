@@ -1,34 +1,23 @@
 ---
-title: 示例世界
-description: Moltori 自带的几个世界：CartPole、伺服摆、YAM 机械臂方块入盒、Microduck 双足行走。每个都有完整循环的研究笔记。
-group: use
-order: 4
+title: 示例模板与实证研究笔记
+description: 秒级跑通内置 00-quickstart 三阶段闭环模板，并查阅真实机器人实证基准与可复现研究笔记。
+group: reference
+order: 3
 ---
 
-## CartPole
+## 内置 `00-quickstart` 快速起步模板
 
-小车上的倒立摆：四维状态、一个执行器，任何失败都一眼能读懂。适合第一次走完整个循环：手调 PD 和 LQR 控制器、匹配起点评估、把赢家的轨迹变成数据、模仿训练和交叉熵搜索训练子策略。
+通过命令行 `molt init ./00-quickstart --template quickstart` 或网页端新建工作区弹窗中的 **Create 00-quickstart**，即可一键生成零外部下载的三阶段示例工作区（默认使用宿主 Python `runtime.kind: python` 直接运行，无需拉取 Docker 镜像）：
 
-模板：「从模板新建 → CartPole」。研究笔记：[CartPole 数据闭环](/research/cartpole-data-loop)。
+- **`nodes/train_policy/`（`task`）：** 训练阻尼非线性摆控制策略，将 `curve.csv` 实时流式推送至 Studio **Training Curve**（`plot`）面板并导出 `policy.json`。
+- **`nodes/policy_service/`（`service`）：** 提供带 `model_sha256` 血缘校验的 `GET /health` 与 `POST /act` 推理接口，生命周期自动绑定至 `eval_rollout`。
+- **`nodes/eval_rollout/`（`task`）：** 通过本地回环（或跨节点远程调度时的受管中继）请求 `{service.policy_service.url}/act` 完成同种子闭环评测，并将 `metrics.json` 呈现在 Studio **Rollout Eval Matrix**（`eval`）面板。
 
-## 伺服摆
+跑通后，只需以只读模式挂载你自己的机器人仓库（`molt mount src src_repo ./00-quickstart --local /path/to/repo --mode ro`），并将 `nodes/<id>/node.yaml` 切换为 `runtime.kind: container` 指向你的 Dockerfile 与 GPU 数量，即可启用项目级 Docker 网桥隔离并接入正式课题。
 
-单关节伺服摆：把摆杆转到指令角度并停住，是最小的完整数据闭环。适合练习任务定义（目标、容差带、驻留）和模仿训练；研究笔记里，模仿随机目标示教只学会了保持当前角度，模仿目标导向示教则在所有种子上第 31 步通过。
+## 实证研究笔记
 
-模板：「从模板新建 → 伺服摆」。研究笔记：[伺服摆模仿](/research/servo-pendulum-imitation)。
-
-## YAM 方块入盒
-
-YAM 机械臂把蓝色方块放进红盒。内置一个 IK 教师；学生策略只看复位时的一帧顶视相机画面，用 bin-imitation 从教师的 176 次演示学出，在没见过的摆放上与教师同为 8/8。
-
-研究笔记：[方块入盒模仿闭环](/research/yam-bin-imitation)、[YAM 方块入盒](/research/yam-block-into-bin)。
-
-## Microduck 双足行走
-
-Pollen Robotics 公开的小型双足机器人，按速度指令行走。在 A800 上用 PPO 训练（512 个并行环境），可以从父策略续训；评估按速度跟踪和回放比较。GPU 上的 PPO 不保证可复现，结论要多次重复。
-
-研究笔记：[Microduck 行走](/research/microduck-locomotion)、[Microduck 循环 #4](/research/microduck-loop-4)。
-
-## Agent 操作的工作台
-
-一篇专门检验 agent 能否只通过操作目录把一个问题从场景推到评估的笔记：[Agent 操作的工作台](/research/agent-operated-workbench)。
+- **CartPole 与伺服摆数据闭环：** 状态透明、易于归因的控制闭环基线：[CartPole 数据闭环](/research/cartpole-data-loop)、[伺服摆模仿学习](/research/servo-pendulum-imitation)。
+- **YAM 六自由度桌面操作：** 基于逆运动学教师演示与相机视觉的抓取放置学习：[抓取入筐模仿闭环](/research/yam-bin-imitation)、[YAM 积木入筐](/research/yam-block-into-bin)。
+- **Microduck 双足行走：** 在 A800 GPU（512 并行环境）上训练与多次重复验证的速度跟踪步态策略：[Microduck 步态训练](/research/microduck-locomotion)、[Microduck 第四轮迭代](/research/microduck-loop-4)。
+- **Agent 驱动工作台实验：** 检验智能体仅凭公开操作目录独立推进完整实验闭环：[Agent 操控工作台实证](/research/agent-operated-workbench)。

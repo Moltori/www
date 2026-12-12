@@ -220,7 +220,7 @@
 
 ## 8. 参考文献
 
-\[1\] Moltori. CartPole 从场景到评估的操作记录（http://127.0.0.1:8770，项目 `p-0f5660658ed44926`），2026-11-28。
+\[1\] Moltori. CartPole 从场景到评估的操作记录（<http://127.0.0.1:8770>，项目 `p-0f5660658ed44926`），2026-11-28。
 
 \[2\] A. G. Barto, R. S. Sutton, C. W. Anderson. Neuronlike adaptive elements that can solve difficult learning control problems. *IEEE Transactions on Systems, Man, and Cybernetics*, 13(5), 1983.
 

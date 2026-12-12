@@ -155,7 +155,7 @@ We open the same scene revision on the shared world, attach the student on the S
 
 ## 8. Reproducibility
 
-Use **Reproduce with the assistant** at the end of this page: repeat `bin-imitation`, comparison on seeds 201–208 and a scene drive in a new project. Any open-revision, attach or run on the shared world must run serially under `flock /tmp/mf-world.lock`.
+Use **Reproduce with the assistant** at the end of this page: repeat `bin-imitation`, comparison on seeds 201–208 and a scene drive in a new project. (In the original 2026-11-29 v1 shared-world setup, concurrent operations on the shared world ran serially under `flock /tmp/moltori-world.lock`.)
 
 **Reproduced by the assistant (2026-11-29).** Following the prompt above, the assistant copied YAM's revision into a new project, opened a loop, trained the student with bin-imitation (teacher 176/176, held-out 20/20; the student checkpoint is byte-identical to 91c8b5d5… here) and compared it with the teacher on seeds 201–208 for 152 ticks: student and teacher both 8/8, trial for trial as in evaluation 4c30562f. The project was deleted after the check.
 

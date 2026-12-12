@@ -41,55 +41,52 @@ const ui = {
     heroBadge: "molt up · zero login · decoupled GPU daemon",
     heroTitle: "Forge robotic motion locally. Link any GPU compute base.",
     heroLead:
-      "Moltori is a local-first Physical AI workbench. Wrap untouched robotics repositories into executable FlowGraphs, inspect live MuJoCo Warp worlds in Studio, and connect remote GPU hosts like b-a800-06 via a lightweight compute daemon — zero cloud hosting, zero login wall.",
+      "Moltori is a local-first Physical AI workbench. Wrap untouched robotics repositories into executable FlowGraphs, inspect live MuJoCo Warp worlds in Studio, and connect remote GPU hosts via a lightweight compute daemon — zero cloud hosting, zero login wall.",
     ctaStart: "Quickstart",
     ctaResearch: "Empirical Research",
     ctaGithub: "View on GitHub",
     cmd1: "1. Run local workbench (no login)",
-    cmd2: "2. Start daemon on GPU host (e.g. b-a800-06)",
-    cmd3: "3. Register reachable daemon URL",
+    cmd2: "2. Start daemon on GPU host",
+    cmd3: "3. Forward & register daemon on workstation",
     archTitle: "Local-first architecture",
     archLead: "The control plane runs on localhost:8770. Heavy Docker builds, MuJoCo Warp simulations, and policy training run wherever your GPUs live.",
     pillarsTitle: "Built around real robotics R&D",
     pillars: [
       ["Zero-invasion FlowGraphs", "Upstream repos stay 100% untouched — zero import moltori, zero proprietary wrappers. Wrap any CLI command into typed nodes, pipes, and Studio sinks."],
-      ["Anywhere GPU Compute Daemon", "Run molt daemon on b-a800-06 or any workstation, expose it via Phaevo, Tailscale, or SSH, and register its URL with molt remote or /compute."],
-      ["Agent-native via Rungent 0.15", "One 188-operation OpenAPI catalog powers the auto-booted local assistant (⌘J), zero-login /mcp, unified molt CLI (@rungent/cli), and skill.md with explicit approval before every write."],
+      ["Anywhere GPU Compute Daemon", "Run molt daemon on any GPU server or workstation, expose it via Phaevo, Tailscale, or SSH, and register its URL with molt remote or /compute."],
+      ["Agent-native via Rungent 0.15", "One OpenAPI operation catalog powers the auto-booted local assistant (⌘J), zero-login /mcp, unified molt CLI (@rungent/cli), and skill.md with explicit approval before every write."],
     ],
-    b06Title: "Empirical Grounding on b-a800-06",
-    b06Lead: "Before finalizing Moltori v2, we built and ran three non-toy, zero-Moltori robotics workflows on b-a800-06 A800 GPUs and designed the workbench around their real friction.",
+    b06Title: "Empirical Grounding on A800 GPU Clusters",
+    b06Lead: "Before finalizing Moltori v2, we built and ran three non-toy, zero-Moltori robotics workflows on multi-GPU A800 hardware and designed the workbench around their real friction.",
     b06Cases: [
       {
         id: "booster",
         tab: "Case 1 · Booster T2 Mimic",
-        tag: "b-a800-06 · GPUs 2–3 · :29100 Viser",
+        tag: "A800 GPUs · Viser 3D Viewer",
         summary: "Multi-environment humanoid imitation bakeoff preserving sibling uv checkouts across separate training and evaluation containers.",
         metrics: [["FlowGraph", "6 stages · 12 pipes"], ["Artifacts", "SHA-256 CAS"], ["Isolation", "Per-stage containers"]],
         shots: [
           ["bakeoff_rollouts.png", "Booster T2 matched-seed rollout contact sheet comparing baseline vs. trained mimic policies."],
-          ["training_and_stress.png", "Training curves and physical stress-test diagnostics recorded on b-a800-06."],
         ],
       },
       {
         id: "robotwin",
         tab: "Case 2 · RoboTwin Collab",
-        tag: "b-a800-06 · GPUs 4–5 · :29200 HITL Gate",
+        tag: "A800 GPUs · Interactive HITL Gate",
         summary: "Asymmetric dual-arm cabinet collaboration with an interactive human-in-the-loop curation gate that commits versioned snapshots mid-run.",
         metrics: [["FlowGraph", "5 stages · 9 pipes"], ["Gate", "HITL web labeler"], ["Lineage", "Per-arm digest stamps"]],
         shots: [
           ["cabinet_collab.png", "Dual-arm cabinet collaboration rollout on RoboTwin evaluated on matched seeds."],
-          ["labeler_workbench_preview.png", "Interactive HITL curation gate embedded directly in Studio via reverse-proxied UI origin."],
         ],
       },
       {
         id: "vlawam",
         tab: "Case 3 · Decoupled VLA / WAM",
-        tag: "b-a800-06 · GPUs 6–7 · :29300–29302",
+        tag: "A800 GPUs · Scoped HTTP/WS Services",
         summary: "Decoupled Vision-Language-Action & World-Action Model server loop with failure-cohort lineage tracing and tick-aligned imagined vs. actual frame comparison.",
         metrics: [["FlowGraph", "10 stages · 12 pipes"], ["Topology", "Scoped HTTP/WS services"], ["Audit", "Tick-aligned WAM compare"]],
         shots: [
           ["wam_imagined_vs_actual.png", "World-Action Model imagined frames aligned tick-for-tick against actual rollout observations."],
-          ["language_sensitivity_probe.png", "Language sensitivity probe verifying real policy conditioning across held-out prompts."],
         ],
       },
     ],
@@ -121,55 +118,52 @@ const ui = {
     heroBadge: "molt up · 零登录 · 解耦 GPU 算力 Daemon",
     heroTitle: "在本地锻造机器人运动，链接任意 GPU 算力底座。",
     heroLead:
-      "Moltori 是本地优先的具身智能与物理 AI 工作台。无需改造上游机器人仓库即可编排 FlowGraph，在 Studio 实时观测 MuJoCo Warp 仿真与评测，并通过轻量 Compute Daemon 链接 b-a800-06 等任意 GPU 节点——零云端托管、零登录墙。",
+      "Moltori 是本地优先的具身智能与物理 AI 工作台。无需改造上游机器人仓库即可编排 FlowGraph，在 Studio 实时观测 MuJoCo Warp 仿真与评测，并通过轻量 Compute Daemon 链接任意远程 GPU 节点——零云端托管、零登录墙。",
     ctaStart: "快速开始",
     ctaResearch: "查看实证研究",
     ctaGithub: "访问 GitHub",
     cmd1: "1. 本地启动工作台（免登录）",
-    cmd2: "2. 在 GPU 算力机（如 b-a800-06）启动守护进程",
-    cmd3: "3. 在本地登记可达算力端点",
+    cmd2: "2. 在 GPU 算力机启动守护进程",
+    cmd3: "3. 端口转发并在本地登记端点",
     archTitle: "本地优先解耦架构",
     archLead: "控制面直接运行在 localhost:8770；容器构建、MuJoCo Warp 仿真与策略训练下沉到任意可访问的 GPU 算力守护进程。",
     pillarsTitle: "源于真实机器人研发闭环",
     pillars: [
       ["零侵入 FlowGraph", "上游机器人仓库保持 100% 原样——零 import moltori、零专有包装；将原生 CLI 直接封装为带类型端口的节点、管道与 Studio 面板。"],
-      ["任意 GPU 算力 Daemon", "在 b-a800-06 或任意工作站运行 molt daemon，网络可达交由 Phaevo、VPN 或 SSH 处理，通过 molt remote 或 /compute 登记 URL 即可使用。"],
-      ["Rungent 0.15 原生 Agent 与统一 CLI", "同一份 188 项 OpenAPI 目录同时驱动随 molt up 自动拉起的本地助手（⌘J）、免登录 /mcp、由 @rungent/cli 赋能的统一 molt CLI 与 skill.md，所有写操作先经确认。"],
+      ["任意 GPU 算力 Daemon", "在任意 GPU 服务器或工作站运行 molt daemon，网络可达交由 Phaevo、VPN 或 SSH 处理，通过 molt remote 或 /compute 登记 URL 即可使用。"],
+      ["Rungent 0.15 原生 Agent 与统一 CLI", "同一份 OpenAPI 操作目录同时驱动随 molt up 自动拉起的本地助手（⌘J）、免登录 /mcp、由 @rungent/cli 赋能的统一 molt CLI 与 skill.md，所有写操作先经确认。"],
     ],
-    b06Title: "b-a800-06 真实机器人研发实证",
-    b06Lead: "在定型 Moltori v2 之前，我们在 b-a800-06 的 A800 GPU 上跑通了三套零平台侵入的真实机器人研发工作流，并围绕真实工程摩擦反推架构设计。",
+    b06Title: "多卡 A800 真实机器人研发实证",
+    b06Lead: "在定型 Moltori v2 之前，我们在多卡 A800 GPU 集群上跑通了三套零平台侵入的真实机器人研发工作流，并围绕真实工程摩擦反推架构设计。",
     b06Cases: [
       {
         id: "booster",
         tab: "案例 1 · Booster T2 人形模仿",
-        tag: "b-a800-06 · GPUs 2–3 · :29100 Viser",
+        tag: "A800 GPU · Viser 三维查看器",
         summary: "多环境人形机器人模仿学习对比评测，在独立训练与评估容器之间完整保留同级 uv 依赖路径。",
         metrics: [["FlowGraph", "6 阶段 · 12 管道"], ["产物追溯", "SHA-256 CAS"], ["环境隔离", "按阶段独立容器"]],
         shots: [
           ["bakeoff_rollouts.png", "Booster T2 同种子回放对比图，直观对比基线策略与迭代模仿策略的稳定性。"],
-          ["training_and_stress.png", "b-a800-06 上记录的训练曲线与物理扰动压力测试结果。"],
         ],
       },
       {
         id: "robotwin",
         tab: "案例 2 · RoboTwin 双臂协作",
-        tag: "b-a800-06 · GPUs 4–5 · :29200 HITL 门控",
+        tag: "A800 GPU · 人工交互门控",
         summary: "非对称双臂柜门协作任务，引入人工交互筛选门控（interactive_gate），在运行中按版本提交策展快照。",
         metrics: [["FlowGraph", "5 阶段 · 9 管道"], ["交互门控", "Studio 内嵌标注台"], ["血缘记录", "左右臂独立摘要"]],
         shots: [
           ["cabinet_collab.png", "RoboTwin 双臂协作开柜任务同种子评测回放。"],
-          ["labeler_workbench_preview.png", "经反向代理直接嵌入 Studio 的人工交互筛选界面。"],
         ],
       },
       {
         id: "vlawam",
         tab: "案例 3 · 解耦 VLA / WAM 闭环",
-        tag: "b-a800-06 · GPUs 6–7 · :29300–29302",
+        tag: "A800 GPU · 作用域 HTTP/WS 服务",
         summary: "解耦视觉-语言-动作（VLA）与世界动作模型（WAM）服务闭环，支持失败样本血缘追踪与按时间步对齐的预测帧/实测帧对比。",
         metrics: [["FlowGraph", "10 阶段 · 12 管道"], ["进程拓扑", "作用域 HTTP/WS 服务"], ["科学审计", "同时间步帧对齐对比"]],
         shots: [
           ["wam_imagined_vs_actual.png", "世界动作模型（WAM）预测帧与真实观测帧按目标时间步严格对齐对比。"],
-          ["language_sensitivity_probe.png", "语言敏感性探针测试，验证策略对不同指令条件的真实响应。"],
         ],
       },
     ],
@@ -327,7 +321,8 @@ export function homePage({ at, origin, base, lang, docs, posts }) {
     <div class="hero-cmd">
       <div class="cmd-card"><div class="cmd-title">${esc(t.cmd1)}</div><pre><code>molt up</code></pre></div>
       <div class="cmd-card"><div class="cmd-title">${esc(t.cmd2)}</div><pre><code>molt daemon --port 28804</code></pre></div>
-      <div class="cmd-card"><div class="cmd-title">${esc(t.cmd3)}</div><pre><code>molt remote add b-a800-06 http://127.0.0.1:28804 --default</code></pre></div>
+      <div class="cmd-card"><div class="cmd-title">${esc(t.cmd3)}</div><pre><code>ssh -fNL 127.0.0.1:28814:127.0.0.1:28804 user@gpu-host
+molt remote add gpu-node http://127.0.0.1:28814 --default</code></pre></div>
     </div>
   </section>
 
@@ -430,10 +425,10 @@ ${footerHtml(lang, base)}
 
 export function notFoundPage({ at, origin, base, lang }) {
   const t = ui[lang];
-  const body = `<div class="inset" style="max-width:42rem;margin:4rem auto;padding:2.5rem 2rem;text-align:center">
+  const body = `<main id="main" class="inset" style="max-width:42rem;margin:4rem auto;padding:2.5rem 2rem;text-align:center">
     <h1 style="margin:0">${esc(t.notFound)}</h1>
     <p style="color:var(--muted-foreground)">${esc(t.notFoundLead)}</p>
     <p><a class="btn btn-primary" href="${localize("/", lang, base)}">${esc(t.home)}</a></p>
-  </div>`;
+  </main>`;
   return shell({ at, origin, base, lang, path: "/404.html", title: t.notFound, description: t.notFoundLead, body, menu: "", twin: false });
 }

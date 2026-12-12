@@ -1,42 +1,23 @@
 ---
-title: The assistant
-description: The assistant reads every record, fills in forms for you and waits for confirmation before writing. It uses the same operations as the web app, can carry you through a whole loop, and reproduces research notes.
-group: use
-order: 1
+title: Built-in Assistant (Rungent 0.15)
+description: Configure LLM providers inline with hot-reload, inspect live workspace and GPU context, and approve every write through Rungent 0.15 safety guards.
+group: reference
+order: 2
 ---
 
-## Opening it
+## Opening & configuring the Assistant
 
-Press ⌘J (Ctrl J on Windows) or click **Assistant** at the top right. It is a sidebar that can expand to fill the window or close at any time; past conversations are under its history. **Ask the assistant** on each page hands it the page and project.
+Press `⌘J` (`Ctrl+J` on Windows/Linux) or click **Assistant** in the top-right header of `/workbench`.
 
-{{shot:assistant|The assistant opened on a project's Overview: it knows the project and offers a few ways to start.}}
+Click **Configure Assistant Model** directly inside the Assistant header to choose your provider (**DashScope / Qwen**, **Google Gemini**, **OpenAI**, or a local **OpenAI-compatible / Ollama** endpoint), paste an API key, and hot-reload the Rungent 0.15 sidecar in place. Keys are stored owner-only (`0600`) in `~/.moltori/rungent.env` and masked in the UI.
 
-## What it does
+Even before an LLM key is configured, `molt up` still boots the local Rungent 0.15 sidecar so `/mcp`, `⌘K` documentation search, `molt status`, and `molt tools` work immediately.
 
-- **Reads**: projects, loops, scene revisions, tasks, datasets, jobs, policies, evaluations and compute, and answers questions like "what should this project do next?".
-- **Writes**: imports scenes, creates tasks, deploys policies, starts training and evaluations, starts and concludes loops.
-- **Opens pages**: after an operation it takes you to the record.
+## Rungent 0.15 confirmation & safety guards
 
-## Confirmation & Rungent 0.13.0 safety guards
+Every mutating operation the Assistant proposes pauses for explicit human review:
 
-Every write the assistant proposes pauses for approval first (powered by Rungent 0.13.0): showing the exact target, impact, and arguments. Inputs open the page's own native React form with a default 15-minute expiry (`expiresAt`) so stale prompts never execute unexpectedly. Consecutive distinct writes from one model step batch into a single `BatchApprovalCard` for one-shot review. High-risk (`risk: high`) and delete (`effect: delete`) confirmations enforce a 5-second approve cooldown while keeping Reject immediately active, and human wait time is excluded from execution trace durations.
-
-## Good requests
-
-- Name the project and the goal: "In the yam project, compare the latest student with the IK teacher on seeds 201–208."
-- Have it look before it acts: "List this project's scene revisions, then start a loop from the latest."
-- Ask for evidence: "Which evaluation does this conclusion rest on?"
-
-The assistant answers from the records and never calls something submitted "done". When the world is offline it says so and doesn't retry on its own.
-
-## Reproducing a research note
-
-Every [research note](/research) has **Reproduce with the assistant**: one click opens the workbench with the assistant holding the note's prompt and steps, rerunning them step by step in a new project and asking before each write.
-
-## Operating modes and roadmap
-
-To bring your own policy, open **Scene → Policy** and choose **Local Policy (Browser Pipe)** or **Hosted inference endpoint**. The same workflow supports direct operation and assistant collaboration.
-
-- **Mode 1 · Human-first (available today):** every page, CLI command, and Python SDK call works directly with the assistant closed.
-- **Mode 2 · Agent-assisted (available today):** the in-app assistant (⌘J) operates over the full 210+ operation catalog (covering both the Everything-as-Code Workbench and hosted Sim/Lab loops) with native forms, batched approvals, and 5-second danger cooldowns; **`[A3]` Failure triage** clusters failed trials on evaluation runs. Dedicated specialist triggers for `[A1]` Data Curation, `[A4]` Attachment & Faults, and `[A5]` Scene Authoring roll out incrementally.
-- **Mode 3 · Autonomous `[A0]` (Phase 2) and `[A2]` Calibration Digital Twin (Phase 3):** planned next—budget-bounded autonomous loops under an explicit goal, scorer, and GPU ceiling (Phase 2), and real-to-sim calibration twins from hardware logs (Phase 3).
+- **Native forms & approval cards:** Shows exact target workspace, arguments, and impact with a 15-minute expiry (`expiresAt`) so stale proposals never fire unexpectedly.
+- **Batched review:** Consecutive distinct writes from one turn combine into a single `BatchApprovalCard`.
+- **High-risk cooldown:** Delete (`effect: delete`) and high-risk operations enforce a 5-second approve cooldown while keeping **Reject** immediately active.
+- **Cryptographic assertion boundary:** Every Assistant-originated HTTP call carries a signed `Rungent-Assertion` verified by the gateway, while model configuration routes reject assertions so an agent can never overwrite its own credentials.

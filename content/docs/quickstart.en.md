@@ -1,52 +1,53 @@
 ---
 title: Quickstart
-description: Start Moltori on localhost with zero login, link a GPU compute daemon such as b-a800-06, and run your first robotics FlowGraph or CartPole loop.
+description: Start Moltori on localhost with zero login, scaffold a runnable 3-stage starter workspace, and link any GPU compute daemon.
 group: start
 order: 1
 ---
 
 ## Zero login, local-first
 
-Moltori runs directly on your machine at `http://127.0.0.1:8770` with **no cloud hosting, no TurboMesh dependency, and no browser sign-in screen**. Opening `http://127.0.0.1:8770/workbench` lands straight in the workspace as the local operator.
+Moltori runs its control plane directly on your workstation at `http://127.0.0.1:8770` with **no cloud hosting, no login wall, and zero proprietary SDK imports in your robotics repositories**. Opening `http://127.0.0.1:8770/workbench` lands straight in the workspace as `local-operator` while auto-starting the Rungent 0.15 sidecar.
 
 ```bash
+# Requires Moltori v2.2+ (check out the v2.2 release/branch after cloning)
 git clone https://github.com/Moltori/moltori.git
 cd moltori
 cd web && pnpm install && pnpm build && cd ..
-cd backend && uv venv .venv && uv sync --frozen && cd ..
+cd backend && uv venv .venv && uv sync --frozen --extra sim && cd ..
+npm install --prefix rungent
 export PATH="$PWD/backend/.venv/bin:$PATH"
 
-molt up
+# Scaffold a runnable 3-stage starter workspace (or click "Create 00-quickstart" in UI)
+molt init ./00-quickstart --template quickstart
+molt up ./00-quickstart
 ```
 
-## Connect a GPU compute daemon (e.g. `b-a800-06`)
+## Link a GPU compute daemon
 
-Because the control plane is decoupled from GPU execution and network transport, Moltori behaves identically wherever you run it. Expose `:28804` with your own network layer (Phaevo, Tailscale, Nebula, LAN, or `ssh -N -L`), then register the reachable URL:
+Heavy Docker builds, MuJoCo Warp rollouts, and policy training execute on one or more `molt daemon` hosts. Network reachability stays in your existing connectivity tools (Phaevo, Tailscale, Nebula, LAN, or `ssh -N -L`):
 
 ```bash
-# 1. On the GPU compute node (e.g. b-a800-06)
+# 1. On the GPU compute node (or install persistently with `molt daemon install --port 28804`)
 molt daemon --host 127.0.0.1 --port 28804 --token "$MOLTORI_DAEMON_TOKEN"
 
-# 2. Register the reachable URL in ~/.moltori/config.yaml (after exposing via Phaevo / VPN / SSH)
-molt remote add b-a800-06 http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN" --default
+# 2. Forward or expose :28804 via SSH, Tailscale, Nebula, Phaevo, or LAN
+ssh -N -L 127.0.0.1:28814:127.0.0.1:28804 user@gpu-host
 
-# 3. Launch localhost workbench pointing to that daemon
-molt up --daemon b-a800-06
+# 3. Register and probe the daemon on your workstation
+molt remote add gpu-node http://127.0.0.1:28814 --token "$MOLTORI_DAEMON_TOKEN" --tags a800,gpu-train --default
+molt remote list
 ```
 
-Open `http://127.0.0.1:8770/compute` to verify live GPU inventory, latency, and switch between linked daemons dynamically.
-
-{{shot:compute|The Compute page: linked compute daemons (such as b-a800-06), live GPU telemetry, and world services.}}
+Open `http://127.0.0.1:8770/compute` (or click the top-right GPU pill) anytime to inspect live per-GPU utilization, VRAM, foreign processes, and storage garbage collection.
 
 ## Operating modes
 
-- **Mode 1 · Human-first:** Author FlowGraphs in **Composer**, inspect live runs and replays in **Studio**, or drive every operation via `molt` CLI.
-- **Mode 2 · Agent-assisted:** Open the in-app **Rungent 0.13** assistant (`⌘J` / `Ctrl+J`) or connect Claude Code / Cursor to `http://127.0.0.1:8770/mcp`. Every mutating action renders a native form or approval card before writing.
+- **Mode 1 · Human-first:** Author FlowGraphs in **Composer** (`Portals` or `Bus` signal views), inspect live curves, 3D trajectories, and Viser apps in **Studio**, or drive every operation via `molt` CLI.
+- **Mode 2 · Agent-assisted:** Open the built-in **Rungent 0.15** assistant (`⌘J` / `Ctrl+J`) or connect Claude Code, Codex, or Cursor to `http://127.0.0.1:8770/mcp`. Every mutating action renders a native form or approval card before writing.
 
-## First end-to-end loop
+## Land your own research repository
 
-1. **Wrap an untouched repository:** Open any local robotics repo folder in `/workbench`, try its native command in the sandbox terminal, and click **Wrap Command as Node** (`molt wrap`). Your repo stays 100% free of `import moltori`.
-2. **Wire pipes and Studio sinks:** Connect outputs to downstream training/evaluation stages and attach live Viser, WebRTC, or trajectory sinks in Studio.
-3. **Compare policies on matched seeds:** Save immutable scene revisions, evaluate baseline vs. candidate checkpoints on identical seeds, and freeze a SHA-256 Blueprint (`molt freeze`).
-
-{{shot:scene|The Scene page: live MuJoCo world on the left and immutable saved revisions on the right.}}
+1. **Mount an untouched repository read-only:** Attach your existing codebase with `molt mount src src_repo ./00-quickstart --local /path/to/repo --mode ro` (or **+ Mount** in Explorer). Your repository stays 100% free of `import moltori`.
+2. **Test in Sandbox, then wrap into `nodes/<id>/`:** Open **Code → Sandbox Terminal** (`xterm.js` PTY) to verify commands interactively, then run `molt wrap -i` or edit `nodes/<id>/node.yaml` with declarative GPU counts (`gpus: 1`).
+3. **Compare on matched seeds & freeze lineage:** Stream live series and evaluation tables into Studio, and freeze winning experiments into SHA-256 Blueprints (`molt freeze`).

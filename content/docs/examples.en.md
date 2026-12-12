@@ -1,34 +1,23 @@
 ---
-title: Example worlds
-description: The worlds that come with Moltori: CartPole, the servo pendulum, the YAM arm's block into bin, and Microduck walking. Each has a research note with a whole loop.
-group: use
-order: 4
+title: Starter Template & Research Notes
+description: Run the built-in 00-quickstart 3-stage loop in seconds and explore empirical robotics benchmarks and reproducible research notes.
+group: reference
+order: 3
 ---
 
-## CartPole
+## Built-in `00-quickstart` starter workspace
 
-A pole balanced on a cart: a four-dimensional state and one actuator, so every failure is easy to read. A good first loop: hand-tuned PD and LQR controllers, matched-start evaluation, the winner's trajectories as data, and children trained by imitation and cross-entropy search.
+Create a zero-download 3-stage Physical AI workspace from the CLI (`molt init ./00-quickstart --template quickstart`) or by clicking **Create 00-quickstart** inside Workbench's **New workspace** dialog (runs out of the box in local host Python with `runtime.kind: python`, requiring no Docker image pull):
 
-Template: **New from template → CartPole**. Research note: [CartPole data loop](/research/cartpole-data-loop).
+- **`nodes/train_policy/` (`task`):** Optimizes a damped nonlinear pendulum torque policy, streaming `curve.csv` (`sync: live_tail`) to the Studio **Training Curve** (`plot`) sink and saving `policy.json`.
+- **`nodes/policy_service/` (`service`):** Serves `policy.json` over HTTP (`GET /health` returning `model_sha256` + `POST /act`), auto-scoped to `eval_rollout`.
+- **`nodes/eval_rollout/` (`task`):** Queries `{service.policy_service.url}/act` over loopback (or managed cross-daemon relay when scheduled remotely) across matched evaluation seeds and publishes `metrics.json` to the Studio **Rollout Eval Matrix** (`eval`) sink.
 
-## Servo pendulum
+Once verified, mount your own repository read-only (`molt mount src src_repo ./00-quickstart --local /path/to/repo --mode ro`) and switch `nodes/<id>/node.yaml` to `runtime.kind: container` with your Dockerfile and GPU count to exercise per-project Docker bridge isolation.
 
-A single-joint servo pendulum: turn the arm to a commanded angle and hold it, the smallest whole data loop. Good practice for task definitions (target, band, dwell) and imitation; in its note, imitating random-target demonstrations only learned to hold the current angle, while imitating goal-directed demonstrations passed on every seed at tick 31.
+## Empirical Research Notes
 
-Template: **New from template → Servo pendulum**. Research note: [Servo pendulum imitation](/research/servo-pendulum-imitation).
-
-## YAM block into bin
-
-The YAM arm puts a blue block into a red bin. A built-in IK teacher comes with it; a student that sees one overhead camera frame at reset learns from the teacher's 176 demonstrations with bin-imitation and matches the teacher, 8/8 each, on unseen placements.
-
-Research notes: [Block into bin imitation loop](/research/yam-bin-imitation), [YAM block into bin](/research/yam-block-into-bin).
-
-## Microduck walking
-
-Pollen Robotics' small open biped, walking to velocity commands. Trained with PPO on the A800 (512 parallel environments), optionally continuing from a parent; evaluations compare velocity tracking and replays. PPO on a GPU isn't guaranteed to reproduce, so claims need repeats.
-
-Research notes: [Microduck locomotion](/research/microduck-locomotion), [Microduck loop #4](/research/microduck-loop-4).
-
-## An agent-operated workbench
-
-A note testing whether an agent can carry a problem from scene to evaluation through the operation catalog alone: [Agent-operated workbench](/research/agent-operated-workbench).
+- **CartPole & Servo Pendulum Loops:** Small, transparent control fixtures where every failure mode and demonstration distribution shift is immediately legible: [CartPole data loop](/research/cartpole-data-loop), [Servo pendulum imitation](/research/servo-pendulum-imitation).
+- **YAM 6-DoF Manipulation:** Tabletop vision-conditioned imitation from an IK teacher across unseen block placements: [Block into bin imitation loop](/research/yam-bin-imitation), [YAM block into bin](/research/yam-block-into-bin).
+- **Microduck Biped Locomotion:** GPU PPO velocity-tracking locomotion on A800 hardware (512 parallel environments) with multi-run reproducibility checks: [Microduck locomotion](/research/microduck-locomotion), [Microduck loop #4](/research/microduck-loop-4).
+- **Agent-Operated Workbench:** Evaluating end-to-end research execution driven strictly through the operation catalog: [Agent-operated workbench](/research/agent-operated-workbench).

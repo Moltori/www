@@ -2,7 +2,7 @@
 // and Simplified Chinese (/zh/), with markdown twins, llms.txt, sitemap.xml, and link checks.
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { build as esbuild } from "esbuild";
 import { Marked } from "marked";
 import { parse as parseYaml } from "yaml";
@@ -126,7 +126,7 @@ const islandBundle = await esbuild({
   logLevel: "warning",
 });
 for (const file of islandBundle.outputFiles) {
-  publishAsset(file.path.split("/").pop(), file.contents);
+  publishAsset(basename(file.path), file.contents);
 }
 const at = (file) => hashed[file];
 
@@ -200,13 +200,13 @@ for (const lang of Object.keys(locales)) {
   for (const doc of docsByLang[lang]) {
     const { html, toc } = renderMarkdown(doc.md, { base: BASE, lang });
     const mdRel = prefix ? `${prefix}/docs/${doc.slug}.md` : `docs/${doc.slug}.md`;
-    const mdDoc = `# ${doc.title}\n\n${doc.description}\n\n${doc.md}`;
-    write(mdRel, mdDoc);
+    const mdDoc = `# ${doc.title}\n\n${doc.description}\n\n${doc.md}`.replace(/\{\{[^}]+\}\}\n?/g, "").trim();
+    write(mdRel, `${mdDoc}\n`);
     knowledge.push({
       id: `${lang}/docs/${doc.slug}`,
       title: doc.title,
       url: localize(doc.path, lang, BASE),
-      markdown: mdDoc.replace(/\{\{[^}]+\}\}/g, "").trim(),
+      markdown: mdDoc,
     });
     emit(
       `docs/${doc.slug}/index.html`,
@@ -257,7 +257,7 @@ write(
   [
     "# Moltori",
     "",
-    "> Local-first Physical AI workbench. Wrap untouched robotics repos into FlowGraphs, run MuJoCo Warp simulations on any GPU compute daemon (`molt daemon` + `molt link`), and inspect results locally on `localhost:8770` with zero login.",
+    "> Local-first Physical AI workbench. Wrap untouched robotics repos into FlowGraphs, run MuJoCo Warp simulations on any GPU compute daemon (`molt daemon` + `molt remote`), and inspect results locally on `localhost:8770` with zero login.",
     "",
     "## Docs (English)",
     ...docsByLang.en.map((d) => `- [${d.title}](${ORIGIN}${BASE}/docs/${d.slug}.md): ${d.description}`),
