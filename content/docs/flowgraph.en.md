@@ -38,5 +38,5 @@ Container-runtime stages (`runtime.kind: container`) within the same workspace a
 ## Fast single-stage iteration & cold-start services
 
 - **Pin an input:** Lock a consumer port to `<run_id>.<port>` so downstream debugging reuses a verified checkpoint immediately without rerunning upstream stages.
-- **Cold-start service wait:** When an inference `service` needs extra time on first launch to download or initialize large weights, set **Service wait (s)** in the Node Inspector (or pass `molt run <pack_id> --workspace <path> --service-timeout-s 300`, `1`–`3600` seconds) to override the readiness probe timeout for that run.
+- **Cold-start service wait:** When an inference `service` needs extra time on first launch to download or initialize large weights, open the consuming `task` or `instrument` stage's Node Inspector and set **Service wait (s)** (or pass `molt run <consumer_pack_id> --workspace <path> --service-timeout-s 300`, `1`–`3600` seconds) to override the readiness probe timeout for that run.
 - **Scratch runs:** Enable **Scratch run** (`molt run --stage <id> --scratch`) to test argument or environment overrides without mutating `flowgraph.yaml`, then promote winning settings with `promote_scratch_run`.

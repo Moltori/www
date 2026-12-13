@@ -38,5 +38,5 @@ order: 2
 ## 单阶段快速迭代与服务冷启动等待
 
 - **锁定输入端口（Pin）：** 将下游端口固定到 `<run_id>.<port>`，无需重跑上游即可反复调试评测或可视化脚本。
-- **服务冷启动等待（Service wait）：** 当上游推理 `service` 首次加载大容量模型权重耗时较长时，可在节点检查器中设置 **Service wait (s)**（或使用 `molt run <pack_id> --workspace <path> --service-timeout-s 300`，支持 `1`–`3600` 秒），为本次运行延长服务就绪等待窗口。
+- **服务冷启动等待（Service wait）：** 当上游推理 `service` 首次加载大容量模型权重耗时较长时，可在下游消费该服务的 `task` 或 `instrument` 节点检查器中设置 **Service wait (s)**（或使用 `molt run <consumer_pack_id> --workspace <path> --service-timeout-s 300`，支持 `1`–`3600` 秒），为本次运行延长服务就绪等待窗口。
 - **临时试跑（Scratch Run）：** 勾选 **Scratch run**（`molt run --stage <id> --scratch`）验证额外参数与环境变量，确认有效后用 `promote_scratch_run` 一键写回正式流程图。
