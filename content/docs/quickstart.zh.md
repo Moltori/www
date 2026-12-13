@@ -49,5 +49,5 @@ molt remote list
 ## 接入你自己的机器人研究仓库
 
 1. **只读挂载原始代码仓：** 使用 `molt mount src src_repo ./00-quickstart --local /path/to/repo --mode ro`（或资源管理器 **+ Mount**）挂载现有项目，保持上游代码 100% 零 `import moltori`。
-2. **沙箱验证后封装至 `nodes/<id>/`：** 通过 **Code → Sandbox Terminal**（持久化 `xterm.js` PTY）交互调通命令，再使用 `molt wrap -i` 或编辑 `nodes/<id>/node.yaml` 声明所需 GPU 数量（如 `gpus: 1`）。
-3. **同种子评测对比与血缘冻结：** 将训练曲线与评测指标实时接入 Studio 面板，并用 `molt freeze` 将有效实验冻结为带 SHA-256 校验的可复现 Blueprint。
+2. **沙箱验证后封装至 `nodes/<id>/`：** 通过 **Code → Sandbox Terminal**（持久化 `xterm.js` PTY）交互调通命令，再使用 `molt wrap -i` 或编辑 `nodes/<id>/node.yaml` 声明所需 GPU 数量（如 `gpus: 1`）。对于无容器的本地 Python 任务，可将 `runtime.python` 指向相对于工作目录的 `.venv/bin/python`（或 `.venv/Scripts/python.exe`），系统会直接调用该虚拟环境解释器，无需将虚拟环境复制进运行快照。
+3. **同种子评测对比与血缘冻结：** 将训练曲线与评测指标实时接入 Studio 面板，在隔离沙箱中直接预览自包含 HTML 报告产物，并用 `molt freeze` 将有效实验冻结为带 SHA-256 校验的可复现 Blueprint。

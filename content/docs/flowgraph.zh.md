@@ -33,9 +33,10 @@ order: 2
 
 ## 项目级容器网络隔离与跨节点服务中继
 
-容器运行时阶段（`runtime.kind: container`）在同一工作区与项目下默认接入宿主机上的专属 Docker 网桥（`moltori-ws-<workspace>-<hash>`），宿主机映射端口仅绑定在 `127.0.0.1`，并在同机网桥内注册无冲突的运行与阶段 DNS 别名；跨多台 `molt daemon` 节点时，系统对已声明的服务端口自动建立受管 TCP/HTTP/WebSocket 中继（`{service.<id>.url}`）。Docker 网桥默认隔离不同工作区之间的容器流量；容器访问宿主机本地监听端口的流量经过 Linux `INPUT` 链。`MOLTORI_BRIDGE_HOST_FIREWALL` 控制按网桥的 `INPUT` 过滤策略：`auto`（默认，在具备 `iptables` 的 Linux root 环境下尽力应用，无权限或不可用时退回未托管状态）、`strict`（无法安装 `iptables` 规则时直接失败拒绝启动）与 `off`（显式关闭）。处于未托管状态（非 root 的 `auto` 或 `off`）时，请通过宿主机 `INPUT` 防火墙规则保护绑定 `0.0.0.0` 的无关宿主服务（仅在物理硬件驱动确需宿主网络时显式设置 `runtime.network: host`）。
+容器运行时阶段（`runtime.kind: container`）在同一工作区与项目下默认接入宿主机上的专属 Docker 网桥（`moltori-ws-<workspace>-<hash>`），宿主机映射端口仅绑定在 `127.0.0.1`，并在同机网桥内注册无冲突的运行与阶段 DNS 别名；跨多台 `molt daemon` 节点时，系统对已声明的服务端口自动建立受管 TCP/HTTP/WebSocket 中继（`{service.<id>.url}`），并在隧道或守护进程短暂重连后自动恢复活动消费者的对端路由。Docker 网桥默认隔离不同工作区之间的容器流量；容器访问宿主机本地监听端口的流量经过 Linux `INPUT` 链。`MOLTORI_BRIDGE_HOST_FIREWALL` 控制按网桥的 `INPUT` 过滤策略：`auto`（默认，在具备 `iptables` 的 Linux root 环境下尽力应用，无权限或不可用时退回未托管状态）、`strict`（无法安装 `iptables` 规则时直接失败拒绝启动）与 `off`（显式关闭）。处于未托管状态（非 root 的 `auto` 或 `off`）时，请通过宿主机 `INPUT` 防火墙规则保护绑定 `0.0.0.0` 的无关宿主服务（仅在物理硬件驱动确需宿主网络时显式设置 `runtime.network: host`）。
 
-## 单阶段快速迭代
+## 单阶段快速迭代与服务冷启动等待
 
 - **锁定输入端口（Pin）：** 将下游端口固定到 `<run_id>.<port>`，无需重跑上游即可反复调试评测或可视化脚本。
+- **服务冷启动等待（Service wait）：** 当上游推理 `service` 首次加载大容量模型权重耗时较长时，可在节点检查器中设置 **Service wait (s)**（或使用 `molt run <pack_id> --workspace <path> --service-timeout-s 300`，支持 `1`–`3600` 秒），为本次运行延长服务就绪等待窗口。
 - **临时试跑（Scratch Run）：** 勾选 **Scratch run**（`molt run --stage <id> --scratch`）验证额外参数与环境变量，确认有效后用 `promote_scratch_run` 一键写回正式流程图。
