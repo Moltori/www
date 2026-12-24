@@ -53,7 +53,7 @@ const ui = {
     pillarsTitle: "Built around real robotics R&D",
     pillars: [
       ["Zero-invasion FlowGraphs", "Upstream repos stay 100% untouched — zero import moltori, zero proprietary wrappers. Wrap any CLI command into typed nodes, pipes, and Studio sinks."],
-      ["Anywhere GPU Compute Daemon", "Run molt daemon on b-a800-06 or any workstation, expose it via Phaevo, Tailscale, or SSH, and register its URL with molt remote or /compute."],
+      ["Anywhere GPU Compute Daemon", "Run molt daemon on b-a800-06 or any workstation, expose it via Phaevo, Tailscale, or HushSign hardware-backed SSH, and register its URL with molt remote or /compute."],
       ["Agent-native via Rungent 0.15", "One 188-operation OpenAPI catalog powers the auto-booted local assistant (⌘J), zero-login /mcp, unified molt CLI (@rungent/cli), and skill.md with explicit approval before every write."],
     ],
     b06Title: "Empirical Grounding on b-a800-06",
@@ -133,7 +133,7 @@ const ui = {
     pillarsTitle: "源于真实机器人研发闭环",
     pillars: [
       ["零侵入 FlowGraph", "上游机器人仓库保持 100% 原样——零 import moltori、零专有包装；将原生 CLI 直接封装为带类型端口的节点、管道与 Studio 面板。"],
-      ["任意 GPU 算力 Daemon", "在 b-a800-06 或任意工作站运行 molt daemon，网络可达交由 Phaevo、VPN 或 SSH 处理，通过 molt remote 或 /compute 登记 URL 即可使用。"],
+      ["任意 GPU 算力 Daemon", "在 b-a800-06 或任意工作站运行 molt daemon，网络可达交由 Phaevo、Tailscale 或 HushSign 硬件密钥 SSH 处理，通过 molt remote 或 /compute 登记 URL 即可使用。"],
       ["Rungent 0.15 原生 Agent 与统一 CLI", "同一份 188 项 OpenAPI 目录同时驱动随 molt up 自动拉起的本地助手（⌘J）、免登录 /mcp、由 @rungent/cli 赋能的统一 molt CLI 与 skill.md，所有写操作先经确认。"],
     ],
     b06Title: "b-a800-06 真实机器人研发实证",
@@ -213,7 +213,7 @@ function footerHtml(lang, base) {
 <div><a href="${l("/")}" class="brand">${mark}<span>Moltori</span></a><p style="margin:0.6rem 0 0;font-size:13.5px;color:var(--muted-foreground)">${esc(t.tagline)}</p></div>
 <nav aria-label="${esc(t.docs)}"><h2>${esc(t.docs)}</h2><ul><li><a href="${l("/")}">${esc(t.overview)}</a></li><li><a href="${l("/docs/quickstart/")}">${esc(t.quickstart)}</a></li><li><a href="${l("/docs/compute/")}">${esc(t.compute)}</a></li><li><a href="${l("/research/")}">${esc(t.research)}</a></li></ul></nav>
 <nav aria-label="${esc(t.forAgents)}"><h2>${esc(t.forAgents)}</h2><ul><li><a href="${base}/skill.md">skill.md</a></li><li><a href="${base}/llms.txt">llms.txt</a></li><li><a href="${base}/mcp">/mcp</a></li><li><a href="${l("/docs/agents/")}">MCP &amp; CLI</a></li></ul></nav>
-<nav aria-label="${esc(t.project)}"><h2>${esc(t.project)}</h2><ul><li><a href="${repoUrl}">Moltori/moltori</a></li><li><a href="${wwwRepoUrl}">Moltori/www</a></li><li><a href="${repoUrl}/tree/main/docs">Engineering Docs</a></li></ul></nav>
+<nav aria-label="${esc(t.project)}"><h2>${esc(t.project)}</h2><ul><li><a href="${repoUrl}">Moltori/moltori</a></li><li><a href="${wwwRepoUrl}">Moltori/www</a></li><li><a href="https://hushsign.com" target="_blank" rel="noopener">${lang === "zh" ? "HushSign 硬件密钥与签批 ↗" : "HushSign Hardware Auth ↗"}</a></li><li><a href="https://rungent.dev" target="_blank" rel="noopener">Rungent ↗</a></li></ul></nav>
 </div><div class="colophon"><p>© ${new Date().getFullYear()} Moltori${esc(t.rights)}</p></div></footer>`;
 }
 

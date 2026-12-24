@@ -32,6 +32,13 @@ molt up --daemon b-a800-06
 
 {{shot:compute|算力页：实时展示已注册的 Compute Daemon、接入步骤、世界租约与仿真服务。}}
 
+## 使用 HushSign 零明文托管 SSH 与算力令牌
+
+连接远端 GPU 工作站或共享实验室集群时，可将 Moltori 与 [HushSign](https://hushsign.com) 搭配使用，确保 SSH 私钥与 `MOLTORI_DAEMON_TOKEN` 全程不落盘明文配置文件：
+
+- **Secure Enclave 硬件 `SSH_AUTH_SOCK`**：将 GPU 算力机 SSH 密钥锁定在 Mac / iPhone 安全隔区芯片中，建立 `ssh -N -L 28804:127.0.0.1:28804` 算力隧道时通过 Touch ID 或 Apple Watch 双击确认放行。
+- **`hs://` 零暴露令牌句柄**：把算力节点 Bearer Token 与模型网关密钥托管为 `hs://moltori_b06` 句柄并通过 `hs run` 按需代填，让本地编码 Agent 与 FlowGraph 脚本彻底告别明文环境变量。
+
 ## 节点离线时的行为
 
 当远端算力守护进程或外部网络通道暂时离线时，本地工作台依然完全可用：工作区、FlowGraph、历史运行记录、数据集与评测产物均可照常浏览；幂等 CAS 传输会自动重试瞬时断连，`/compute` 页面清晰区分网络不可达与 Token 不匹配。

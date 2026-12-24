@@ -32,6 +32,13 @@ Registered daemons are stored in `~/.moltori/config.yaml` and managed live on `/
 
 {{shot:compute|The Compute page: live Compute Daemons table, registration guide, world leases, and simulation services.}}
 
+## Zero-plaintext SSH and daemon tokens with HushSign
+
+For remote GPU workstations and shared lab clusters, pair Moltori with [HushSign](https://hushsign.com) so neither SSH private keys nor `MOLTORI_DAEMON_TOKEN` secrets ever sit in plaintext dotfiles:
+
+- **Secure Enclave `SSH_AUTH_SOCK`:** Hold GPU tunnel SSH keys inside your Mac / iPhone Secure Enclave and approve new `ssh -N -L 28804:127.0.0.1:28804` tunnels with Touch ID or Apple Watch double-tap.
+- **`hs://` opaque token handles:** Store daemon bearer tokens and model gateway keys as `hs://moltori_b06` handles injected at runtime via `hs run`, keeping coding agents and FlowGraph scripts completely secret-free.
+
 ## When a daemon is offline
 
 When the remote daemon or network channel is unreachable, the workbench remains fully responsive: workspaces, FlowGraphs, historical runs, datasets, and evaluation artifacts stay browsable on localhost, idempotent CAS transfers automatically retry transient drops, and `/compute` clearly distinguishes unreachable endpoints from token mismatches.
