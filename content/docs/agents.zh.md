@@ -1,90 +1,72 @@
 ---
-title: 接入 agent
-description: Claude Code、Codex、Cursor 等 agent 通过 MCP、CLI 或 skill.md 使用和网页同一份操作目录，以你的 Moltori 独立身份行事。
-group: use
-order: 2
+title: 统一 CLI、MCP 与 Rungent 0.15.6
+description: 通过同一份 OpenAPI 目录驱动 98 项动态 CLI 操作、42 个只读 /mcp 工具、skill.md 与 ⌘J 本地助手。
+group: reference
+order: 10
 ---
 
-## 一套目录，多种入口
+Moltori v0.1.8 原生集成 **Rungent `0.15.6`**：`molt up` 会在 `127.0.0.1:8770` 免登录自动拉起本地 Rungent sidecar（`local-operator` 身份），以同一份 OpenAPI/`x-rungent` 目录驱动 UI、CLI、MCP 与内置助手。
 
-Moltori 的每个功能都是一项标准操作：列出项目、探测 GPU 算力守护进程、租用仿真世界、封装仓库节点、开始训练、发起评估……网页端、`molt up` 自动引导的本地 Rungent 0.15 助手（`⌘J`）、MCP（`/mcp`）、统一 `molt` CLI（底层由 `@rungent/cli` 驱动）与 Python SDK 共享同一份 **188 项 OpenAPI / `x-rungent` 操作目录**，名字、参数和结果完全一致；所有写操作都会先确认。
+{{shot:assistant-rungent|Moltori v0.1.8 工作台打开 Rungent 0.15.6 助手抽屉（⌘J / Ctrl+J）。}}
 
-| 入口 | 适合 |
-|---|---|
-| 本地内置助手（`⌘J`） | 随 `molt up` 自动拉起（支持 DashScope / Gemini / OpenAI），写操作前弹出确认卡片 |
-| 统一 `molt` CLI（`@rungent/cli`） | 集成本地生命周期（`up`、`daemon`、`remote`、FlowGraph）与全部动态 MCP 工具（`molt tools`、`molt search`、`molt list-daemons`），本机免登录 |
-| MCP（`/mcp`） | Claude Code、Cursor、Codex 等 Streamable HTTP MCP 客户端直连 `http://127.0.0.1:8770/mcp` |
-| Python 客户端 / SDK（`moltori.py`） | 独立脚本调用任意目录操作、下载试验 ZIP 并复现 |
-| `skill.md` 与 `llms.txt` | 让任意编程 agent 一键掌握 Moltori 用法 |
+## 权限面划分：98 项 CLI 与 42 个只读 `/mcp` 工具
 
-## 本机免登录身份
+| 入口 | 工具数量 | 审批策略 |
+|---|---|---|
+| **统一 `molt` CLI**（`@rungent/cli` 走 OpenAPI/REST） | **98** 项动态网关操作 + 本地生命周期命令（`up`、`doctor`、`daemon`、`remote`、`init`、`mount`、`wrap`、`pipe`、`sink`、`validate`、`run`、`freeze`、`edge`、`skill`） | 只读与 `preflight-workspace` 直接执行；写与启动在终端确认或传 `--yes` |
+| **无头 `/mcp`**（Streamable HTTP） | **42** 个只读工具（`approval: "never"`） | 安全发现、图读取、`preflight_workspace` 与运行证据查询 |
+| **内置助手（`⌘J` / `Ctrl+J`）** | AG-UI 1.0 流式对话 + 原生审批表单 | 写操作执行前弹出内联确认 |
+| **`/skill.md` 与 `/llms.txt`** | Agent 指导与索引 | 只读静态/实时文档 |
 
-通过 `molt up` 在本地运行时，所有回环请求自动以 `local-operator` 身份执行（受回环 `Host`/`Origin` 保护）。本地 agent、`molt` CLI 与内置 Rungent 助手开箱即用，无需云端账号或登录跳转。
+## 常用 `molt` CLI 命令
 
-## MCP
+```bash
+molt status                        # server: Moltori gateway 0.15.6, tools: 98
+molt tools                         # 列出全部 98 项动态操作
+molt tools daemon --json           # 按关键词过滤并输出 JSON
+molt search "booster"              # 检索工作区、运行、Pack 与本地文档
+molt list-daemons
+molt list-workspaces
+molt get-workspace-run-report --workspace 01-booster-t2 --run-id "$RUN"
 
-本地 MCP 地址为 `http://127.0.0.1:8770/mcp`（Streamable HTTP）。在 Claude Code 中一键接入：
+# 脚本中的写操作需显式 --yes
+molt --yes save-daemon --name b-a800-06 --url http://127.0.0.1:28814 --token "$MOLTORI_DAEMON_TOKEN"
+molt --host http://127.0.0.1:8771 status
+```
 
-```sh
+如需强制转发至 `@rungent/cli`，使用 `molt api <args...>`。在 Windows PowerShell 5.1 中，复杂 JSON 对象参数请使用 `--input-json <file>`。
+
+## 接入 Claude Code、Cursor、Codex 或 Antigravity
+
+```bash
+# Claude Code
 claude mcp add --transport http moltori http://127.0.0.1:8770/mcp
 ```
 
-## 统一 CLI（`molt` + `@rungent/cli`）
+在 Antigravity 的 `mcp_config.json` 中合并：
 
-`molt` 同时承载本地生命周期命令（`molt up`、`molt daemon`、`molt remote`）与由 `@rungent/cli` 动态驱动的全部网关 MCP 工具，连接 localhost 自动免登录：
-
-```sh
-# 1. 启动本地工作台并自动拉起 Rungent 0.13 助手
-molt up
-
-# 2. 通过 Rungent 动态发现并调用全部 188 项网关操作
-molt status
-molt tools
-molt search "daemon"
-molt list-daemons
-molt list-projects
-
-# 写操作默认在终端请求确认（脚本中可传 --yes 自动确认）
-molt --yes save-daemon --name b-a800-06 --url http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN"
+```json
+{
+  "mcpServers": {
+    "moltori": {
+      "serverUrl": "http://127.0.0.1:8770/mcp"
+    }
+  }
+}
 ```
 
-所有 Rungent 命令均在 stdout 输出结构化 JSON（退出码：`0` 成功、`1` 工具错误、`2` 用法错误、`3` 鉴权、`4` 网络），并支持 `--host <url>` 指定目标网关。
+将 `molt skill` 输出（或 `https://moltori.com/skill.md`）保存至 `.agents/skills/moltori-v2/SKILL.md` 作为 Agent 指令。
 
-## 下载并复现一次试验
+## 配置内置助手（`⌘J`）
 
-下载[独立 Python 客户端](/docs/moltori.py)，使用 Python 3.9 或更高版本。客户端从网关读取当前操作目录。将个人令牌设置在环境变量 `MOLTORI_API_TOKEN` 中。连接本地网关可使用 `--origin`。
+在环境变量或 `~/.moltori/rungent.env` 中设置 `DASHSCOPE_API_KEY`、`GEMINI_API_KEY` 或 `OPENAI_API_KEY`（或在助手 **Model** 表单直接填写）。v0.1.8 修改 Base URL 会保留刚输入的 API Key，且禁止跨不同主机复用已保存旧 Key。即使没有 API Key，`/mcp`、`⌘K` 搜索、`molt status` 与 `molt tools` 仍完整可用。
 
-```sh
-python moltori.py list_projects
-python moltori.py list_runs '{"project":"PROJECT_ID"}'
-python moltori.py get_run '{"project":"PROJECT_ID","run":"RUN_ID"}'
-python moltori.py download_trial '{"project":"PROJECT_ID","run":"RUN_ID","index":0}' --output trial.zip
-python moltori.py acquire_world_lease '{"project":"PROJECT_ID","workload":"reproduce trial"}'
-python moltori.py reproduce_trial '{"project":"PROJECT_ID","run":"RUN_ID","index":0,"lease_id":"LEASE_ID"}'
-```
+## 7 步 Agent 核验流程
 
-换成实际的项目 ID、运行 ID 和从零开始的试验序号，使用上一步返回的租约 ID。确认最后一条命令后，Lab 会按原参数在该种子上运行原策略和对照策略。用返回的运行 ID 调用 `get_run`。运行完成后，使用返回的试验序号调用 `get_trial_reproduction`，对比初始状态摘要、检查点、步数和结果。结束后带上项目和租约 ID 调用 `release_world_lease`。
-
-ZIP 包含生效的配置、运行记录、选中试验的轨迹及已记录的绑定。普通 Lab 试验附带保存的场景压缩包；内置步行任务附带 ONNX 策略，并在清单中提供模型源码压缩包地址和路径。可下载的检查点随包提供，托管端点保留其检查点 ID。未记录的挂接配置或归档修订显示为 null。
-
-使用挂接配置与故障注入的 Lab 试验会附带 `attachment.json`，其中记录了变换顺序、参数、随机种子和对应的策略绑定。轨迹包含实际送入策略的观测、策略输出的动作以及仿真端确认的控制量。复现时会分别采用对照双方原先的挂接配置。
-
-同一个文件也提供 Python SDK，可按名称调用目录中的操作：
-
-```python
-import os
-from moltori import Client
-
-mf = Client("http://127.0.0.1:8770", os.environ["MOLTORI_API_TOKEN"])
-trial = mf.call("get_trial_reproduction", project=project_id, run=run_id, index=0)
-mf.download_trial(project_id, run_id, trial["index"], "trial.zip")
-```
-
-## skill.md
-
-`http://127.0.0.1:8770/skill.md` 是给 agent 读的使用说明：有哪些入口、怎么认证，以及几条工作规则——先列出再操作，不要编造修订摘要、策略 id 或种子；世界离线时如实说明而不是重试；评估在后台跑，读到终态再看试验。
-
-## 给 agent 的建议
-
-- 让 agent 把每次运行的 id 写进结论，方便人打开核对。
-- 大段文本（场景源码、数据）不要在操作之间搬运：用修订、模板和数据集的 id。
+1. 核对当前会话实际开放的工具列表（`molt tools` 对比 `/mcp`）。
+2. 全程携带 `list_workspaces`、`get_project_pipeline`、`list_project_profiles` 返回的 `(workspace, project, profile)`。
+3. 修改前先读上游 README、Dockerfile 与生产者/消费者脚本。
+4. 检查 FlowGraph 连线、`scoped_to` 服务生命周期与 `{service.<id>.url}` / `{service.<id>.ws_url}` 占位符。
+5. 运行 `preflight_workspace`（或 `molt validate --target --profile <profile>`），明确列出 `unchecked_assumptions`。
+6. 获得授权后先跑最小生产者阶段，核实 `status == "completed"` 与 `lineage_outputs[<port>].sha256`。
+7. 比对下游 `input_digests[<port>]` 与所选上游 `lineage_outputs[<port>].sha256` 一致后再汇报成功。

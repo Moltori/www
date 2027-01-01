@@ -1,52 +1,90 @@
 ---
 title: Quickstart
-description: Start Moltori on localhost with zero login, link a GPU compute daemon such as b-a800-06, and run your first robotics FlowGraph or CartPole loop.
+description: Install Moltori v0.1.8, launch the local workbench with zero login, inspect three pre-baked robotics demos, and link a remote GPU daemon.
 group: start
 order: 1
 ---
 
-## Zero login, local-first
+Install Moltori v0.1.8 on your workstation and open the workbench at `http://127.0.0.1:8770` with zero cloud account or login wall.
 
-Moltori runs directly on your machine at `http://127.0.0.1:8770` with **no cloud hosting, no TurboMesh dependency, and no browser sign-in screen**. Opening `http://127.0.0.1:8770/workbench` lands straight in the workspace as the local operator.
+## Install the v0.1.8 wheel
+
+Download `moltori-0.1.8-py3-none-any.whl` from [GitHub Release v0.1.8](https://github.com/Moltori/moltori/releases/tag/v0.1.8), then install with `uv`:
 
 ```bash
-git clone https://github.com/Moltori/moltori.git
-cd moltori
-cd web && pnpm install && pnpm build && cd ..
-cd backend && uv venv .venv && uv sync --frozen && cd ..
-export PATH="$PWD/backend/.venv/bin:$PATH"
+# Include [sim] for optional local MuJoCo + NumPy 3D replay
+uv tool install --reinstall --python 3.12 "./moltori-0.1.8-py3-none-any.whl[sim]"
 
+molt --version        # moltori 0.1.8
+molt doctor --fix     # verifies Python, Node.js 22.15+, npm, and Rungent 0.15.6 sidecar
+```
+
+Start the control plane, Workbench SPA, and auto-booted Rungent `0.15.6` sidecar:
+
+```bash
 molt up
 ```
 
-## Connect a GPU compute daemon (e.g. `b-a800-06`)
-
-Because the control plane is decoupled from GPU execution and network transport, Moltori behaves identically wherever you run it. Expose `:28804` with your own network layer (Phaevo, Tailscale, Nebula, LAN, or `ssh -N -L`), then register the reachable URL:
+Keep `molt up` running in one terminal. In another terminal, confirm the gateway and dynamic CLI catalog:
 
 ```bash
-# 1. On the GPU compute node (e.g. b-a800-06)
-molt daemon --host 127.0.0.1 --port 28804 --token "$MOLTORI_DAEMON_TOKEN"
-
-# 2. Register the reachable URL in ~/.moltori/config.yaml (after exposing via Phaevo / VPN / SSH)
-molt remote add b-a800-06 http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN" --default
-
-# 3. Launch localhost workbench pointing to that daemon
-molt up --daemon b-a800-06
+molt status           # server: Moltori gateway 0.15.6, tools: 98
 ```
 
-Open `http://127.0.0.1:8770/compute` to verify live GPU inventory, latency, and switch between linked daemons dynamically.
+For Workbench without the Rungent sidecar, pass `molt up --no-rungent`.
 
-{{shot:compute|The Compute page: linked compute daemons (such as b-a800-06), live GPU telemetry, and world services.}}
+{{shot:hero-workbench|Moltori v0.1.8 Workbench Split view running the 01-booster-t2 prebuilt demo with zero login on localhost.}}
 
-## Operating modes
+## Open a prebuilt benchmark demo
 
-- **Mode 1 · Human-first:** Author FlowGraphs in **Composer**, inspect live runs and replays in **Studio**, or drive every operation via `molt` CLI.
-- **Mode 2 · Agent-assisted:** Open the in-app **Rungent 0.13** assistant (`⌘J` / `Ctrl+J`) or connect Claude Code / Cursor to `http://127.0.0.1:8770/mcp`. Every mutating action renders a native form or approval card before writing.
+Three pre-baked benchmark workspaces ship inside the wheel for instant Studio exploration — no GPU queue required. Re-running stages exercises FlowGraph scheduling, HITL gates, and scoped HTTP/WS services by re-emitting staged artifacts via `emit_precomputed.py` / `live_web_surface.py` (full training recipes live in `Moltori/research-grounding`):
 
-## First end-to-end loop
+```bash
+molt init ./booster --template demo-booster-t2
+molt init ./robotwin --template demo-robotwin
+molt init ./vla-wam --template demo-vla-wam
+```
 
-1. **Wrap an untouched repository:** Open any local robotics repo folder in `/workbench`, try its native command in the sandbox terminal, and click **Wrap Command as Node** (`molt wrap`). Your repo stays 100% free of `import moltori`.
-2. **Wire pipes and Studio sinks:** Connect outputs to downstream training/evaluation stages and attach live Viser, WebRTC, or trajectory sinks in Studio.
-3. **Compare policies on matched seeds:** Save immutable scene revisions, evaluate baseline vs. candidate checkpoints on identical seeds, and freeze a SHA-256 Blueprint (`molt freeze`).
+Pass the folder directly to `molt up ./booster` or create any template from **New workspace** in the UI. See [Prebuilt Demos](/docs/prebuilt-demos/) for exact stage topologies, run counts, and Blueprints.
 
-{{shot:scene|The Scene page: live MuJoCo world on the left and immutable saved revisions on the right.}}
+## Try a local CPU template
+
+For editable local CPU code execution from scratch, initialize one of the three starter templates:
+
+- `arm-replay`: planned trajectory playback and tracking error in Studio.
+- `quickstart`: 3-stage pendulum training, HTTP inference server, and 6-trial eval matrix.
+- `car-lab`: interactive CPU car with live `car.sim` telemetry recording and snapshot commits.
+
+```bash
+molt init ./demo --template arm-replay
+molt validate ./demo
+molt up ./demo
+```
+
+## Link a remote GPU compute daemon
+
+Heavy Docker builds, MuJoCo Warp simulations, and policy training run on any reachable `molt daemon` endpoint. Transport stays in your own tools (Phaevo, Tailscale, Nebula, LAN, or `ssh -N -L`):
+
+```bash
+# On the GPU host
+molt daemon --host 127.0.0.1 --port 28804 --token "$MOLTORI_DAEMON_TOKEN"
+
+# Forward with SSH, Tailscale, or Phaevo
+ssh -N -L 127.0.0.1:28814:127.0.0.1:28804 user@gpu-host
+
+# Register and verify locally
+molt remote add gpu-node-01 http://127.0.0.1:28814 \
+  --token "$MOLTORI_DAEMON_TOKEN" --tags a800,gpu-train --default
+molt remote ls --probe
+```
+
+{{arch}}
+
+## Build from source (optional)
+
+```bash
+cd web && pnpm install && pnpm build && cd ..
+cd backend && uv venv .venv && uv sync --frozen && cd ..
+npm install --prefix rungent
+backend/.venv/bin/molt up
+```

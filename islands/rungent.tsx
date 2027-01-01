@@ -19,14 +19,14 @@ const lang = document.documentElement.dataset.lang === "zh" ? "zh" : "en";
 
 const SUGGESTIONS = {
   en: [
-    "How do I run Moltori locally and link b-a800-06?",
-    "How do FlowGraphs wrap an existing robotics repo?",
-    "What did the b-a800-06 empirical grounding show?",
+    "How do I launch the 3 prebuilt demos in Moltori v0.1.8?",
+    "Compare SuperMimic vs. PPO in the Booster T2 benchmark",
+    "How do 98 CLI ops and 42 read-only MCP tools split?",
   ],
   zh: [
-    "如何在本地启动 Moltori 并连接 b-a800-06 算力底座？",
-    "FlowGraph 如何在不修改原代码的前提下包装机器人仓库？",
-    "b-a800-06 上的三项实证实验总结了哪些核心结论？",
+    "如何在 Moltori v0.1.8 中直接打开 3 套预置基准演示？",
+    "对比 Booster T2 基准中 SuperMimic 与 PPO 的抗扰表现",
+    "统一 molt CLI 的 98 项操作和只读 MCP 的 42 个工具有何区别？",
   ],
 };
 
@@ -71,7 +71,11 @@ function SiteRungent() {
   const [ready, setReady] = useState(false);
   const client = useMemo(() => createClient({ baseUrl: window.location.origin }), []);
   useEffect(() => {
-    fetch("/api/session", { credentials: "same-origin" }).finally(() => setReady(true));
+    fetch("/api/session", { credentials: "same-origin" })
+      .then((res) => {
+        if (res.ok) setReady(true);
+      })
+      .catch(() => {});
   }, []);
   if (!ready) return null;
   return (

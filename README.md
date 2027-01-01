@@ -1,12 +1,18 @@
 # Moltori Website (`https://moltori.com`)
 
-Bilingual (English `/` & Simplified Chinese `/zh/`) product homepage, documentation, and empirical research portal for **Moltori**, deployed on **Cloudflare Workers + D1** with an embedded **Rungent** assistant (bottom-right floating launcher button + `⌘K` search + `/mcp`).
+Bilingual (English `/` & Simplified Chinese `/zh/`) standalone product landing page, v0.1.8 documentation, and empirical robotics benchmark portal for **Moltori**, deployed on **Cloudflare Workers + D1** with an embedded **Rungent 0.15.6** assistant (floating launcher + `⌘K` search + `/mcp`).
+
+## Contents
+
+- **Standalone Hero Landing Page** (`/`, `/zh/`): full-width showcase separated from the docs shell, featuring three pre-baked benchmark demos (`01-booster-t2`, `02-robotwin`, `03-vla-wam`), live `v0.1.8` bilingual screenshots, alternating capability rows, and architecture diagram.
+- **10 Bilingual Documentation Guides** (`/docs/*`, `/zh/docs/*`): Quickstart, Prebuilt Demos, Troubleshooting, Workbench & Wrapping, FlowGraphs & Lifecycles, Studio & Sinks, Plant Co-Sim (FMI 2.0), Compute Daemons, Blueprints & Edge Exchange, and Unified CLI / MCP / Rungent (`98 CLI + 42 read-only /mcp tools`).
+- **3 Empirical Benchmark Reports** (`/research/*`, `/zh/research/*`): Booster T2 31-DoF Mimic Bake-Off, RoboTwin Asymmetric Bimanual + HITL Gate, and YAM 6-DoF VLA/WAM Failure Loop backed by `Moltori/research-grounding` figures and JSON metrics.
 
 ## Local Development
 
 ```bash
-npm install
-npm run build        # Generates dist/ (48 pages + Rungent island) and src/server/docs.generated.ts
+npm ci
+npm run build        # Generates dist/ (bilingual site + redirect stubs + Rungent island) and src/server/docs.generated.ts
 npm run typecheck    # Typechecks the Worker and React island
 npm run dev          # Builds and runs local Cloudflare Worker via wrangler dev
 ```
@@ -15,4 +21,4 @@ Create `.dev.vars` (gitignored) with `RUNGENT_SIGNING_KEY`, `RUNGENT_SECRET`, `V
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds, typechecks, verifies Worker secrets, and deploys `moltori-www` to `https://moltori.com` (`www.moltori.com` 301-redirects to `https://moltori.com`).
+Merging to `main` runs `.github/workflows/deploy.yml`, which builds, typechecks, verifies Worker secrets, deploys `moltori-www` to `https://moltori.com`, and smoke-tests `/healthz` and `/rungent/v0/info` (`www.moltori.com` 301-redirects to `https://moltori.com`).

@@ -1,78 +1,75 @@
 ---
-title: Workbench (Nodes, Pipes & Studio)
-description: Verify repository commands in a sandbox, wrap them into typed nodes, wire outputs across stages, and inspect results in Studio.
+title: Sandbox, Nodes & Wrapping
+description: Mount untouched robotics repositories read-only, debug inside a persistent sandbox, and wrap CLI commands into typed FlowGraph nodes.
 group: use
-order: 7
+order: 4
 ---
 
-## Start in the Workspace Sandbox
+Moltori requires zero `import moltori` or SDK wrappers inside your research repository. Keep upstream code untouched under a read-only mount (`mode: ro`) and store orchestration metadata cleanly in `.moltori/` or `nodes/<id>/node.yaml`.
 
-Open **Workbench** (`/workbench`, or from any project page), pick a workspace root folder, and start the persistent sandbox (`open_workspace_sandbox`). Reopening attaches to the running sandbox with files preserved under `/workspace`.
+{{shot:workbench-explorer|01-booster-t2 workspace in Moltori v0.1.8 Explorer showing blueprints/, datasets/, runs/, staged/, and .moltori/.}}
 
-Use the built-in Web Terminal (`ports.tty`) and Quick Editor, connect VS Code or Cursor over Remote-SSH, or enable the optional browser Web IDE when you need a full editor.
+## Mount an existing repository
 
-Once your repository command works in the terminal, note its working directory, inputs, outputs and listening ports, then wrap it as a node (`wrap_workspace_node`). Choose an existing container image, a Dockerfile, or `snapshot_from_run` to freeze software installed inside the sandbox. Enabling auto-wiring creates matching pipes and Studio sinks automatically.
+Choose deliberately between automatic local upload and a pre-existing worker checkout:
 
-## Wire Nodes in Composer
+```bash
+# Option A: upload your local checkout on Run (omit --remote)
+molt init ./my-ws --name my-ws --default-profile remote
+molt mount src_repo src_repo ./my-ws --mode ro --local /path/to/repo
 
-One workspace maps one root folder. `.moltori/workspace.yaml` manages folder mounts, and `.moltori/flowgraph.yaml` stores the workflow. Each entry in `workflow.stages` references a top-level node via `node: <id>`. `workflow.pipes` connects stage ports to downstream stages or `workflow.sinks`, while top-level `sinks` defines each Studio panel's decoder.
+# Option B: use an existing checkout on the remote GPU worker
+molt mount src_repo src_repo ./my-ws --mode ro --local /path/to/repo --remote /remote/path/to/repo
+```
 
-Click **+ Mount** in Explorer (or use the Assistant mount form) to attach an external folder with a workspace mount path, local or remote-only source path, optional container path, and `ro` (default) or `rw` access mode. Detaching a mount removes only the reference and leaves files on disk intact.
+Use `container_path` in `.moltori/workspace.yaml` to preserve upstream sibling dependencies such as `../mjlab_research`.
+
+## Debug first in the persistent sandbox
+
+Click **Code** in the Workbench header to attach to the workspace container or host environment:
+
+- **Open sandbox terminal**: persistent `xterm.js` WebSocket PTY session.
+- **Open Web IDE**: opens `openvscode-server` / `code-server` when installed, or falls back to the built-in **Moltori Sandbox Lite IDE**.
+- **Open in VS Code (SSH)**: copies or launches a Remote-SSH URI.
+
+## Wrap CLI commands into typed nodes
+
+```bash
+molt wrap prep ./my-ws --workdir src_repo --runtime-kind container --image my-sim:latest --gpus 1 \
+  --out manifest=manifest.json -- python scripts/prep.py --repo {mount.src_repo} --out {out.manifest}
+
+molt wrap score ./my-ws --workdir src_repo --runtime-kind container --image my-sim:latest --gpus 1 \
+  --in manifest:metrics:json --out report=metrics.json curve=curve.csv \
+  -- python scripts/score.py --in {in.manifest} --report {out.report} --curve {out.curve}
+
+molt sink eval_board ./my-ws --kind eval --name "Eval Matrix" --decoder eval_table
+molt pipe p_manifest ./my-ws --from prep.manifest --to score.manifest --type metrics:json
+molt pipe p_report ./my-ws --from score.report --to eval_board --type metrics:json
+```
+
+Commands execute as argument lists (put sequential commands in separate stages linked by pipes; a bare `&&` fails validation unless quoted intentionally).
+
+## Drop-in `nodes/<id>/node.yaml` contract
+
+Every wrapped node can live inline inside `.moltori/flowgraph.yaml` or as a drop-in folder at `nodes/<id>/node.yaml`:
 
 ```yaml
-workflow:
-  stages:
-    - {id: baseline, node: train}
-  sinks:
-    - {id: loss, kind: plot}
-  pipes:
-    curve: {from: baseline.history, to: [loss], type: "series:csv", sync: live_tail}
-nodes:
-  train:
-    kind: task
-    runtime: {dockerfile: .moltori/Dockerfile.train}
-    command: python train.py --data {mount.demos} --csv {out.history}
-    outputs: {history: history.csv}
-sinks:
-  loss: {decoder: csv, x: step}
+kind: task
+command: python train.py --dataset {in.demos} --out {out.ckpt}
+workdir: src_repo
+runtime:
+  kind: container
+  image: nvcr.io/nvidia/pytorch:24.09-py3
+  gpus: 1
+  shm_size: 16g
+inputs:
+  demos:
+    type: dataset:npz
+    default: datasets/initial_demos.npz
+outputs:
+  ckpt:
+    type: model:bundle
+    path: checkpoints/latest
 ```
 
-Keep glue adapters in `blocks/*.py` and container recipes in `.moltori/Dockerfile.*`. The runner expands `{in.<port>}`, `{out.<port>}`, `{mount.<name>}`, `{port.<name>}`, `{service.<id>.url}`, and `{service.<id>.ws_url}` at runtime—zero `import mf` in user repositories.
-
-Pipes support progressive `auto` typing, `raw` passthrough, `Bundle`/`Unbundle`, and `Mux`/`Switch` routing. Studio renders side-by-side Dockview sinks for CSV/JSONL/TensorBoard curves, metric tables, media, 3D viewports, NPZ/JSON trajectory replays, and live Web UI / WebRTC streams (isolated origins locally, same-origin HTTPS proxy behind a reverse proxy).
-
-## Choose a Node Lifecycle
-
-| Lifecycle | When to use | When downstream continues |
-|---|---|---|
-| `task` | Training, export, evaluation or any finite batch command | Exits 0 and snapshots its declared outputs |
-| `service` | Inference server scoped to a consumer via `scoped_to` | Starts first, passes `http_ready` (`/health`), then cleans up when the consumer exits |
-| `interactive_gate` | Mid-DAG human-in-the-loop labeling webapp with `ports.ui` and `outputs` | Clicking **Commit snapshot** (`commit_gate_snapshot`) publishes a version while editing continues |
-| `instrument` | On-demand Viser, playground or development sandbox | Launched independently; skipped by batch **Run workflow** |
-
-Every active run provides **Stop / Cancel** (`cancel_workspace_run`). Closing a panel leaves the run intact so you can reopen it by run ID.
-
-## Standalone Packs & Remote Execution
-
-You can also register a standalone Pack (`.moltori/packs/<id>.yaml`) with workspace-relative `workdir` from Composer or the Assistant Pack form (legacy `$MOLTORI_IN/<port>` and `$MOLTORI_OUT/<port>` remain supported):
-
-```sh
-mf pack train ./bench --in dataset --out checkpoint -- python scripts/train.py --data '{in.dataset}' --out '{out.checkpoint}'
-mf run train --workspace ./bench --target local --in dataset=../data -- --epochs 10
-mf compile ./bench --pack train --emit all
-```
-
-For remote profiles, inspect mirrors with `get_workspace_sync`, push missing chunks with `sync_workspace`, launch single runs, Mux branches (`overrides.select`) or parameter matrices, and materialize large outputs locally with `pull_run_output`. Compile produces Docker Compose and Slurm artifacts.
-
-## Iterate Without Rerunning the Whole DAG
-
-- **Pin one input (`pin_pipeline_port`)**: Lock a single stage input to `<run_id>.<port>[@sha256:<hex>]` (or pass `pin: null` to clear, or pass `pins` to `run_workspace_pack` for a one-off run).
-- **Scratch tweaks (`scratch: true` / `--scratch`)**: Test `extra_args` and `env_overrides` without mutating the graph, then persist winning settings with `promote_scratch_run`. Freeze reproducible Blueprints with `molt freeze . --run <run_id> --name baseline`.
-
-## Exchange Models & Logs with Robots
-
-1. Publish a verified `model:bundle` output with `publish_edge_bundle` and inspect versions with `list_edge_bundles`.
-2. Run `molt edge pull` on the robot or edge box over outbound HTTPS 443 to verify digests and stage the bundle locally.
-3. Upload MCAP, HDF5 or rosbag logs with `molt edge push`; `ingest_edge_dataset` verifies shards and registers an immutable `dataset:manifest` revision for the next training or evaluation loop.
-
-The built-in Assistant (⌘J) reads live workspace, mounts, project, stage and run context, provides native forms for wrapping nodes, saving Packs and attaching mounts, and guards writes with approval cards. Global search (⌘K) indexes mounts, Packs, runs, edge bundles and docs. Locally, create `rungent.env` and run `molt up` to boot Rungent 0.12.4 behind the gateway; external agents connect via `/mcp` and `/skill.md`.
+Custom block contracts live in `.moltori/blocks/<id>.yaml` (or drop-in `blocks/<id>.yaml` + `blocks/<id>.py`).

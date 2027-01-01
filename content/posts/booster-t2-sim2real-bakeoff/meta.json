@@ -1,0 +1,16 @@
+{
+  "title": {
+    "en": "Booster T2 31-DoF Humanoid Mimic Bake-Off: PPO PD vs. SuperMimic Under Sim2Real Stress",
+    "zh": "Booster T2 31-DoF 人形模仿学习横向评测：PPO PD 与 SuperMimic 抗扰对比"
+  },
+  "shortTitle": {
+    "en": "Booster T2 Bake-Off",
+    "zh": "Booster T2 横向评测"
+  },
+  "date": "2026-12-14",
+  "tags": ["Booster T2", "MuJoCo 3.17", "SuperMimic", "01-booster-t2"],
+  "abstract": {
+    "en": "A matched-seed C++ MuJoCo 3.17.0 (1000 Hz) bake-off comparing untrained step-0, PPO PD policies, and SuperMimic world-model BPTT across nominal, 15 ms torque-speed, and 20 ms friction+push regimes (16 episodes per cell). Bundled as prebuilt demo 01-booster-t2.",
+    "zh": "基于 CPU C++ MuJoCo 3.17.0（1000 Hz）的同种子横向评测，对比 step-0、PPO PD 与 SuperMimic 世界模型 BPTT 在标称、15 ms 转矩-速度与 20 ms 摩擦推扰三档工况下的稳定性（每格 16 回合），内置为预置演示 01-booster-t2。"
+  }
+}

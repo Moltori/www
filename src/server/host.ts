@@ -26,9 +26,9 @@ export const openapi = {
   openapi: "3.1.0",
   info: {
     title: "Moltori Website",
-    version: "0.1.0",
+    version: "0.1.8",
     description:
-      "Documentation, empirical research notes, and local-first architecture reference for Moltori (https://moltori.com).",
+      "Documentation, empirical benchmark reports (Booster T2, RoboTwin, YAM VLA/WAM), and local-first architecture reference for Moltori v0.1.8 (https://moltori.com).",
   },
   paths: {
     "/api/me": {

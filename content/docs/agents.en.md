@@ -1,90 +1,72 @@
 ---
-title: Connect an agent
-description: Claude Code, Codex, Cursor and other agents use the same operation catalog as the web app over MCP, the CLI or skill.md, acting as your standalone Moltori identity.
-group: use
-order: 2
+title: Unified CLI, MCP & Rungent 0.15.6
+description: Operate Moltori v0.1.8 through one OpenAPI catalog driving 98 dynamic CLI ops, 42 read-only /mcp tools, skill.md, and the ⌘J Assistant.
+group: reference
+order: 10
 ---
 
-## One catalog, several ways in
+Moltori v0.1.8 integrates **Rungent `0.15.6`** natively: `molt up` automatically boots the local Rungent sidecar on `127.0.0.1:8770` with zero login (`local-operator` identity), exposing one unified OpenAPI/`x-rungent` catalog across the UI, CLI, MCP, and built-in Assistant.
 
-Every Moltori feature is an operation: list projects, probe compute daemons, acquire a world lease, import a scene, wrap a repository node, start training, run an evaluation… The web app, the auto-booted local Rungent 0.15 assistant (`⌘J`), MCP (`/mcp`), the unified `molt` CLI (`@rungent/cli`), and the Python SDK call one **188-operation OpenAPI / `x-rungent` catalog**, with identical names, arguments, and results; writes ask for confirmation everywhere.
+{{shot:assistant-rungent|Moltori v0.1.8 Workbench with the Rungent 0.15.6 Assistant drawer open (⌘J / Ctrl+J).}}
 
-| Way in | For |
-|---|---|
-| Local assistant (`⌘J`) | Auto-booted by `molt up` (DashScope / Gemini / OpenAI); Mode 2 collaboration with approval cards |
-| Unified `molt` CLI (`@rungent/cli`) | Local lifecycle (`up`, `daemon`, `remote`, FlowGraphs) plus every live MCP tool (`molt tools`, `molt search`, `molt list-daemons`) with zero login on localhost |
-| MCP (`/mcp`) | Claude Code, Cursor, Codex and other Streamable HTTP MCP clients on `http://127.0.0.1:8770/mcp` |
-| Python client / SDK (`moltori.py`) | Standalone scriptable access to any catalog operation, trial ZIP downloads and reproduction |
-| `skill.md` & `llms.txt` | Teaching any coding agent how Moltori works without manual prompt wiring |
+## Surface split: 98 CLI ops vs. 42 read-only `/mcp` tools
 
-## Zero-login local identity
+| Surface | Operations | Approval Policy |
+|---|---|---|
+| **Unified `molt` CLI** (`@rungent/cli` over OpenAPI/REST) | **98** dynamic gateway ops + local lifecycle (`up`, `doctor`, `daemon`, `remote`, `init`, `mount`, `wrap`, `pipe`, `sink`, `validate`, `run`, `freeze`, `edge`, `skill`) | Reads and `preflight-workspace` run immediately; writes/launches prompt in TTY or require `--yes` |
+| **Headless `/mcp`** (Streamable HTTP) | **42** read-only tools (`approval: "never"`) | Safe inspection, graph reads, `preflight_workspace`, and run-evidence reads |
+| **Workbench Assistant (`⌘J` / `Ctrl+J`)** | AG-UI 1.0 streaming chat + native approval forms | Explicit inline approval before any mutating call |
+| **`/skill.md` & `/llms.txt`** | Agent guidance & discovery | Read-only static/live guides |
 
-When running locally via `molt up`, Moltori authenticates loopback requests automatically as `local-operator` (protected by loopback `Host`/`Origin` guards). Local agents, `molt` CLI commands, and the built-in Rungent assistant work immediately without cloud accounts or browser sign-in.
+## Common `molt` CLI commands
 
-## MCP
+```bash
+molt status                        # server: Moltori gateway 0.15.6, tools: 98
+molt tools                         # list all 98 dynamic operations
+molt tools daemon --json           # filter catalog as structured JSON
+molt search "booster"              # search workspaces, runs, packs, and docs
+molt list-daemons
+molt list-workspaces
+molt get-workspace-run-report --workspace 01-booster-t2 --run-id "$RUN"
 
-The MCP endpoint is `http://127.0.0.1:8770/mcp` (Streamable HTTP). In Claude Code:
+# Scripted mutating calls require --yes
+molt --yes save-daemon --name b-a800-06 --url http://127.0.0.1:28814 --token "$MOLTORI_DAEMON_TOKEN"
+molt --host http://127.0.0.1:8771 status
+```
 
-```sh
+Use `molt api <args...>` to force dispatch through `@rungent/cli` if a tool shares a name with a local command. On Windows PowerShell 5.1, pass complex JSON arguments via `--input-json <file>`.
+
+## Connect Claude Code, Cursor, Codex, or Antigravity
+
+```bash
+# Claude Code
 claude mcp add --transport http moltori http://127.0.0.1:8770/mcp
 ```
 
-## Unified CLI (`molt` + `@rungent/cli`)
+For Antigravity (`mcp_config.json`), merge:
 
-`molt` runs both local lifecycle commands (`molt up`, `molt daemon`, `molt remote`) and every gateway MCP tool dynamically through `@rungent/cli` with zero login on localhost:
-
-```sh
-# 1. Start the local workbench + auto-booted Rungent 0.13 sidecar
-molt up
-
-# 2. Discover and call any of the 188 live gateway operations via Rungent
-molt status
-molt tools
-molt search "daemon"
-molt list-daemons
-molt list-projects
-
-# Mutating commands prompt for confirmation (or pass --yes in scripts)
-molt --yes save-daemon --name b-a800-06 --url http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN"
+```json
+{
+  "mcpServers": {
+    "moltori": {
+      "serverUrl": "http://127.0.0.1:8770/mcp"
+    }
+  }
+}
 ```
 
-Every Rungent command emits structured JSON on stdout (`0` ok, `1` tool error, `2` usage, `3` auth, `4` network) and supports `--host <url>` for targeting another instance.
+Save the output of `molt skill` (or `https://moltori.com/skill.md`) to `.agents/skills/moltori-v2/SKILL.md` for agent instructions.
 
-## Download and reproduce a trial
+## Configure the built-in Assistant (`⌘J`)
 
-Download the [standalone Python client](/docs/moltori.py). It uses Python 3.9+ and the gateway's live operation catalog. Set `MOLTORI_API_TOKEN` to your own token. Use `--origin` for a local gateway. These commands list the IDs you will need and save the selected trial's files:
+Set `DASHSCOPE_API_KEY`, `GEMINI_API_KEY`, or `OPENAI_API_KEY` in your shell or `~/.moltori/rungent.env` (or configure directly in the Assistant **Model** drawer). In v0.1.8, Base URL edits preserve typed API keys while refusing to reuse saved keys across changed hosts. Without an API key, `/mcp`, `⌘K` search, `molt status`, and `molt tools` all stay active.
 
-```sh
-python moltori.py list_projects
-python moltori.py list_runs '{"project":"PROJECT_ID"}'
-python moltori.py get_run '{"project":"PROJECT_ID","run":"RUN_ID"}'
-python moltori.py download_trial '{"project":"PROJECT_ID","run":"RUN_ID","index":0}' --output trial.zip
-python moltori.py acquire_world_lease '{"project":"PROJECT_ID","workload":"reproduce trial"}'
-python moltori.py reproduce_trial '{"project":"PROJECT_ID","run":"RUN_ID","index":0,"lease_id":"LEASE_ID"}'
-```
+## 7-step agent verification sequence
 
-Replace the IDs and zero-based trial index. Use the lease ID returned by the acquire command. Confirm the last command to run the recorded policy and comparator on that seed. Read the returned run ID with `get_run`. Once it completes, use its returned index with `get_trial_reproduction` to compare the initial hash, checkpoint, tick count and outcome. Call `release_world_lease` with your project and lease ID when finished.
-
-The ZIP contains the effective settings, run record, selected trace and recorded binding. Saved Lab scenes include their original scene archive. Packaged walking trials include the ONNX actor and the source archive URL and model path in the manifest. Portable checkpoint files are included when available. Hosted endpoints retain their checkpoint ID. Attachment and archive revisions are null for runs that did not record them.
-
-For a Lab trial with a saved fault harness, `attachment.json` contains the transform order, parameters, seed and exact binding. The trace records the input sent to the policy, its proposed action and the worker's acknowledged control. Reproducing the comparison reuses each side's recorded attachment.
-
-The same file is an importable SDK. Any catalog operation is available by name:
-
-```python
-import os
-from moltori import Client
-
-mf = Client("http://127.0.0.1:8770", os.environ["MOLTORI_API_TOKEN"])
-trial = mf.call("get_trial_reproduction", project=project_id, run=run_id, index=0)
-mf.download_trial(project_id, run_id, trial["index"], "trial.zip")
-```
-
-## skill.md
-
-`http://127.0.0.1:8770/skill.md` is the usage guide for agents: the ways in, how to authenticate, and a few working rules: list before acting, never invent revision digests, policy ids or seeds, say so when the world is offline instead of retrying, and read an evaluation until it finishes before reading its trials.
-
-## Tips for agents
-
-- Have the agent put each run's id in its conclusions, so a person can open and check it.
-- Don't carry large text (scene sources, data) between operations: use the ids of revisions, templates and datasets.
+1. Inspect the exact tools exposed by your session (`molt tools` vs. `/mcp`).
+2. Carry `(workspace, project, profile)` from `list_workspaces`, `get_project_pipeline`, and `list_project_profiles`.
+3. Read upstream README, Dockerfile, and producer/consumer scripts before editing.
+4. Check FlowGraph wiring, `scoped_to` service lifetimes, and `{service.<id>.url}` / `{service.<id>.ws_url}` tokens.
+5. Run `preflight_workspace` (or `molt validate --target --profile <profile>`) and explicitly report `unchecked_assumptions`.
+6. With permission, run the smallest producer stage first and verify `status == "completed"` and `lineage_outputs[<port>].sha256`.
+7. Compare consumer `input_digests[<port>]` against the selected producer `lineage_outputs[<port>].sha256` before declaring success.
