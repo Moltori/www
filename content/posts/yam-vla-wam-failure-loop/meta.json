@@ -1,0 +1,16 @@
+{
+  "title": {
+    "en": "YAM 6-DoF Decoupled VLA vs. Modular WAM Loop: Failure Mining From 0/20 to 20/20 OOD",
+    "zh": "YAM 6-DoF 解耦 VLA 与模块化 WAM 闭环：失效样本驱动 OOD 从 0/20 恢复至 20/20"
+  },
+  "shortTitle": {
+    "en": "YAM VLA / WAM Loop",
+    "zh": "YAM VLA / WAM 闭环"
+  },
+  "date": "2026-12-12",
+  "tags": ["VLA / WAM", "YAM 6-DoF", "WebSocket Loop", "03-vla-wam"],
+  "abstract": {
+    "en": "Closed-loop sensor-only WebSocket comparison between a decoupled VLA server (:29300) and a modular WAM server (:29301) across 20 ID + 20 OOD matched seeds. Round-1 failure recovery lifts both vla_v1 and wam_w1_idm1 from 0/20 to 20/20 OOD at 46.3–53.2 ms RTT.",
+    "zh": "基于纯传感器 WebSocket 协议对比解耦 VLA（:29300）与模块化 WAM（:29301），覆盖 20 ID + 20 OOD 配对种子。Round-1 失效样本恢复将 vla_v1 与 wam_w1_idm1 的 OOD 成功率均从 0/20 提升至 20/20（RTT 46.3–53.2 ms）。"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "title": {
+    "en": "RoboTwin Asymmetric Bimanual Collaboration & HITL Curation Gate",
+    "zh": "RoboTwin 非对称双臂协作与人工交互策展门控（HITL）"
+  },
+  "shortTitle": {
+    "en": "RoboTwin Bimanual + HITL",
+    "zh": "RoboTwin 双臂协作"
+  },
+  "date": "2026-12-13",
+  "tags": ["RoboTwin", "SAPIEN 3", "HITL Gate", "02-robotwin"],
+  "abstract": {
+    "en": "Independent left/right 7-DoF Franka policies on SAPIEN 3 (PhysX 240 Hz, 30 matched seeds) paired with a live HITL curation gate (48 raw → labeled_v1, 11 overrides). Compared with single-arm pinning, partner-aware iter2 cuts cabinet arm-arm collisions from 86.7% to 0.0% at 70.0% (21/30) cabinet success and reaches 40.0% handover.",
+    "zh": "基于 SAPIEN 3（PhysX 240 Hz，30 个配对种子）的独立左右臂 7-DoF 协作策略与实时 HITL 门控（48 原始 → labeled_v1，11 次人工改判）。相比单臂固定，双方感知 iter2 在保持放物入柜 70.0%（21/30）成功率的同时将开柜双臂碰撞率从 86.7% 降至 0.0%，并在空中交接达到 40.0%。"
+  }
+}

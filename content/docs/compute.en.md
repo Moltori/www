@@ -1,44 +1,50 @@
 ---
-title: Compute Daemons & GPU Hosts
-description: Connect any reachable remote or local GPU machine (such as b-a800-06) to localhost Moltori via molt daemon and molt remote.
-group: use
-order: 3
+title: Compute Daemons & Cluster Matrix
+description: Link any GPU workstation or server via molt daemon, schedule declarative GPU counts with NVML telemetry, and survive tunnel drops.
+group: reference
+order: 8
 ---
 
-{{loop:compute}}
+Heavy Docker builds, MuJoCo Warp rollouts, and policy training run on one or more `molt daemon` endpoints. Moltori keeps network reachability outside the product: use Phaevo, Tailscale, Nebula, LAN, or `ssh -N -L`.
 
-## Decoupled control plane and compute daemon
+{{shot:compute-matrix|Moltori v0.1.8 Cluster Matrix (/compute) showing connected daemon b-a800-06-tunnel ready with single-RTT latency diagnostics.}}
 
-Moltori keeps the control plane on `localhost:8770` (~150–250 MB RAM, 0 GPU) and delegates all container builds, MuJoCo Warp simulations, and policy training jobs to one or more **Compute Daemons** (`molt daemon`):
-
-- **Zero cloud coupling:** No TurboMesh, no Kubernetes ingress, and no browser login required.
-- **Transport-agnostic reachability:** `molt` manages only `{name, url, token}` endpoints. Network reachability is handled cleanly by your existing connectivity layer (Phaevo, Tailscale, Nebula, LAN, or `ssh -N -L`).
-- **Protected daemon boundary:** `molt daemon` binds to `127.0.0.1:28804` by default and supports an optional shared secret (`--token` / `MOLTORI_DAEMON_TOKEN`) verified on every execution and artifact endpoint.
-
-## Connecting `b-a800-06`
+## Start & register a compute daemon
 
 ```bash
-# 1. On b-a800-06 (restrict allocatable GPUs if sharing the node)
-MOLTORI_WORKER_GPUS=2,3,4,5,6,7 molt daemon --host 127.0.0.1 --port 28804 --token "$MOLTORI_DAEMON_TOKEN"
+# On the GPU host
+MOLTORI_WORKER_GPUS=0,1,2,3 molt daemon \
+  --host 127.0.0.1 \
+  --port 28804 \
+  --work-dir ~/.moltori-daemon \
+  --token "$MOLTORI_DAEMON_TOKEN"
 
-# 2. Expose :28804 via Phaevo, Tailscale/Nebula, LAN, or ssh -N -L
+# Expose :28804 via SSH tunnel, Tailscale, or Phaevo
+ssh -N -L 127.0.0.1:28814:127.0.0.1:28804 user@gpu-host
 
-# 3. Register the reachable URL locally and launch workbench
-molt remote add b-a800-06 http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN" --default
-molt up --daemon b-a800-06
+# Register locally
+molt remote add b-a800-06 http://127.0.0.1:28814 \
+  --token "$MOLTORI_DAEMON_TOKEN" \
+  --tags a800,gpu-train,mujoco-warp \
+  --default
+
+molt remote ls --probe --json
 ```
 
-Registered daemons are stored in `~/.moltori/config.yaml` and managed live on `/compute` or through `/api/daemons` (showing `ready`, `auth_failed`, and `unreachable` diagnostics).
+When bound to a non-loopback address (`0.0.0.0`, LAN, or Tailscale IP) without `--token`, `molt daemon` automatically creates an owner-only (`0600`) bearer token at `~/.moltori-daemon/daemon.token`.
 
-{{shot:compute|The Compute page: live Compute Daemons table, registration guide, world leases, and simulation services.}}
+## Instance-transparent GPU scheduling
 
-## Zero-plaintext SSH and daemon tokens with HushSign
+Nodes declare **how many GPUs** they require (`gpus: 0 | 1 | 2 | 4 | 8 | "all"`) plus optional tags (`class: a800`) rather than hardcoded `CUDA_VISIBLE_DEVICES` indices. `DaemonPoolScheduler` probes registered daemons in parallel, skips GPUs occupied by foreign processes, and allocates conflict-free indices.
 
-For remote GPU workstations and shared lab clusters, pair Moltori with [HushSign](https://hushsign.com) so neither SSH private keys nor `MOLTORI_DAEMON_TOKEN` secrets ever sit in plaintext dotfiles:
+## Laptop sleep & tunnel drop resilience
 
-- **Secure Enclave `SSH_AUTH_SOCK`:** Hold GPU tunnel SSH keys inside your Mac / iPhone Secure Enclave and approve new `ssh -N -L 28804:127.0.0.1:28804` tunnels with Touch ID or Apple Watch double-tap.
-- **`hs://` opaque token handles:** Store daemon bearer tokens and model gateway keys as `hs://moltori_b06` handles injected at runtime via `hs run`, keeping coding agents and FlowGraph scripts completely secret-free.
+Remote jobs run autonomously inside `molt daemon`:
 
-## When a daemon is offline
+1. If your laptop sleeps or an SSH forward drops, active runs display an amber **reconnecting** badge while polling retries up to 15 minutes (`MOLTORI_POLL_RECONNECT_S=900`).
+2. GPU leases remain held until the daemon confirms terminal status; a background reconciler releases expired leases once connectivity returns.
+3. Open `/compute` anytime to inspect live VRAM, utilization, foreign PIDs, run GC, or cancel Moltori-owned GPU slots.
 
-When the remote daemon or network channel is unreachable, the workbench remains fully responsive: workspaces, FlowGraphs, historical runs, datasets, and evaluation artifacts stay browsable on localhost, idempotent CAS transfers automatically retry transient drops, and `/compute` clearly distinguishes unreachable endpoints from token mismatches.
+## Manage persistent daemons
+
+`molt daemon` also provides `install`, `status`, `uninstall`, and `gc` subcommands for `systemd --user` persistence on Linux GPU nodes.

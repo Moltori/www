@@ -1,52 +1,90 @@
 ---
 title: 快速开始
-description: 免登录在 localhost 启动 Moltori，通过 Compute Daemon 链接 b-a800-06 等 GPU 算力机，并跑通第一个机器人 FlowGraph 或仿真闭环。
+description: 安装 Moltori v0.1.8，在本地免登录启动工作台，直接体验三套预置机器人基准演示并连接远端 GPU 算力守护进程。
 group: start
 order: 1
 ---
 
-## 本地优先、零登录
+在本地工作站安装 Moltori v0.1.8，无需云端账号或登录墙即可打开 `http://127.0.0.1:8770`。
 
-Moltori 直接运行在你自己的机器上（`http://127.0.0.1:8770`），**完全脱离云端托管、TurboMesh 依赖与登录墙**。启动后直接打开 `/workbench`，以本地操作员身份开始工作。
+## 安装 v0.1.8 wheel
+
+从 [GitHub Release v0.1.8](https://github.com/Moltori/moltori/releases/tag/v0.1.8) 下载 `moltori-0.1.8-py3-none-any.whl`，使用 `uv` 安装：
 
 ```bash
-git clone https://github.com/Moltori/moltori.git
-cd moltori
-cd web && pnpm install && pnpm build && cd ..
-cd backend && uv venv .venv && uv sync --frozen && cd ..
-export PATH="$PWD/backend/.venv/bin:$PATH"
+# 附加 [sim] 以支持本地 MuJoCo + NumPy 3D 回放
+uv tool install --reinstall --python 3.12 "./moltori-0.1.8-py3-none-any.whl[sim]"
 
+molt --version        # moltori 0.1.8
+molt doctor --fix     # 检查 Python、Node.js 22.15+、npm 与 Rungent 0.15.6 sidecar
+```
+
+启动控制面、Workbench SPA 以及自动拉起的 Rungent `0.15.6` sidecar：
+
+```bash
 molt up
 ```
 
-## 接入 GPU 算力守护进程（以 `b-a800-06` 为例）
-
-Moltori 将控制面、GPU 算力执行与网络穿透彻底解耦。用你现有的网络工具（Phaevo、Tailscale、Nebula、局域网或 `ssh -N -L`）打通远端 `:28804` 后，只需在本地登记可达地址：
+保持 `molt up` 在当前终端运行，另开一个终端确认网关与动态 CLI 目录：
 
 ```bash
-# 1. 在 GPU 算力机（如 b-a800-06）启动算力守护进程
-molt daemon --host 127.0.0.1 --port 28804 --token "$MOLTORI_DAEMON_TOKEN"
-
-# 2. 在本机登记经 Phaevo / VPN / SSH 打通后的可达地址到 ~/.moltori/config.yaml
-molt remote add b-a800-06 http://127.0.0.1:28804 --token "$MOLTORI_DAEMON_TOKEN" --default
-
-# 3. 启动本地工作台并指向该算力节点
-molt up --daemon b-a800-06
+molt status           # server: Moltori gateway 0.15.6, tools: 98
 ```
 
-打开 `http://127.0.0.1:8770/compute` 即可查看 `b-a800-06` 的实时在线状态、GPU 列表与延迟，并可在页面上动态管理多个算力节点。
+若仅需使用 Workbench 而跳过 Rungent sidecar，可运行 `molt up --no-rungent`。
 
-{{shot:compute|算力页：实时展示已链接的 Compute Daemon（如 b-a800-06）、GPU 状态与仿真世界服务。}}
+{{shot:hero-workbench|Moltori v0.1.8 本地免登录运行 01-booster-t2 预置演示的分屏实景。}}
 
-## 两种使用方式
+## 直接打开预置基准演示
 
-- **人工操作**：在 **Composer** 编排 FlowGraph，在 **Studio** 检查实时视口与回放，或直接使用 `molt` CLI。
-- **Agent 协同**：按 `⌘J` / `Ctrl+J` 打开内置 **Rungent 0.13** 助手，或把 Claude Code / Cursor 直接连到 `http://127.0.0.1:8770/mcp`；所有写操作都会先弹出确认卡片。
+安装包内置三套已完成运行的基准工作区，无需等待 GPU 即可在 Studio 中审阅轨迹、曲线、矩阵与蓝图。重跑阶段通过 `emit_precomputed.py` / `live_web_surface.py` 走通 FlowGraph 调度、HITL 门控与作用域服务（完整训练配方位于 `Moltori/research-grounding`）：
 
-## 跑通第一个端到端闭环
+```bash
+molt init ./booster --template demo-booster-t2
+molt init ./robotwin --template demo-robotwin
+molt init ./vla-wam --template demo-vla-wam
+```
 
-1. **零侵入封装仓库**：在 `/workbench` 打开任意本地机器人仓库，在终端跑通原生命令后执行 **Wrap Command as Node**（`molt wrap`），上游代码无需引入任何 `moltori` 依赖。
-2. **连接管道与 Studio 面板**：将各阶段输出接到下游训练与评估节点，并在 Studio 挂载 Viser、WebRTC 或轨迹回放面板。
-3. **同种子对比与冻结**：保存不可变场景修订，在相同种子上对比基线与新策略，并用 `molt freeze` 冻结带 SHA-256 摘要的 Blueprint。
+可直接运行 `molt up ./booster`，或在 UI 的 **New workspace** 中创建。各演示的拓扑、运行数量与蓝图详见[预置基准演示](/docs/prebuilt-demos/)。
 
-{{shot:scene|场景页：左侧为实时 MuJoCo 世界，右侧为不可变的场景修订记录。}}
+## 运行本地 CPU 示例模板
+
+如果需要从零执行可编辑的本地 CPU 代码，可初始化三套入门模板：
+
+- `arm-replay`：规划轨迹回放与跟踪误差对比。
+- `quickstart`：3 阶段摆锤训练、HTTP 推理服务与 6 回合评测矩阵。
+- `car-lab`：交互式 CPU 小车，支持 `car.sim` 遥测录制与快照提交。
+
+```bash
+molt init ./demo --template arm-replay
+molt validate ./demo
+molt up ./demo
+```
+
+## 连接远端 GPU 算力守护进程
+
+Docker 构建、MuJoCo Warp 仿真与策略训练运行在任意可达的 `molt daemon` 端点。网络穿透交由 Phaevo、Tailscale、Nebula、局域网或 `ssh -N -L`：
+
+```bash
+# 在 GPU 服务器上启动守护进程
+molt daemon --host 127.0.0.1 --port 28804 --token "$MOLTORI_DAEMON_TOKEN"
+
+# 使用 SSH、Tailscale 或 Phaevo 转发端口
+ssh -N -L 127.0.0.1:28814:127.0.0.1:28804 user@gpu-host
+
+# 在本地登记并探测
+molt remote add gpu-node-01 http://127.0.0.1:28814 \
+  --token "$MOLTORI_DAEMON_TOKEN" --tags a800,gpu-train --default
+molt remote ls --probe
+```
+
+{{arch}}
+
+## 从源码构建（可选）
+
+```bash
+cd web && pnpm install && pnpm build && cd ..
+cd backend && uv venv .venv && uv sync --frozen && cd ..
+npm install --prefix rungent
+backend/.venv/bin/molt up
+```
