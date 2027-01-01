@@ -1,6 +1,6 @@
 # Moltori Website (`https://moltori.com`)
 
-Bilingual (English `/` & Simplified Chinese `/zh/`) standalone product landing page, v0.1.8 documentation, and empirical robotics benchmark portal for **Moltori**, deployed on **Cloudflare Workers + D1** with an embedded **Rungent 0.15.6** assistant (floating launcher + `⌘K` search + `/mcp`).
+Bilingual (English `/` & Simplified Chinese `/zh/`) standalone product landing page, v0.1.8 documentation, and empirical robotics benchmark portal for **Moltori**, deployed on **Cloudflare Workers + D1** with an embedded **Rungent 0.15.8** assistant (floating launcher + `⌘K` search + `/mcp`).
 
 ## Contents
 

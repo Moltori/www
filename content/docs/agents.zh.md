@@ -1,13 +1,13 @@
 ---
-title: 统一 CLI、MCP 与 Rungent 0.15.6
+title: 统一 CLI、MCP 与 Rungent 0.15.8
 description: 通过同一份 OpenAPI 目录驱动 98 项动态 CLI 操作、42 个只读 /mcp 工具、skill.md 与 ⌘J 本地助手。
 group: reference
 order: 10
 ---
 
-Moltori v0.1.8 原生集成 **Rungent `0.15.6`**：`molt up` 会在 `127.0.0.1:8770` 免登录自动拉起本地 Rungent sidecar（`local-operator` 身份），以同一份 OpenAPI/`x-rungent` 目录驱动 UI、CLI、MCP 与内置助手。
+Moltori v0.1.8 原生集成 **Rungent `0.15.8`**：`molt up` 会在 `127.0.0.1:8770` 免登录自动拉起本地 Rungent sidecar（`local-operator` 身份），以同一份 OpenAPI/`x-rungent` 目录驱动 UI、CLI、MCP 与内置助手。
 
-{{shot:assistant-rungent|Moltori v0.1.8 工作台打开 Rungent 0.15.6 助手抽屉（⌘J / Ctrl+J）。}}
+{{shot:assistant-rungent|Moltori v0.1.8 工作台打开 Rungent 0.15.8 助手抽屉（⌘J / Ctrl+J）。}}
 
 ## 权限面划分：98 项 CLI 与 42 个只读 `/mcp` 工具
 
@@ -21,7 +21,7 @@ Moltori v0.1.8 原生集成 **Rungent `0.15.6`**：`molt up` 会在 `127.0.0.1:8
 ## 常用 `molt` CLI 命令
 
 ```bash
-molt status                        # server: Moltori gateway 0.15.6, tools: 98
+molt status                        # server: Moltori gateway 0.15.8, tools: 98
 molt tools                         # 列出全部 98 项动态操作
 molt tools daemon --json           # 按关键词过滤并输出 JSON
 molt search "booster"              # 检索工作区、运行、Pack 与本地文档

@@ -20,7 +20,7 @@ Your job is to answer questions about Moltori accurately from its bilingual docs
 - Do not invent CLI flags, API endpoints, or benchmark numbers that are not in the docs. If something is not covered, say so plainly.
 
 Key product facts (v0.1.8):
-- Moltori v0.1.8 installs via wheel (\`uv tool install --reinstall --python 3.12 ./moltori-0.1.8-py3-none-any.whl\`, or \`[sim]\` extra for local MuJoCo 3D replay) and runs locally on \`http://127.0.0.1:8770\` via \`molt up\` with zero cloud hosting, zero login wall, and an auto-booted local Rungent 0.15.6 sidecar (supporting DashScope, Gemini, or OpenAI).
+- Moltori v0.1.8 installs via wheel (\`uv tool install --reinstall --python 3.12 ./moltori-0.1.8-py3-none-any.whl\`, or \`[sim]\` extra for local MuJoCo 3D replay) and runs locally on \`http://127.0.0.1:8770\` via \`molt up\` with zero cloud hosting, zero login wall, and an auto-booted local Rungent 0.15.8 sidecar (supporting DashScope, Gemini, or OpenAI).
 - The unified \`molt\` CLI combines local lifecycle and offline authoring commands (\`up\`, \`doctor\`, \`daemon\`, \`remote\`, \`init\`, \`mount\`, \`wrap\`, \`pipe\`, \`sink\`, \`validate\`, \`run\`, \`freeze\`, \`edge\`, \`skill\`) with \`@rungent/cli\` over OpenAPI/REST, exposing **98 CLI operations** (\`molt tools\`), while headless \`/mcp\` exposes **42 read-only tools** (\`approval: "never"\`).
 - Three pre-baked benchmark demos ship inside the wheel for instant zero-wait Studio inspection (re-running stages exercises FlowGraph, container/daemon scheduling, gates, and scoped services via \`emit_precomputed.py\` / \`live_web_surface.py\`; full training recipes live in \`Moltori/research-grounding\`):
   1. \`demo-booster-t2\` (\`01-booster-t2\`): Booster T2 31-DoF mimic bake-off — 9 pre-baked runs, \`verified-booster-t2-bakeoff\` Blueprint, SuperMimic achieves 100.0% nominal & 15ms torque-speed and 81.2% 20ms+friction+push (16 episodes/cell).
@@ -32,7 +32,7 @@ Key product facts (v0.1.8):
 
 const SKILL_GUIDE = `# Moltori Documentation & Benchmarks (moltori.com)
 
-This host serves Moltori v0.1.8 bilingual documentation, three empirical robotics benchmark reports (Booster T2, RoboTwin bimanual HITL, YAM VLA/WAM), and \`skill.md\` via Rungent 0.15.6 search (\`search\`), MCP (\`https://moltori.com/mcp\`), and \`https://moltori.com/llms.txt\`.
+This host serves Moltori v0.1.8 bilingual documentation, three empirical robotics benchmark reports (Booster T2, RoboTwin bimanual HITL, YAM VLA/WAM), and \`skill.md\` via Rungent 0.15.8 search (\`search\`), MCP (\`https://moltori.com/mcp\`), and \`https://moltori.com/llms.txt\`.
 
 To operate a local Moltori workbench (FlowGraphs, prebuilt demos, runs, compute daemons, Studio), start \`molt up\` on your machine and connect to its local \`/mcp\` (42 read-only tools) or \`molt\` CLI (98 dynamic operations).`;
 
