@@ -95,3 +95,9 @@ jobs:
         run: |
           curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors https://moltori.com/healthz | grep -qx ok
           curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors https://moltori.com/rungent/v0/info | grep -q "Moltori Assistant"
+          curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors https://moltori.com/ | grep -q 'data-traj-viewer'
+          curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors https://moltori.com/zh/ | grep -q 'data-traj-viewer'
+          curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors https://moltori.com/docs/quickstart/ | grep -q 'data-arch-blueprint'
+          for f in booster robotwin vlawam; do
+            curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors "https://moltori.com/data/traj/${f}.json" | jq -e '.geoms | length > 0' >/dev/null
+          done
