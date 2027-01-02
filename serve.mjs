@@ -13,6 +13,7 @@ const mime = {
   ".webp": "image/webp",
   ".jpg": "image/jpeg",
   ".woff2": "font/woff2",
+  ".json": "application/json; charset=utf-8",
   ".md": "text/markdown; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
@@ -22,8 +23,9 @@ createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   let file = join(dist, urlPath);
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
-  if (!existsSync(file)) file = join(dist, "404.html");
-  res.writeHead(existsSync(file) ? 200 : 404, { "Content-Type": mime[extname(file)] || "application/octet-stream" });
+  const found = existsSync(file) && statSync(file).isFile();
+  if (!found) file = join(dist, "404.html");
+  res.writeHead(found ? 200 : 404, { "Content-Type": mime[extname(file)] || "application/octet-stream" });
   res.end(readFileSync(file));
 }).listen(port, "127.0.0.1", () => {
   console.log(`Moltori www preview: http://127.0.0.1:${port}/`);

@@ -415,10 +415,52 @@ function walkHtml(dir) {
           broken++;
         }
       }
+      for (const m of txt.matchAll(/data-traj-src="([^"]+)"/g)) {
+        const ref = m[1].split("?")[0];
+        const stripped = BASE && ref.startsWith(BASE) ? ref.slice(BASE.length) || "/" : ref;
+        const target = join(out, stripped.replace(/^\//, ""));
+        if (!existsSync(target)) {
+          console.error(`MISSING TRAJ JSON in ${full.slice(out.length)}: ${ref} -> ${target}`);
+          broken++;
+        } else {
+          try {
+            const traj = JSON.parse(readFileSync(target, "utf8"));
+            if (!Array.isArray(traj.geoms) || traj.geoms.length === 0 || !Array.isArray(traj.frames) || traj.frames.length === 0) {
+              console.error(`INVALID TRAJ JSON in ${full.slice(out.length)}: ${ref} (empty geoms or frames)`);
+              broken++;
+            }
+          } catch (err) {
+            console.error(`UNPARSEABLE TRAJ JSON in ${full.slice(out.length)}: ${ref} (${err.message})`);
+            broken++;
+          }
+        }
+      }
     }
   }
 }
 walkHtml(out);
+
+// Enforce usage-focused zero-raster homepage & interactive quickstart architecture blueprint invariants
+for (const homeRel of ["index.html", "zh/index.html"]) {
+  const html = readFileSync(join(out, homeRel), "utf8");
+  const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
+  const mainHtml = mainMatch ? mainMatch[1] : "";
+  if (/<img\b/i.test(mainHtml)) {
+    console.error(`RASTER <img> inside <main> on /${homeRel}`);
+    broken++;
+  }
+  if (mainHtml.includes("data-arch-blueprint")) {
+    console.error(`UNEXPECTED data-arch-blueprint inside <main> on /${homeRel}`);
+    broken++;
+  }
+}
+for (const qsRel of ["docs/quickstart/index.html", "zh/docs/quickstart/index.html"]) {
+  const html = readFileSync(join(out, qsRel), "utf8");
+  if (!html.includes("data-arch-blueprint")) {
+    console.error(`MISSING data-arch-blueprint on /${qsRel}`);
+    broken++;
+  }
+}
 
 // 7. Verify every Rungent knowledge heading anchor exists in its generated HTML page
 let missingAnchors = 0;

@@ -11,60 +11,271 @@ export function archDiagram(lang) {
   const zh = lang === "zh";
   const t = zh
     ? {
-        title: "Moltori v0.1.8 本地优先架构：控制面与 GPU 算力守护进程解耦",
-        local: "你的电脑 · localhost:8770（免登录）",
-        ui: "Workbench · Composer · Studio（3 套预置演示）",
-        gw: "Gateway v0.1.8 · Rungent 0.15.8（98 CLI / 42 MCP）",
-        link1: "HTTP / WS · Bearer Token",
-        link2: "Phaevo · Tailscale · SSH",
-        gpu: "任意 GPU 算力节点 · 如 b-a800-06",
-        dm: "molt daemon :28804 · NVML GPU 池 · CAS",
-        repos: "零侵入仓库 · T2 / RoboTwin / VLA-WAM",
+        caption:
+          "Moltori v0.1.8 三区解耦架构：本地控制面零登录轻量化运行，经任意私有网络通道复用 HTTP/WS/CAS 协议调度远端 GPU 算力守护进程。",
+        filterLabel: "按协议链路高亮查看",
+        filters: [
+          ["all", "全部链路"],
+          ["dispatch", "1 · 阶段下发与 GPU 租约"],
+          ["stream", "2 · 实时终端 / NVML / 交互流"],
+          ["cas", "3 · 按需 SHA-256 CAS 血缘"],
+        ],
+        localZone: "本地控制面",
+        localHost: "你的电脑 · localhost:8770",
+        localBadges: ["免登录", "0 GPU", "~180 MB 内存", "休眠安全"],
+        localAHead: "Workbench Web UI",
+        localASub: "全前端实时编排、3D 回放与状态观测",
+        localATags: ["Composer · Portals/Bus DAG", "Studio · 3D 回放 / 评测 / HITL", "/compute 集群矩阵"],
+        localBHead: "Rungent 0.15.8 Sidecar",
+        localBSub: "同一份 OpenAPI 目录驱动人机与 Agent",
+        localBTags: ["⌘J 助手", "98 项 molt CLI", "42 个只读 /mcp", "/skill.md"],
+        localCHead: "本地网关与元数据缓存",
+        localCSub: "FlowGraph 编译、蓝图冻结与轻量结果落盘",
+        localCTags: ["FlowGraph Compiler", "Frozen Blueprints", "metrics / curves / 3D traj"],
+        bridgeZone: "零耦合网络边界",
+        bridgeSub: "自带网络通道 · 无云端中继",
+        lane1Title: "HTTP REST · HMAC Bearer",
+        lane1Body: "POST /v1/jobs · 下发阶段 spec 与 gpus: N（免硬编码卡号）",
+        lane1Dir: "控制面 → 算力节点",
+        lane2Title: "WebSocket 多路复用",
+        lane2Body: "PTY 日志 · NVML 遥测 · :29300/:29301 与 HITL UI 代理（断线自动重连）",
+        lane2Dir: "双向实时流",
+        lane3Title: "SHA-256 CAS 血缘同步",
+        lane3Body: "仅按需回拉 KB 级指标与轨迹；GB 级权重留在 GPU 主机",
+        lane3Dir: "远端 → 本地按需",
+        transports: ["Phaevo", "Tailscale", "Nebula", "ssh -N -L", "LAN"],
+        transportNote: "0 云中继 · 0 K8s Ingress",
+        remoteZone: "远端 GPU 执行面",
+        remoteHost: "任意 GPU 节点 · molt daemon :28804",
+        remoteBadges: ["如 b-a800-06 (8×A800)", "cgroup v2", "零 import moltori"],
+        remoteAHead: "NVML GPU 租约分配器与围栏",
+        remoteASub: "按卡数动态租用，自动识别并隔离外部进程",
+        gpuLegend: [
+          ["lease", "Moltori 训练 (0–1)"],
+          ["svc", "作用域服务 (2)"],
+          ["foreign", "外部 PID 已围栏 (3)"],
+          ["free", "空闲可调度 (4–7)"],
+        ],
+        remoteBHead: "异构阶段执行器",
+        remoteBSub: "同一张 FlowGraph 混合编排容器与宿主机进程",
+        remoteBTags: ["Docker · GPU + 16G shm + bridge", "Host · 1000Hz MuJoCo / 1kHz FMI 2.0 / HITL"],
+        remoteCHead: "远端 SHA-256 CAS 与零侵入仓库",
+        remoteCSub: "阶段间零拷贝直传，原始机器人仓库只读/镜像挂载",
+        remoteCTags: ["ro/rw 挂载", "01-booster-t2", "02-robotwin", "03-vla-wam"],
+        steps: [
+          ["1 · GPU 主机", 'molt daemon --port 28804 --token "$TOKEN"'],
+          ["2 · 私有通道", "ssh -N -L 28804:127.0.0.1:28804 b-a800-06"],
+          ["3 · 本地工作站", "molt remote add b-a800-06 http://127.0.0.1:28804 --default"],
+        ],
       }
     : {
-        title: "Moltori v0.1.8 local-first architecture: control plane decoupled from GPU compute daemon",
-        local: "Your Machine · localhost:8770 (Zero Login)",
-        ui: "Workbench · Composer · Studio (3 Demos)",
-        gw: "Gateway v0.1.8 · Rungent 0.15.8 (98 CLI / 42 MCP)",
-        link1: "HTTP / WS · Bearer Token",
-        link2: "Phaevo · Tailscale · SSH",
-        gpu: "Any GPU Compute Host · e.g. b-a800-06",
-        dm: "molt daemon :28804 · NVML GPU Pool · CAS",
-        repos: "Untouched Repos · T2 / RoboTwin / VLA-WAM",
+        caption:
+          "Moltori v0.1.8 three-zone architecture: zero-login local control plane speaking HTTP, WebSocket, and lazy SHA-256 CAS to any remote GPU compute daemon.",
+        filterLabel: "Highlight protocol plane",
+        filters: [
+          ["all", "All Planes"],
+          ["dispatch", "1 · Stage Dispatch & GPU Lease"],
+          ["stream", "2 · Live PTY, NVML & UI Streams"],
+          ["cas", "3 · Lazy SHA-256 CAS Lineage"],
+        ],
+        localZone: "Local Control Plane",
+        localHost: "Your Machine · localhost:8770",
+        localBadges: ["Zero Login", "0 GPU", "~180 MB RAM", "Sleep-Safe"],
+        localAHead: "Workbench Web UI",
+        localASub: "Real-time DAG authoring, 3D replay & eval panels",
+        localATags: ["Composer · Portals/Bus DAG", "Studio · 3D Replay / Eval / HITL", "/compute Matrix"],
+        localBHead: "Rungent 0.15.8 Sidecar",
+        localBSub: "One OpenAPI catalog for humans and agents",
+        localBTags: ["⌘J Assistant", "98 molt CLI ops", "42 read-only /mcp", "/skill.md"],
+        localCHead: "Local Gateway & Metadata Cache",
+        localCSub: "FlowGraph compiler, Blueprints & lightweight records",
+        localCTags: ["FlowGraph Compiler", "Frozen Blueprints", "metrics / curves / 3D traj"],
+        bridgeZone: "Transport-Agnostic Boundary",
+        bridgeSub: "Bring-Your-Own Network · Zero Cloud Relay",
+        lane1Title: "HTTP REST · HMAC Bearer",
+        lane1Body: "POST /v1/jobs · Stage spec + gpus: N (no hardcoded device IDs)",
+        lane1Dir: "Control → GPU Host",
+        lane2Title: "WebSocket Multiplex",
+        lane2Body: "PTY logs · NVML telemetry · :29300/:29301 & HITL UI proxy (auto-reconnect)",
+        lane2Dir: "Bidirectional Live Stream",
+        lane3Title: "SHA-256 CAS Lineage",
+        lane3Body: "Pull KB-scale metrics/traj locally; keep GB checkpoints on GPU host",
+        lane3Dir: "Remote → Local On-Demand",
+        transports: ["Phaevo", "Tailscale", "Nebula", "ssh -N -L", "LAN"],
+        transportNote: "0 Cloud Relay · 0 K8s Ingress",
+        remoteZone: "Remote GPU Execution Plane",
+        remoteHost: "Any GPU Host · molt daemon :28804",
+        remoteBadges: ["e.g. b-a800-06 (8×A800)", "cgroup v2", "Zero import moltori"],
+        remoteAHead: "NVML GPU Lease Allocator & Fencing",
+        remoteASub: "Schedules by GPU count and fences foreign PIDs safely",
+        gpuLegend: [
+          ["lease", "Moltori Train (0–1)"],
+          ["svc", "Scoped Service (2)"],
+          ["foreign", "Foreign PID Fenced (3)"],
+          ["free", "Free Pool (4–7)"],
+        ],
+        remoteBHead: "Heterogeneous Stage Executors",
+        remoteBSub: "Mix containers and host processes in one FlowGraph",
+        remoteBTags: ["Docker · GPU + 16G shm + bridge", "Host · 1000Hz MuJoCo / 1kHz FMI 2.0 / HITL"],
+        remoteCHead: "Remote SHA-256 CAS & Untouched Repos",
+        remoteCSub: "Zero-copy handoff with ro/rw upstream repo mounts",
+        remoteCTags: ["ro/rw Mounts", "01-booster-t2", "02-robotwin", "03-vla-wam"],
+        steps: [
+          ["1 · GPU Host", 'molt daemon --port 28804 --token "$TOKEN"'],
+          ["2 · Tunnel / VPN", "ssh -N -L 28804:127.0.0.1:28804 b-a800-06"],
+          ["3 · Your Laptop", "molt remote add b-a800-06 http://127.0.0.1:28804 --default"],
+        ],
       };
 
-  return `<figure class="diagram">
-<svg viewBox="0 0 960 232" role="img" aria-label="${esc(t.title)}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="d-ember" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ea580c"/><stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <marker id="d-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 1 L9 5 L0 9 z" fill="#ea580c"/>
-    </marker>
-  </defs>
-  <rect x="12" y="16" width="368" height="198" rx="14" class="d-box"/>
-  <text x="30" y="44" class="d-head">${esc(t.local)}</text>
-  <rect x="28" y="62" width="336" height="54" rx="9" class="d-card"/>
-  <text x="196" y="94" text-anchor="middle" class="d-label">${esc(t.ui)}</text>
-  <rect x="28" y="132" width="336" height="62" rx="9" class="d-card"/>
-  <text x="196" y="168" text-anchor="middle" class="d-label">${esc(t.gw)}</text>
+  const gpuSlots = [
+    ["G0", "lease", "train"],
+    ["G1", "lease", "train"],
+    ["G2", "svc", ":29301"],
+    ["G3", "foreign", "PID"],
+    ["G4", "free", "free"],
+    ["G5", "free", "free"],
+    ["G6", "free", "free"],
+    ["G7", "free", "free"],
+  ];
 
-  <line x1="388" y1="115" x2="572" y2="115" stroke="url(#d-ember)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#d-arrow)" marker-start="url(#d-arrow)"/>
-  <rect x="404" y="78" width="152" height="24" rx="12" class="d-pill"/>
-  <text x="480" y="94" text-anchor="middle" class="d-pill-text">HTTP / WS · Bearer</text>
-  <text x="480" y="138" text-anchor="middle" class="d-small">${esc(t.link1)}</text>
-  <text x="480" y="156" text-anchor="middle" class="d-small">${esc(t.link2)}</text>
+  const chips = (items, cls = "") =>
+    items.map((x) => `<span class="arch-chip${cls ? ` ${cls}` : ""}">${esc(x)}</span>`).join("");
 
-  <rect x="580" y="16" width="368" height="198" rx="14" class="d-box d-box-accent"/>
-  <text x="598" y="44" class="d-head">${esc(t.gpu)}</text>
-  <rect x="596" y="62" width="336" height="54" rx="9" class="d-card"/>
-  <text x="764" y="94" text-anchor="middle" class="d-label">${esc(t.dm)}</text>
-  <rect x="596" y="132" width="336" height="62" rx="9" class="d-card"/>
-  <text x="764" y="168" text-anchor="middle" class="d-label">${esc(t.repos)}</text>
-</svg>
-<figcaption>${esc(t.title)}</figcaption>
-</figure>`;
+  const arrowRight = `<svg class="arch-arrow-svg" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h22m-5-4.5L24.5 6 18 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const arrowBi = `<svg class="arch-arrow-svg" viewBox="0 0 28 12" aria-hidden="true"><path d="M6.5 1.5L1.5 6l5 4.5M21.5 1.5L26.5 6l-5 4.5M2.5 6h23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const arrowLeft = `<svg class="arch-arrow-svg" viewBox="0 0 28 12" aria-hidden="true"><path d="M27 6H5m5-4.5L3.5 6 10 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  return `<figure class="diagram arch-blueprint" data-arch-blueprint data-active-lane="all">
+  <div class="arch-toolbar" role="toolbar" aria-label="${esc(t.filterLabel)}">
+    ${t.filters
+      .map(
+        ([key, label], i) =>
+          `<button type="button" class="arch-filter-btn" data-arch-filter="${key}" aria-pressed="${i === 0 ? "true" : "false"}">${esc(label)}</button>`,
+      )
+      .join("")}
+  </div>
+
+  <div class="arch-grid">
+    <section class="arch-zone arch-zone-local">
+      <header class="arch-zone-head">
+        <div>
+          <span class="arch-zone-kicker">${esc(t.localZone)}</span>
+          <strong>${esc(t.localHost)}</strong>
+        </div>
+        <div class="arch-badge-row">${chips(t.localBadges, "arch-chip-subtle")}</div>
+      </header>
+
+      <div class="arch-mod" data-arch-lane="dispatch stream">
+        <div class="arch-mod-head"><b>${esc(t.localAHead)}</b></div>
+        <p>${esc(t.localASub)}</p>
+        <div class="arch-chip-row">${chips(t.localATags)}</div>
+      </div>
+
+      <div class="arch-mod" data-arch-lane="dispatch">
+        <div class="arch-mod-head"><b>${esc(t.localBHead)}</b></div>
+        <p>${esc(t.localBSub)}</p>
+        <div class="arch-chip-row">${chips(t.localBTags)}</div>
+      </div>
+
+      <div class="arch-mod" data-arch-lane="cas">
+        <div class="arch-mod-head"><b>${esc(t.localCHead)}</b></div>
+        <p>${esc(t.localCSub)}</p>
+        <div class="arch-chip-row">${chips(t.localCTags)}</div>
+      </div>
+    </section>
+
+    <section class="arch-bridge">
+      <header class="arch-bridge-head">
+        <span class="arch-zone-kicker">${esc(t.bridgeZone)}</span>
+        <span class="arch-bridge-sub">${esc(t.bridgeSub)}</span>
+      </header>
+
+      <div class="arch-lanes">
+        <div class="arch-lane arch-lane-dispatch" data-arch-lane="dispatch">
+          <div class="arch-lane-top">
+            <span class="arch-lane-title">${esc(t.lane1Title)}</span>
+            ${arrowRight}
+          </div>
+          <p>${esc(t.lane1Body)}</p>
+          <span class="arch-lane-dir">${esc(t.lane1Dir)}</span>
+        </div>
+
+        <div class="arch-lane arch-lane-stream" data-arch-lane="stream">
+          <div class="arch-lane-top">
+            <span class="arch-lane-title">${esc(t.lane2Title)}</span>
+            ${arrowBi}
+          </div>
+          <p>${esc(t.lane2Body)}</p>
+          <span class="arch-lane-dir">${esc(t.lane2Dir)}</span>
+        </div>
+
+        <div class="arch-lane arch-lane-cas" data-arch-lane="cas">
+          <div class="arch-lane-top">
+            <span class="arch-lane-title">${esc(t.lane3Title)}</span>
+            ${arrowLeft}
+          </div>
+          <p>${esc(t.lane3Body)}</p>
+          <span class="arch-lane-dir">${esc(t.lane3Dir)}</span>
+        </div>
+      </div>
+
+      <div class="arch-transports">
+        <div class="arch-chip-row arch-chip-center">${chips(t.transports, "arch-chip-net")}</div>
+        <span class="arch-transport-note">${esc(t.transportNote)}</span>
+      </div>
+    </section>
+
+    <section class="arch-zone arch-zone-remote">
+      <header class="arch-zone-head">
+        <div>
+          <span class="arch-zone-kicker arch-kicker-accent">${esc(t.remoteZone)}</span>
+          <strong>${esc(t.remoteHost)}</strong>
+        </div>
+        <div class="arch-badge-row">${chips(t.remoteBadges, "arch-chip-accent")}</div>
+      </header>
+
+      <div class="arch-mod" data-arch-lane="dispatch stream">
+        <div class="arch-mod-head"><b>${esc(t.remoteAHead)}</b></div>
+        <p>${esc(t.remoteASub)}</p>
+        <div class="arch-gpu-bar" role="img" aria-label="8-GPU NVML slot allocation">
+          ${gpuSlots
+            .map(
+              ([id, state, label]) =>
+                `<div class="arch-gpu-slot is-${state}"><span>${id}</span><small>${label}</small></div>`,
+            )
+            .join("")}
+        </div>
+        <div class="arch-gpu-legend">
+          ${t.gpuLegend
+            .map(([state, text]) => `<span><i class="is-${state}"></i>${esc(text)}</span>`)
+            .join("")}
+        </div>
+      </div>
+
+      <div class="arch-mod" data-arch-lane="dispatch stream">
+        <div class="arch-mod-head"><b>${esc(t.remoteBHead)}</b></div>
+        <p>${esc(t.remoteBSub)}</p>
+        <div class="arch-chip-row">${chips(t.remoteBTags)}</div>
+      </div>
+
+      <div class="arch-mod" data-arch-lane="cas">
+        <div class="arch-mod-head"><b>${esc(t.remoteCHead)}</b></div>
+        <p>${esc(t.remoteCSub)}</p>
+        <div class="arch-chip-row">${chips(t.remoteCTags)}</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="arch-steps">
+    ${t.steps
+      .map(
+        ([label, cmd]) =>
+          `<div class="arch-step"><span>${esc(label)}</span><code>${esc(cmd)}</code></div>`,
+      )
+      .join("")}
+  </div>
+  <figcaption>${esc(t.caption)}</figcaption>
+</figure>`.replace(/\n[ \t]*\n/g, "\n").replace(/\n[ \t]+/g, "\n");
 }
 
 export function lifecyclesDiagram(lang) {

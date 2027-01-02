@@ -1,4 +1,4 @@
-import { archDiagram } from "./diagrams.mjs";
+import { renderDemoVisuals, renderHeroWorkbench, renderShowcaseVisual } from "./home-visuals.mjs";
 
 export const repoUrl = "https://github.com/Moltori/moltori";
 export const wwwRepoUrl = "https://github.com/Moltori/www";
@@ -52,38 +52,38 @@ const ui = {
       reference: "Compute, Blueprints & Agents",
       research: "Empirical Benchmarks",
     },
-    heroBadge: "v0.1.8 · Rungent 0.15.8 · 98 CLI + 42 MCP · Zero Login",
-    heroTitle: "Forge robotic motion locally. Inspect real benchmarks out of the box.",
+    heroBadge: "v0.1.8 · Local-First · 3 Built-In Robotics Projects · Web, CLI & AI Agents",
+    heroTitle: "Run, replay, and compare your robotics experiments from one local workbench.",
     heroLead:
-      "Moltori wraps untouched robotics repositories into executable FlowGraphs on localhost:8770. Ship v0.1.8 with three pre-baked robotics demos — Booster T2 humanoid mimic, RoboTwin asymmetric bimanual HITL, and YAM 6-DoF VLA/WAM — and link any remote GPU daemon when you scale up.",
+      "Point Moltori at your existing robotics repo and manage data review, training, 3D motion replay, and side-by-side evaluation on localhost:8770 — with three ready-to-explore projects built in and one-command remote GPU connection when you scale.",
     ctaPrimary: "Explore Prebuilt Demos",
     ctaSecondary: "Quickstart",
     ctaRelease: "Release v0.1.8",
-    cmd1: "1. Install v0.1.8 wheel (+ optional local MuJoCo replay)",
-    cmd2: "2. Launch workbench & Rungent 0.15.8 sidecar",
-    cmd3: "3. Initialize a prebuilt benchmark demo",
+    cmd1: "1. Install Moltori",
+    cmd2: "2. Launch the local workbench",
+    cmd3: "3. Open a built-in robotics project",
     heroChromeUrl: "http://127.0.0.1:8770/workbench?workspace=01-booster-t2",
     heroChromeAction: "Prebuilt Demos →",
-    heroShotAlt: "Moltori v0.1.8 Workbench Split view displaying the Booster T2 FlowGraph alongside Studio 3D replay and evaluation panels.",
-    heroShotCaption: "Live Moltori v0.1.8 screenshot — 01-booster-t2 FlowGraph (Composer) paired with Studio replay and evaluation panels.",
-    demosEyebrow: "3 Pre-Baked Benchmark Demos",
-    demosTitle: "Real robotics evidence bundled inside the wheel",
+    heroShotAlt: "Moltori v0.1.8 Workbench Split view displaying the Booster T2 workflow alongside 3D replay and evaluation metrics.",
+    heroShotCaption: "Moltori Workbench split view: chain data prep, training, and evaluation on the left while orbiting 3D motion replays and survival metrics on the right.",
+    demosEyebrow: "3 Ready-to-Explore Projects",
+    demosTitle: "Open, replay, and compare real robotics runs immediately",
     demosLead:
-      "Zero wait for GPU queues to explore Moltori: all three demos bundle completed runs, 3D trajectories, evaluation matrices, curves, and frozen Blueprints. Re-running stages exercises FlowGraph scheduling, HITL gates, and scoped services via emit_precomputed.py.",
+      "No GPU setup required to try Moltori: all three built-in projects include completed runs, interactive 3D motion replays, side-by-side comparisons, and training curves ready to inspect in your browser.",
     readBenchmark: "Read full benchmark →",
     openDemoGuide: "Demo setup guide →",
     demoCases: [
       {
         id: "booster",
         tab: "01 · Booster T2 Mimic",
-        tag: "31-DoF Humanoid · 9 Runs · verified-booster-t2-bakeoff",
+        tag: "31-DoF Humanoid · 9 Completed Runs",
         summary:
-          "CPU C++ MuJoCo 3.17.0 (1000 Hz, dt=0.001 s) mimic bake-off across 2 held-out clips × 8 seeds (16 episodes per cell) comparing untrained step-0, PPO PD policies, and SuperMimic world-model BPTT under delay, torque-speed, friction, and push regimes.",
+          "Compare untrained, standard PD, and SuperMimic walking policies under delayed control, torque limits, and external pushes across 16 matched test episodes per scenario.",
         metrics: [
-          ["SuperMimic Nominal / 15 ms", "100.0%"],
-          ["20 ms + Push Survival", "81.25% (vs 37.5% / 0% PD)"],
-          ["Mean Abs Torque (iter2 vs iter1)", "6.89 vs 14.54 Nm (−53%)"],
-          ["Pre-baked Artifacts", "9 runs · 1 Blueprint"],
+          ["Normal / 15 ms Delay", "100.0% survival"],
+          ["20 ms + External Push", "81.25% (vs 37.5% / 0%)"],
+          ["Average Joint Torque", "6.89 vs 14.54 Nm (−53%)"],
+          ["Included in Wheel", "9 runs · 1 saved baseline"],
         ],
         benchPath: "/research/booster-t2-sim2real-bakeoff/",
         shots: [
@@ -95,14 +95,14 @@ const ui = {
       {
         id: "robotwin",
         tab: "02 · RoboTwin Bimanual + HITL",
-        tag: "SAPIEN 3 Dual Franka · 9 Runs · verified-robotwin-collab",
+        tag: "Dual 7-DoF Arms · Browser Data Review",
         summary:
-          "Asymmetric dual-arm collaboration (independent πL and πR 7-DoF policies on 30 matched seeds, H=148) with a live interactive HITL curation gate (48 raw → 8 human seeds → agent triage → 11 overrides → labeled_v1).",
+          "Coordinate left and right arms across 30 matched test scenarios on cabinet loading and block handover, and review or override recorded demonstrations directly in your browser.",
         metrics: [
-          ["Cabinet Collab (iter2)", "70.0% (21/30)"],
-          ["Cabinet Collisions (iter2)", "0.0% vs 86.7% pinned"],
-          ["Handover Collab (iter2)", "40.0% (12/30)"],
-          ["HITL Gate", "48 raw → labeled_v1"],
+          ["Cabinet Success Rate", "70.0% (21/30)"],
+          ["Arm-to-Arm Collisions", "0.0% (down from 86.7%)"],
+          ["Handover Success Rate", "40.0% (12/30)"],
+          ["In-Browser Curation", "48 raw → labeled_v1"],
         ],
         benchPath: "/research/robotwin-bimanual-hitl-gate/",
         shots: [
@@ -114,14 +114,14 @@ const ui = {
       {
         id: "vlawam",
         tab: "03 · YAM 6-DoF VLA / WAM",
-        tag: "Sensor-Only WS Loop · 12 Runs · 2 Blueprints",
+        tag: "Visual Grasping · 40 Matched Scenarios",
         summary:
-          "Decoupled Vision-Language-Action (:29300) vs. modular World-Action Model (:29301) closed-loop service mesh evaluated across 20 ID + 20 OOD seeds (chunk_horizon=16, replan_every=8), recovering OOD failure cohorts cleanly in Round 1.",
+          "Test vision-guided grasping policies on both familiar and unseen scenes, collect failure cases, retrain, and verify full recovery from 0% to 100% on unfamiliar layouts.",
         metrics: [
-          ["vla_v1 (ID / OOD)", "20/20 · 20/20 (100%)"],
-          ["wam_w1_idm1 (ID / OOD)", "20/20 · 20/20 (100%)"],
-          ["WS Round-Trip Latency", "46.3–53.2 ms"],
-          ["Pre-baked Artifacts", "12 runs · 2 Blueprints"],
+          ["VLA (Seen / Unseen)", "20/20 · 20/20 (100%)"],
+          ["WAM (Seen / Unseen)", "20/20 · 20/20 (100%)"],
+          ["Unseen Scene Recovery", "0/20 → 20/20 after Round 1"],
+          ["Included in Wheel", "12 runs · 2 saved baselines"],
         ],
         benchPath: "/research/yam-vla-wam-failure-loop/",
         shots: [
@@ -131,61 +131,58 @@ const ui = {
         ],
       },
     ],
-    showcaseEyebrow: "Inside v0.1.8",
-    showcaseTitle: "Engineered for real robotics iteration",
+    showcaseEyebrow: "How You Use Moltori",
+    showcaseTitle: "Built around your daily robotics workflow",
     showcaseLead:
-      "Every screenshot below was captured directly from live Moltori v0.1.8 running the three prebuilt workspaces and a connected compute daemon.",
+      "From connecting your existing scripts and lab GPUs to comparing 3D replays and locking winning baselines, every step stays visual and straightforward.",
     showcase: [
       {
-        tag: "FlowGraph · Portals & Bus",
-        title: "Dense multi-stage workflows stay readable without touching upstream repos",
-        desc: "Wrap existing CLI commands with zero import moltori. Switch between Portals mode (wireless fan-out badges like d1_cohort ⇢3) and Bus mode, model scoped HTTP/WS services, HITL interactive gates, and synchronous L2 closed-loop plant co-sim stages.",
+        tag: "Workflow Canvas",
+        title: "Visual workflows without modifying your repo",
+        desc: "Keep your existing Python and C++ training commands completely untouched. Toggle between compact Portals tags and full Bus wiring to follow multi-step experiments cleanly on one screen.",
         shot: "composer-flowgraph",
-        alt: "Moltori v0.1.8 Composer displaying the 10-stage 03-vla-wam FlowGraph in Portals mode.",
+        alt: "Moltori 03-vla-wam visual workflow switching between Portals tags and Bus wiring.",
         href: "/docs/flowgraph/",
-        cta: "Read FlowGraph guide →",
+        cta: "Read workflow guide →",
       },
       {
-        tag: "Studio · Evidence & Replay",
-        title: "Inspect trajectories, eval matrices, and SHA-256 lineage in one surface",
-        desc: "Studio binds typed sinks directly to completed or streaming runs. Compare baseline and contender checkpoints side-by-side, inspect matched-seed deltas, and freeze reproducible Blueprints with pinned input digests.",
+        tag: "Compare & Lock Baselines",
+        title: "Compare versions side-by-side & lock winning baselines",
+        desc: "See survival rates, tracking errors, and gains over your previous run in one table. When a policy beats your baseline, freeze it with one click so any teammate can re-run or compare against it later.",
         shot: "studio-replay-eval",
-        alt: "Moltori v0.1.8 Studio displaying Booster T2 evaluation matrix and recorded curves.",
+        alt: "Moltori side-by-side scenario comparison table and saved baseline gain summary.",
         href: "/docs/studio-sinks/",
-        cta: "Read Studio & Sinks guide →",
+        cta: "Read comparison guide →",
       },
       {
-        tag: "Compute · Any GPU Host",
-        title: "Decoupled GPU compute daemons with live NVML Cluster Matrix",
-        desc: "Run molt daemon on any workstation or GPU server, forward over Phaevo, Tailscale, Nebula, LAN, or SSH, and declare GPU counts instead of brittle device indices. Reconnect resilience keeps remote runs alive through laptop sleep.",
+        tag: "Shared GPU Pool",
+        title: "Pool your workstation & lab GPUs",
+        desc: "Connect your own GPU machines with one command. Request how many GPUs a job needs instead of hardcoding card numbers — busy cards used by teammates are skipped automatically, and training keeps running even after you close your laptop.",
         shot: "compute-matrix",
-        alt: "Moltori v0.1.8 Cluster Matrix (/compute) showing connected daemon b-a800-06-tunnel ready.",
+        alt: "Moltori connected GPU pool showing available cards, active jobs, and skipped teammate jobs.",
         href: "/docs/compute/",
-        cta: "Read Compute Daemon guide →",
+        cta: "Read GPU setup guide →",
       },
       {
-        tag: "Rungent 0.15.8 · CLI & MCP",
-        title: "One OpenAPI catalog powers the ⌘J Assistant, 98 CLI ops, and 42 MCP tools",
-        desc: "molt up auto-boots a local Rungent 0.15.8 sidecar with zero login on loopback. Run read-only discovery via headless /mcp in Claude Code, Cursor, Codex, or Antigravity, and execute confirmation-gated writes via molt CLI or the Workbench Assistant.",
+        tag: "Web, CLI & AI Agents",
+        title: "Use Web UI, CLI, or your AI coding assistant",
+        desc: "Ask the built-in ⌘J assistant, Claude Code, Cursor, or Codex in plain language to compare recent runs or queue a re-test on a free GPU. Launching jobs always waits for your confirmation first.",
         shot: "assistant-rungent",
-        alt: "Moltori v0.1.8 Workbench with the Rungent 0.15.8 Assistant drawer open.",
+        alt: "Moltori ⌘J experiment assistant comparing recent runs and proposing a confirmed re-test.",
         href: "/docs/agents/",
-        cta: "Read CLI & Agents guide →",
+        cta: "Read CLI & AI guide →",
       },
     ],
-    archEyebrow: "Architecture",
-    archTitle: "Local control plane. Remote GPU execution.",
-    archLead: "Keep your code, FlowGraphs, Blueprints, and Assistant history on localhost:8770 while delegating containers, physics, and training to any molt daemon.",
-    docsSectionEyebrow: "Documentation",
+    docsSectionEyebrow: "Usage Guides",
     docsSectionTitle: "Start fast, go deep when needed",
-    docsSectionLead: "Ten focused v0.1.8 guides covering installation, prebuilt demos, FlowGraphs, FMI 2.0 co-sim, compute daemons, Blueprints, and Rungent agents.",
+    docsSectionLead: "Step-by-step guides organized around what you want to do — from installing locally to pooling lab GPUs and connecting AI assistants.",
     docsCards: [
-      { slug: "quickstart", title: "Quickstart", desc: "Install the v0.1.8 wheel, run molt doctor --fix, and launch your first local CPU or GPU workflow." },
-      { slug: "prebuilt-demos", title: "Prebuilt Demos", desc: "Run and inspect 01-booster-t2, 02-robotwin, and 03-vla-wam with exact stage topologies and Blueprints." },
-      { slug: "workbench", title: "Workbench & Wrapping", desc: "Debug untouched repos in the persistent sandbox, mount read-only folders, and wrap CLI commands." },
-      { slug: "flowgraph", title: "FlowGraphs & Lifecycles", desc: "Portals vs. Bus routing, typed ports, project bridge networking, and the four node lifecycles." },
-      { slug: "plant-cosim", title: "Plant Co-Sim (FMI 2.0)", desc: "Attach .fmu actuator/firmware models and distilled Zero-Picard electric-drive surrogates at 1 kHz." },
-      { slug: "agents", title: "Unified CLI, MCP & Rungent", desc: "Use 98 dynamic CLI ops, 42 read-only /mcp tools, skill.md, and the ⌘J Assistant safely." },
+      { slug: "quickstart", title: "Install & Launch Locally", desc: "Install Moltori, start the local workbench with zero login, and launch your first workflow." },
+      { slug: "prebuilt-demos", title: "Try 3 Built-In Projects", desc: "Walk through Booster T2, RoboTwin, and YAM grasping runs without waiting for a GPU." },
+      { slug: "workbench", title: "Connect Your Own Repo", desc: "Mount your existing code read-only and turn CLI commands into reusable workflow steps." },
+      { slug: "studio-sinks", title: "3D Replay, Compare & Review", desc: "Inspect 3D motion replays, compare scenario metrics side-by-side, and review demonstrations in the browser." },
+      { slug: "compute", title: "Connect Remote GPUs", desc: "Link workstations or lab servers, ask jobs for GPU counts, and keep runs alive through laptop sleep." },
+      { slug: "agents", title: "CLI & AI Coding Assistants", desc: "Query experiments and trigger confirmation-gated runs from molt CLI, ⌘J, Cursor, Claude Code, or Codex." },
     ],
     browseAllDocs: "Browse all 10 guides →",
     researchEyebrow: "Empirical Reports",
@@ -193,7 +190,7 @@ const ui = {
     researchLead: "Three reproducible benchmark reports backed by exact JSON metrics, failure analyses, and SHA-256 lineage from Moltori/research-grounding.",
     readNote: "Read report →",
     ctaBandTitle: "Run all three real robotics benchmarks locally in minutes",
-    ctaBandLead: "Install moltori-0.1.8-py3-none-any.whl, run molt up, and open Booster T2, RoboTwin, and YAM VLA/WAM in Studio right away.",
+    ctaBandLead: "Install the Moltori wheel, run molt up, and open Booster T2, RoboTwin, and YAM grasping right in your browser.",
     rights: ". Open engineering documentation for Moltori.",
     notFound: "Page not found",
     notFoundLead: "This URL does not exist on the Moltori documentation site.",
@@ -229,38 +226,38 @@ const ui = {
       reference: "算力、蓝图与 Agent",
       research: "实证基准报告",
     },
-    heroBadge: "v0.1.8 · Rungent 0.15.8 · 98 项 CLI + 42 个 MCP · 零登录",
-    heroTitle: "在本地锻造机器人运动，开箱直看真实基准实证。",
+    heroBadge: "v0.1.8 · 本地免登录 · 内置 3 套机器人项目 · Web / CLI / AI 助手",
+    heroTitle: "用一套本地工作台，跑通你的机器人训练、3D 回放与评测对比。",
     heroLead:
-      "Moltori 在 localhost:8770 零侵入编排机器人仓库为可执行 FlowGraph。v0.1.8 随包内置三套真实基准演示——Booster T2 人形模仿、RoboTwin 非对称双臂协作与 HITL 门控、YAM 6-DoF VLA/WAM 闭环——需要规模训练时随时挂载任意 GPU 守护进程。",
+      "直接接入现有机器人代码仓库，无需云端账号即可在 localhost:8770 串联数据处理、训练、3D 动作回放与多版本对比。随包内置人形运动、双臂协作与机械臂视觉抓取三套完整项目，需要算力时一行命令连接你的 GPU 服务器。",
     ctaPrimary: "查看预置演示",
     ctaSecondary: "快速开始",
     ctaRelease: "v0.1.8 发布页",
-    cmd1: "1. 安装 v0.1.8 wheel（[sim] 含本地 MuJoCo 回放）",
-    cmd2: "2. 启动工作台与 Rungent 0.15.8 sidecar",
-    cmd3: "3. 初始化预置基准演示工作区",
+    cmd1: "1. 安装 Moltori",
+    cmd2: "2. 启动本地工作台（免登录）",
+    cmd3: "3. 打开内置机器人项目",
     heroChromeUrl: "http://127.0.0.1:8770/workbench?workspace=01-booster-t2",
     heroChromeAction: "预置演示指南 →",
-    heroShotAlt: "Moltori v0.1.8 工作台分屏实景截图，左侧为 Booster T2 FlowGraph 编排画布，右侧为 Studio 3D 回放与评测面板。",
-    heroShotCaption: "Moltori v0.1.8 真实运行截图 —— 01-booster-t2 FlowGraph 编排画布与 Studio 回放/评测同屏协同。",
-    demosEyebrow: "3 套随包预置基准演示",
-    demosTitle: "真实机器人实验数据直接内置在安装包中",
+    heroShotAlt: "Moltori v0.1.8 工作台分屏视图，左侧为 Booster T2 流程画布，右侧为 3D 回放与评测指标。",
+    heroShotCaption: "Moltori 工作台分屏视图：左侧串联数据处理、训练与评测步骤，右侧直接拖拽查看 3D 动作回放、基线残影与关键指标。",
+    demosEyebrow: "开箱即用的 3 套项目",
+    demosTitle: "装好就能在本地回放、对比和重跑",
     demosLead:
-      "无需排队等待 GPU 即可完整体验 Moltori：三套演示内置已完成运行记录、量化 3D 轨迹、评测矩阵、曲线与冻结蓝图。重跑阶段会通过 emit_precomputed.py 真实走通 FlowGraph 调度、交互门控与作用域服务。",
+      "无需先配齐 GPU 环境：三套内置项目已附带完整的运行记录、交互式 3D 动作回放、多模型对比与训练曲线，打开浏览器就能直接体验。",
     readBenchmark: "阅读完整基准报告 →",
     openDemoGuide: "预置演示指南 →",
     demoCases: [
       {
         id: "booster",
         tab: "01 · Booster T2 人形模仿",
-        tag: "31-DoF 人形 · 9 次运行 · verified-booster-t2-bakeoff",
+        tag: "31-DoF 人形 · 9 次完整运行",
         summary:
-          "基于 CPU C++ MuJoCo 3.17.0（1000 Hz，dt=0.001 s），在 2 段留出动作 × 8 种子（每格 16 回合）下对比 step-0、PPO PD 与 SuperMimic 世界模型 BPTT 在零延迟、15 ms 转矩-速度、20 ms 摩擦与外力推扰下的抗扰能力。",
+          "在延迟、力矩限制与外力推搡三类测试场景下，同批比较未训练、常规 PD 与 SuperMimic 策略的站立稳定性与能耗表现（每格 16 回合）。",
         metrics: [
-          ["SuperMimic 标称 / 15 ms", "100.0%"],
-          ["20 ms + 推扰存活率", "81.25%（对比加固/朴素 PD 37.5% / 0%）"],
-          ["平均绝对力矩（iter2 vs iter1）", "6.89 vs 14.54 Nm（−53%）"],
-          ["预置产物", "9 次运行 · 1 份蓝图"],
+          ["常规 / 15 ms 延迟", "100.0% 存活"],
+          ["20 ms + 外力推搡", "81.25%（对比 37.5% / 0%）"],
+          ["平均关节力矩", "6.89 vs 14.54 Nm（−53%）"],
+          ["内置资源", "9 次运行 · 1 份已存基线"],
         ],
         benchPath: "/research/booster-t2-sim2real-bakeoff/",
         shots: [
@@ -272,14 +269,14 @@ const ui = {
       {
         id: "robotwin",
         tab: "02 · RoboTwin 双臂 + HITL",
-        tag: "SAPIEN 3 双 Franka · 9 次运行 · verified-robotwin-collab",
+        tag: "双 7-DoF 机械臂 · 网页数据筛选",
         summary:
-          "非对称双臂协作基准（独立 πL / πR 7-DoF 策略，30 个配对种子，H=148），内嵌真实人工交互筛选门控（48 条原始回合 → 8 条种子标注 → Agent 分流 → 11 次人工改判 → labeled_v1）。",
+          "覆盖放物入柜与空中交接两项双臂协作任务（30 组配对场景），并可在浏览器中直接审阅、改判示范数据后再进入训练。",
         metrics: [
-          ["放物入柜协作（iter2）", "70.0%（21/30）"],
-          ["开柜双臂碰撞率（iter2）", "0.0%（对比固定左臂 86.7%）"],
-          ["空中交接协作（iter2）", "40.0%（12/30）"],
-          ["HITL 策展门控", "48 原始 → labeled_v1"],
+          ["放物入柜成功率", "70.0%（21/30）"],
+          ["双臂碰撞率", "0.0%（从 86.7% 降至 0）"],
+          ["空中交接成功率", "40.0%（12/30）"],
+          ["网页示范筛选", "48 原始 → labeled_v1"],
         ],
         benchPath: "/research/robotwin-bimanual-hitl-gate/",
         shots: [
@@ -291,14 +288,14 @@ const ui = {
       {
         id: "vlawam",
         tab: "03 · YAM 6-DoF VLA / WAM",
-        tag: "纯传感器 WS 闭环 · 12 次运行 · 2 份蓝图",
+        tag: "视觉抓取 · 40 组配对场景",
         summary:
-          "解耦视觉-语言-动作（:29300）与模块化世界动作模型（:29301）服务网格，在 20 个 ID + 20 个 OOD 配对种子（chunk_horizon=16, replan_every=8）上完成首轮失效挖掘与 Round-1 OOD 恢复。",
+          "同时评测熟悉场景与陌生场景下的视觉抓取策略，收集失败样本并重训后，将陌生场景成功率从 0% 恢复至 100%。",
         metrics: [
-          ["vla_v1（ID / OOD）", "20/20 · 20/20（100%）"],
-          ["wam_w1_idm1（ID / OOD）", "20/20 · 20/20（100%）"],
-          ["WS 往返延迟", "46.3–53.2 ms"],
-          ["预置产物", "12 次运行 · 2 份蓝图"],
+          ["VLA（熟悉 / 陌生）", "20/20 · 20/20（100%）"],
+          ["WAM（熟悉 / 陌生）", "20/20 · 20/20（100%）"],
+          ["陌生场景恢复", "首轮重训 0/20 → 20/20"],
+          ["内置资源", "12 次运行 · 2 份已存基线"],
         ],
         benchPath: "/research/yam-vla-wam-failure-loop/",
         shots: [
@@ -308,68 +305,65 @@ const ui = {
         ],
       },
     ],
-    showcaseEyebrow: "v0.1.8 实景能力",
-    showcaseTitle: "为真实机器人研发迭代而设计",
-    showcaseLead: "以下界面全部直接截取自运行中的 Moltori v0.1.8 工作台、三套真实预置工作区与已连接的算力守护进程。",
+    showcaseEyebrow: "日常使用场景",
+    showcaseTitle: "围绕机器人实验日常打造的核心体验",
+    showcaseLead: "从接入现有训练脚本、连接实验室 GPU，到同屏对比 3D 回放与锁定最佳版本，每一步都直观可控。",
     showcase: [
       {
-        tag: "FlowGraph · Portals 与 Bus",
-        title: "零侵入包裹多阶段复杂流程，保持画布清晰可读",
-        desc: "上游仓库保持 100% 原样，零 import moltori。支持在 Portals 无线扇出视图（如 d1_cohort ⇢3）与 Bus 正交总线视图间一键切换，原生支持作用域 HTTP/WS 服务、HITL 门控与 L2 闭环协同仿真。",
+        tag: "可视化流程编排",
+        title: "不改一行原有代码，把脚本串成清晰流程图",
+        desc: "直接沿用现有的 Python 与 C++ 训练命令，仓库保持原样。支持在简洁 Portals 标签模式与完整 Bus 连线模式间一键切换，复杂多步实验也能一眼看清数据流向。",
         shot: "composer-flowgraph",
-        alt: "Moltori v0.1.8 Composer 在 Portals 模式下展示 10 阶段 03-vla-wam FlowGraph。",
+        alt: "Moltori 03-vla-wam 流程编排视图，支持 Portals 与 Bus 一键切换。",
         href: "/docs/flowgraph/",
-        cta: "阅读 FlowGraph 指南 →",
+        cta: "阅读流程编排指南 →",
       },
       {
-        tag: "Studio · 评测与回放",
-        title: "同屏审阅轨迹、评测矩阵与 SHA-256 血缘",
-        desc: "Studio 将带类型输出槽直接绑定到已完成或实时运行。支持基线与候选模型同种子对比、指标差值审阅，以及锁定输入摘要的可复现 Blueprint 冻结。",
+        tag: "版本对比与基线锁定",
+        title: "同屏对比多版本指标，一键锁定最佳基线",
+        desc: "在同一张视图里查看存活率、跟踪误差与相对上一版的提升幅度。跑出更优策略后一键保存为基线，随时供自己或团队复测和横向对比。",
         shot: "studio-replay-eval",
-        alt: "Moltori v0.1.8 Studio 展示 Booster T2 评测矩阵与训练曲线。",
+        alt: "Moltori 多场景指标对比表与基线提升摘要。",
         href: "/docs/studio-sinks/",
-        cta: "阅读 Studio 与 Sinks 指南 →",
+        cta: "阅读对比评测指南 →",
       },
       {
-        tag: "算力 · 任意 GPU 节点",
-        title: "解耦 GPU Compute Daemon 与实时 NVML 集群矩阵",
-        desc: "在任意工作站或 GPU 服务器运行 molt daemon，网络可达交由 Phaevo、Tailscale、Nebula、局域网或 SSH。按 GPU 数量声明而非硬编码卡号，支持笔记本休眠与隧道闪断重连。",
+        tag: "共享 GPU 资源池",
+        title: "轻松接入工作站与实验室 GPU",
+        desc: "一行命令把远端 GPU 机器加入资源池。任务只需声明申请几张卡，无需记卡号；他人占用的显卡自动避让，合上笔记本电脑也不会中断训练。",
         shot: "compute-matrix",
-        alt: "Moltori v0.1.8 /compute 集群矩阵显示 b-a800-06-tunnel 就绪状态。",
+        alt: "Moltori 已连接 GPU 资源池，显示可用卡数、运行任务与自动避让状态。",
         href: "/docs/compute/",
-        cta: "阅读算力守护进程指南 →",
+        cta: "阅读 GPU 连接指南 →",
       },
       {
-        tag: "Rungent 0.15.8 · CLI 与 MCP",
-        title: "同一份 OpenAPI 目录驱动 ⌘J 助手、98 项 CLI 与 42 个 MCP 工具",
-        desc: "molt up 在本地免登录自动拉起 Rungent 0.15.8 sidecar。外部无头 /mcp 为 Claude Code、Cursor、Codex 与 Antigravity 提供 42 个只读工具，写与启动操作经 molt CLI 或助手表单确认后执行。",
+        tag: "网页 / CLI / AI 助手",
+        title: "支持网页操作、命令行与你的 AI 编程助手",
+        desc: "直接在 ⌘J 内置助手、Claude Code、Cursor 或 Codex 中用自然语言对比最近实验、在空闲卡发起复测；涉及启动或写入的操作始终需要你二次确认。",
         shot: "assistant-rungent",
-        alt: "Moltori v0.1.8 工作台打开 Rungent 0.15.8 助手抽屉。",
+        alt: "Moltori ⌘J 实验助手对比最近两次运行并发起确认复测卡片。",
         href: "/docs/agents/",
-        cta: "阅读 CLI 与 Agent 指南 →",
+        cta: "阅读 CLI 与 AI 指南 →",
       },
     ],
-    archEyebrow: "系统架构",
-    archTitle: "本地轻量控制面，远端弹性 GPU 执行",
-    archLead: "代码挂载、FlowGraph、Blueprint 与助手会话留在 localhost:8770；容器构建、物理仿真与策略训练下沉至任意 molt daemon。",
-    docsSectionEyebrow: "技术文档",
-    docsSectionTitle: "快速上手，按需深入",
-    docsSectionLead: "10 篇紧扣 v0.1.8 的双语文档，覆盖安装、预置演示、FlowGraph、FMI 2.0 协同仿真、算力调度、Blueprint 与 Rungent Agent。",
+    docsSectionEyebrow: "使用指南",
+    docsSectionTitle: "按你需要完成的任务快速查阅",
+    docsSectionLead: "从本地安装体验内置项目，到接入自有仓库、连接实验室 GPU 和搭配 AI 编程助手，每篇文档直奔实操步骤。",
     docsCards: [
-      { slug: "quickstart", title: "快速开始", desc: "安装 v0.1.8 wheel，执行 molt doctor --fix，运行首个本地 CPU 或远端 GPU 流程。" },
-      { slug: "prebuilt-demos", title: "预置基准演示", desc: "完整拆解 01-booster-t2、02-robotwin 与 03-vla-wam 的拓扑、阶段与冻结蓝图。" },
-      { slug: "workbench", title: "沙箱与节点封装", desc: "在持久沙箱调试未改动仓库，只读挂载源码，并将 CLI 封装为类型化节点。" },
-      { slug: "flowgraph", title: "FlowGraph 与生命周期", desc: "Portals/Bus 切换、类型端口、项目级 Docker 网桥以及四种节点生命周期。" },
-      { slug: "plant-cosim", title: "机电协同仿真（FMI 2.0）", desc: "在 1 kHz L2 闭环阶段挂载 .fmu 固件模型与 Zero-Picard 电驱代理模型。" },
-      { slug: "agents", title: "统一 CLI、MCP 与 Rungent", desc: "使用 98 项动态 CLI 操作、42 个只读 /mcp 工具、skill.md 与 ⌘J 本地助手。" },
+      { slug: "quickstart", title: "安装与快速启动", desc: "安装 Moltori、免登录打开本地工作台，跑通第一条流程。" },
+      { slug: "prebuilt-demos", title: "体验 3 套内置项目", desc: "不用等 GPU，直接打开 Booster T2、RoboTwin 与 YAM 抓取项目。" },
+      { slug: "workbench", title: "接入你自己的代码库", desc: "只读挂载现有仓库，把常用命令封装成可复用的流程步骤。" },
+      { slug: "studio-sinks", title: "3D 回放、对比与数据筛选", desc: "拖拽查看 3D 动作、对比多版本场景指标，并在网页端筛选示范数据。" },
+      { slug: "compute", title: "连接远端 GPU 服务器", desc: "接入工作站或实验室算力，按卡数派发任务并支持断线续跑。" },
+      { slug: "agents", title: "命令行与 AI 编程助手", desc: "通过 molt CLI、⌘J、Cursor、Claude Code 或 Codex 查询实验并确认启动。" },
     ],
     browseAllDocs: "浏览全部 10 篇文档 →",
     researchEyebrow: "实证报告",
     researchTitle: "基于真实数据的机器人基准",
     researchLead: "三份可复现实验报告，直接采用 Moltori/research-grounding 证据 JSON、失败分析图与 SHA-256 血缘。",
     readNote: "阅读报告 →",
-    ctaBandTitle: "几分钟内在本地完整体验三套真实机器人基准",
-    ctaBandLead: "安装 moltori-0.1.8-py3-none-any.whl 并执行 molt up，即可在 Studio 直接审阅 Booster T2、RoboTwin 与 YAM VLA/WAM。",
+    ctaBandTitle: "几分钟内在本地完整体验三套真实机器人项目",
+    ctaBandLead: "安装 Moltori 并执行 molt up，即可在浏览器中直接体验 Booster T2、RoboTwin 与 YAM 视觉抓取。",
     rights: "。Moltori 开放工程文档。",
     notFound: "页面不存在",
     notFoundLead: "Moltori 文档站上没有这个地址。",
@@ -512,20 +506,11 @@ export function homePage({ at, origin, base, lang, docs, posts }) {
       const metrics = c.metrics
         .map(([k, v]) => `<div class="metric"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
         .join("");
-      const shots = c.shots
-        .map((s) => {
-          const src =
-            s.type === "doc"
-              ? `${base}/images/docs/${s.file}.${lang}.webp`
-              : `${base}/images/grounding/${s.file}`;
-          return `<figure class="shot"><img src="${src}" alt="${esc(s.cap)}" loading="lazy"><figcaption>${esc(s.cap)}</figcaption></figure>`;
-        })
-        .join("");
       return `<div class="tab-panel" role="tabpanel" id="panel-${c.id}"${idx === 0 ? "" : " hidden"}>
         <div class="tab-meta"><h3>${esc(c.tab)}</h3><span class="pill">${esc(c.tag)}</span></div>
         <p class="tab-summary">${esc(c.summary)}</p>
         <dl class="metrics-row">${metrics}</dl>
-        <div class="shot-grid shot-grid-3">${shots}</div>
+        ${renderDemoVisuals(c.id, lang, base)}
         <div class="tab-links">
           <a class="link-arrow" href="${l(c.benchPath)}">${esc(t.readBenchmark)}</a>
           <a class="link-arrow-muted" href="${l("/docs/prebuilt-demos/")}">${esc(t.openDemoGuide)}</a>
@@ -544,9 +529,7 @@ export function homePage({ at, origin, base, lang, docs, posts }) {
           <div class="showcase-links"><a class="link-arrow" href="${l(item.href)}">${esc(item.cta)}</a></div>
         </div>
         <div class="showcase-media">
-          <div class="shot-card">
-            <img src="${base}/images/docs/${item.shot}.${lang}.webp" alt="${esc(item.alt)}" loading="lazy">
-          </div>
+          ${renderShowcaseVisual(item.shot, lang)}
         </div>
       </article>`,
     )
@@ -558,20 +541,6 @@ export function homePage({ at, origin, base, lang, docs, posts }) {
         <b>${esc(c.title)}</b>
         <span>${esc(c.desc)}</span>
       </a>`,
-    )
-    .join("");
-
-  const postCards = posts
-    .map(
-      (p) => `<article class="card card-bench">
-        <div class="card-tags">
-          <span class="pill">${esc(p.date)}</span>
-          ${p.tags.slice(0, 2).map((tag) => `<span class="pill">${esc(tag)}</span>`).join("")}
-        </div>
-        <h3>${esc(p.title)}</h3>
-        <p>${esc(p.abstract.slice(0, 175))}${p.abstract.length > 175 ? "…" : ""}</p>
-        <a class="card-link" href="${l(p.path)}">${esc(t.readNote)}</a>
-      </article>`,
     )
     .join("");
 
@@ -592,15 +561,7 @@ export function homePage({ at, origin, base, lang, docs, posts }) {
       <div class="cmd-card"><div class="cmd-title">${esc(t.cmd2)}</div><pre><code>molt doctor --fix &amp;&amp; molt up</code></pre></div>
       <div class="cmd-card"><div class="cmd-title">${esc(t.cmd3)}</div><pre><code>molt init ./booster --template demo-booster-t2</code></pre></div>
     </div>
-    <figure class="hero-shot-wrap">
-      <div class="shot-chrome">
-        <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="chrome-url">${esc(t.heroChromeUrl)}</span>
-        <a class="chrome-go" href="${l("/docs/prebuilt-demos/")}">${esc(t.heroChromeAction)}</a>
-      </div>
-      <img src="${base}/images/docs/hero-workbench.${lang}.webp" alt="${esc(t.heroShotAlt)}" width="1440" height="900" fetchpriority="high">
-      <figcaption>${esc(t.heroShotCaption)}</figcaption>
-    </figure>
+    ${renderHeroWorkbench(lang, base)}
   </section>
 
   <section class="landing-section landing-section-alt" id="demos" data-tabs>
@@ -624,30 +585,12 @@ export function homePage({ at, origin, base, lang, docs, posts }) {
 
   <section class="landing-section landing-section-alt">
     <div class="section-head">
-      <p class="eyebrow">${esc(t.archEyebrow)}</p>
-      <h2>${esc(t.archTitle)}</h2>
-      <p class="lead">${esc(t.archLead)}</p>
-    </div>
-    <div class="arch-wrap">${archDiagram(lang)}</div>
-  </section>
-
-  <section class="landing-section">
-    <div class="section-head">
       <p class="eyebrow">${esc(t.docsSectionEyebrow)}</p>
       <h2>${esc(t.docsSectionTitle)}</h2>
       <p class="lead">${esc(t.docsSectionLead)}</p>
     </div>
     <div class="docs-grid">${docCards}</div>
     <div class="section-more"><a class="link-arrow" href="${l("/docs/quickstart/")}">${esc(t.browseAllDocs)}</a></div>
-  </section>
-
-  <section class="landing-section landing-section-alt">
-    <div class="section-head">
-      <p class="eyebrow">${esc(t.researchEyebrow)}</p>
-      <h2>${esc(t.researchTitle)}</h2>
-      <p class="lead">${esc(t.researchLead)}</p>
-    </div>
-    <div class="grid-3">${postCards}</div>
   </section>
 
   <section class="landing-section">

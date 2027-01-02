@@ -4,7 +4,7 @@ Bilingual (English `/` & Simplified Chinese `/zh/`) standalone product landing p
 
 ## Contents
 
-- **Standalone Hero Landing Page** (`/`, `/zh/`): full-width showcase separated from the docs shell, featuring three pre-baked benchmark demos (`01-booster-t2`, `02-robotwin`, `03-vla-wam`), live `v0.1.8` bilingual screenshots, alternating capability rows, and architecture diagram.
+- **Standalone Hero Landing Page** (`/`, `/zh/`): usage-focused, zero-raster frontend-rendered showcase separated from the docs shell, featuring interactive WebGL 3D motion replays and empirical charts for three built-in projects (`01-booster-t2`, `02-robotwin`, `03-vla-wam`) alongside interactive workflow (`Portals`/`Bus`), comparison, GPU-pool, and assistant panels. The interactive three-zone architecture blueprint lives inside Quickstart (`/docs/quickstart/`, `/zh/docs/quickstart/`).
 - **10 Bilingual Documentation Guides** (`/docs/*`, `/zh/docs/*`): Quickstart, Prebuilt Demos, Troubleshooting, Workbench & Wrapping, FlowGraphs & Lifecycles, Studio & Sinks, Plant Co-Sim (FMI 2.0), Compute Daemons, Blueprints & Edge Exchange, and Unified CLI / MCP / Rungent (`98 CLI + 42 read-only /mcp tools`).
 - **3 Empirical Benchmark Reports** (`/research/*`, `/zh/research/*`): Booster T2 31-DoF Mimic Bake-Off, RoboTwin Asymmetric Bimanual + HITL Gate, and YAM 6-DoF VLA/WAM Failure Loop backed by `Moltori/research-grounding` figures and JSON metrics.
 
