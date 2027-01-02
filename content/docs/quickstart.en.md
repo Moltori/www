@@ -16,10 +16,10 @@ Download `moltori-0.1.8-py3-none-any.whl` from [GitHub Release v0.1.8](https://g
 uv tool install --reinstall --python 3.12 "./moltori-0.1.8-py3-none-any.whl[sim]"
 
 molt --version        # moltori 0.1.8
-molt doctor --fix     # verifies Python, Node.js 22.15+, npm, and Rungent 0.15.6 sidecar
+molt doctor --fix     # verifies Python, Node.js 22.15+, npm, and Rungent 0.15.8 sidecar
 ```
 
-Start the control plane, Workbench SPA, and auto-booted Rungent `0.15.6` sidecar:
+Start the control plane, Workbench SPA, and auto-booted Rungent `0.15.8` sidecar:
 
 ```bash
 molt up
@@ -28,7 +28,7 @@ molt up
 Keep `molt up` running in one terminal. In another terminal, confirm the gateway and dynamic CLI catalog:
 
 ```bash
-molt status           # server: Moltori gateway 0.15.6, tools: 98
+molt status           # server: Moltori gateway 0.15.8, tools: 98
 ```
 
 For Workbench without the Rungent sidecar, pass `molt up --no-rungent`.

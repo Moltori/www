@@ -16,10 +16,10 @@ order: 1
 uv tool install --reinstall --python 3.12 "./moltori-0.1.8-py3-none-any.whl[sim]"
 
 molt --version        # moltori 0.1.8
-molt doctor --fix     # 检查 Python、Node.js 22.15+、npm 与 Rungent 0.15.6 sidecar
+molt doctor --fix     # 检查 Python、Node.js 22.15+、npm 与 Rungent 0.15.8 sidecar
 ```
 
-启动控制面、Workbench SPA 以及自动拉起的 Rungent `0.15.6` sidecar：
+启动控制面、Workbench SPA 以及自动拉起的 Rungent `0.15.8` sidecar：
 
 ```bash
 molt up
@@ -28,7 +28,7 @@ molt up
 保持 `molt up` 在当前终端运行，另开一个终端确认网关与动态 CLI 目录：
 
 ```bash
-molt status           # server: Moltori gateway 0.15.6, tools: 98
+molt status           # server: Moltori gateway 0.15.8, tools: 98
 ```
 
 若仅需使用 Workbench 而跳过 Rungent sidecar，可运行 `molt up --no-rungent`。

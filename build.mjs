@@ -34,7 +34,7 @@ function frontmatter(text) {
   return { meta, body: text.slice(m[0].length) };
 }
 
-// Match Rungent 0.15.6's exact markdown plain-text stripping and GitHub heading slugger
+// Match Rungent 0.15.8's exact markdown plain-text stripping and GitHub heading slugger
 // (node_modules/rungent/dist/knowledge-*.js) so every search result fragment resolves in HTML.
 const rungentPlainText = (md) =>
   String(md ?? "")
@@ -85,8 +85,8 @@ function resolveDocShot(name, lang) {
 function expandMarkdownTwin(md, { origin, base, lang }) {
   const zh = lang === "zh";
   const archText = zh
-    ? "> **架构概览（v0.1.8）**：本地控制面运行在 `localhost:8770`（免登录 Workbench / Composer / Studio + Gateway v0.1.8 + Rungent 0.15.6，98 项 CLI / 42 个只读 MCP），通过 HTTP/WS Bearer Token（经 Phaevo、Tailscale 或 SSH 转发）连接远端 GPU `molt daemon :28804`（NVML GPU 池 + SHA-256 CAS + 零侵入仓库）。"
-    : "> **Architecture Summary (v0.1.8)**: Local control plane runs on `localhost:8770` (zero-login Workbench / Composer / Studio + Gateway v0.1.8 + Rungent 0.15.6, 98 CLI / 42 read-only MCP), linked over HTTP/WS Bearer Token (via Phaevo, Tailscale, or SSH) to remote GPU `molt daemon :28804` (NVML GPU pool + SHA-256 CAS + untouched repos).";
+    ? "> **架构概览（v0.1.8）**：本地控制面运行在 `localhost:8770`（免登录 Workbench / Composer / Studio + Gateway v0.1.8 + Rungent 0.15.8，98 项 CLI / 42 个只读 MCP），通过 HTTP/WS Bearer Token（经 Phaevo、Tailscale 或 SSH 转发）连接远端 GPU `molt daemon :28804`（NVML GPU 池 + SHA-256 CAS + 零侵入仓库）。"
+    : "> **Architecture Summary (v0.1.8)**: Local control plane runs on `localhost:8770` (zero-login Workbench / Composer / Studio + Gateway v0.1.8 + Rungent 0.15.8, 98 CLI / 42 read-only MCP), linked over HTTP/WS Bearer Token (via Phaevo, Tailscale, or SSH) to remote GPU `molt daemon :28804` (NVML GPU pool + SHA-256 CAS + untouched repos).";
   const lifecyclesText = zh
     ? "> **节点生命周期与 L2 闭环**：`task`（退出码 0 归档至 SHA-256 CAS）、`service`（`scoped_to` 拉起并经 `http_ready` 就绪）、`interactive_gate`（暴露 `ports.ui` 并在运行中提交策展快照）、`instrument`（按需观测器，批量运行跳过），以及用于 1 kHz FMI 2.0 / 电驱代理仿真的 L2 闭环阶段（`flowgraph: plant_loop`）。"
     : "> **Node Lifecycles & L2 Closed Loop**: `task` (snapshots outputs to SHA-256 CAS on exit 0), `service` (starts via `scoped_to` and waits on `http_ready`), `interactive_gate` (serves `ports.ui` and commits versioned snapshots mid-run), `instrument` (on-demand viewer skipped in batch runs), plus synchronous L2 closed-loop stages (`flowgraph: plant_loop`) for 1 kHz FMI 2.0 / electric-drive surrogate co-sim.";
@@ -376,7 +376,7 @@ write(
   [
     "# Moltori (v0.1.8)",
     "",
-    "> Local-first Physical AI workbench. Wrap untouched robotics repos into FlowGraphs, inspect three pre-baked benchmark demos (01-booster-t2, 02-robotwin, 03-vla-wam), link any GPU compute daemon (`molt daemon` + `molt remote`), and automate via Rungent 0.15.6 (98 CLI ops + 42 read-only `/mcp` tools) on `localhost:8770` with zero login.",
+    "> Local-first Physical AI workbench. Wrap untouched robotics repos into FlowGraphs, inspect three pre-baked benchmark demos (01-booster-t2, 02-robotwin, 03-vla-wam), link any GPU compute daemon (`molt daemon` + `molt remote`), and automate via Rungent 0.15.8 (98 CLI ops + 42 read-only `/mcp` tools) on `localhost:8770` with zero login.",
     "",
     "## Docs (English)",
     ...docsByLang.en.map((d) => `- [${d.title}](${ORIGIN}${BASE}/docs/${d.slug}.md): ${d.description}`),

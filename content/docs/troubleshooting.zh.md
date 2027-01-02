@@ -1,6 +1,6 @@
 ---
 title: 诊断与故障排查
-description: 使用 molt doctor --fix 排查 Python、Node.js、Rungent 0.15.6 锁文件漂移、守护进程连通性与 MCP 回环问题。
+description: 使用 molt doctor --fix 排查 Python、Node.js、Rungent 0.15.8 锁文件漂移、守护进程连通性与 MCP 回环问题。
 group: start
 order: 3
 ---
@@ -9,7 +9,7 @@ order: 3
 
 ## 升级与 Rungent sidecar 版本校验
 
-Moltori v0.1.8 会比对已安装 Rungent 包版本与随包 lockfile（不再只检查文件存在）；发现版本不匹配时，`molt doctor --fix` 会自动执行 `npm ci` 同步至 `0.15.6`。
+Moltori v0.1.8 会比对已安装 Rungent 包版本与随包 lockfile（不再只检查文件存在）；发现版本不匹配时，`molt doctor --fix` 会自动执行 `npm ci` 同步至 `0.15.8`。
 
 ```bash
 molt --version                  # 预期: moltori 0.1.8
@@ -17,7 +17,7 @@ molt doctor --fix --json        # 预期: "ok": true
 molt doctor --json ./my-ws      # 校验 FlowGraph、挂载与蓝图结构
 ```
 
-本地 Rungent `0.15.6` sidecar 环境要求：
+本地 Rungent `0.15.8` sidecar 环境要求：
 - **Node.js `>= 22.15`**（依赖内置 `node:sqlite`）。
 - **`npm`** 位于 `PATH` 或与 `node` 同目录。
 - 若仅需 Workbench 而不需要 `/mcp` 或 `⌘J` 助手，可使用 `molt up --no-rungent`。

@@ -1,13 +1,13 @@
 ---
-title: Unified CLI, MCP & Rungent 0.15.6
+title: Unified CLI, MCP & Rungent 0.15.8
 description: Operate Moltori v0.1.8 through one OpenAPI catalog driving 98 dynamic CLI ops, 42 read-only /mcp tools, skill.md, and the ⌘J Assistant.
 group: reference
 order: 10
 ---
 
-Moltori v0.1.8 integrates **Rungent `0.15.6`** natively: `molt up` automatically boots the local Rungent sidecar on `127.0.0.1:8770` with zero login (`local-operator` identity), exposing one unified OpenAPI/`x-rungent` catalog across the UI, CLI, MCP, and built-in Assistant.
+Moltori v0.1.8 integrates **Rungent `0.15.8`** natively: `molt up` automatically boots the local Rungent sidecar on `127.0.0.1:8770` with zero login (`local-operator` identity), exposing one unified OpenAPI/`x-rungent` catalog across the UI, CLI, MCP, and built-in Assistant.
 
-{{shot:assistant-rungent|Moltori v0.1.8 Workbench with the Rungent 0.15.6 Assistant drawer open (⌘J / Ctrl+J).}}
+{{shot:assistant-rungent|Moltori v0.1.8 Workbench with the Rungent 0.15.8 Assistant drawer open (⌘J / Ctrl+J).}}
 
 ## Surface split: 98 CLI ops vs. 42 read-only `/mcp` tools
 
@@ -21,7 +21,7 @@ Moltori v0.1.8 integrates **Rungent `0.15.6`** natively: `molt up` automatically
 ## Common `molt` CLI commands
 
 ```bash
-molt status                        # server: Moltori gateway 0.15.6, tools: 98
+molt status                        # server: Moltori gateway 0.15.8, tools: 98
 molt tools                         # list all 98 dynamic operations
 molt tools daemon --json           # filter catalog as structured JSON
 molt search "booster"              # search workspaces, runs, packs, and docs

@@ -1,6 +1,6 @@
 ---
 title: Doctor & Troubleshooting
-description: Diagnose Python, Node.js, Rungent 0.15.6 lockfile drift, daemon connectivity, and MCP loopback issues in Moltori v0.1.8.
+description: Diagnose Python, Node.js, Rungent 0.15.8 lockfile drift, daemon connectivity, and MCP loopback issues in Moltori v0.1.8.
 group: start
 order: 3
 ---
@@ -17,7 +17,7 @@ molt doctor --fix --json        # expect: "ok": true
 molt doctor --json ./my-ws      # validates FlowGraph, mounts, and Blueprint schema
 ```
 
-Requirements for the local Rungent `0.15.6` sidecar:
+Requirements for the local Rungent `0.15.8` sidecar:
 - **Node.js `>= 22.15`** (for built-in `node:sqlite`).
 - **`npm`** available on `PATH` (co-located with `node` is detected automatically).
 - If you only need the Workbench UI without `/mcp` or the `⌘J` Assistant, run `molt up --no-rungent`.
